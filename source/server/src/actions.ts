@@ -601,7 +601,9 @@ function prospectOut(p: ProspectRow, mailedIds: Set<number>, runSource = "manual
  * checks entitlement server-side; this Space renders what is declared
  * here. ACCESS LEVELS PER AREA ARE DAVE'S DECISION — these are the
  * framework states he ordered built (2026-12-02): SEND open with zero
- * requirements, FIND LEADS an unlock area whose hook is 20 free leads,
+ * requirements, FIND LEADS the unlock area (Dave, 2026-12-03: the $19
+ * Grow unlock — dual-gated on the $19 purchase AND a P&R bridge record,
+ * either alone stays locked; it FINDS 50 leads and contacts no one),
  * GROW locked (it joins the P&R ecosystem). Changing a state is a
  * one-line change here once he decides.
  *
@@ -626,16 +628,16 @@ const AREAS = [
     id: "find_leads",
     name: "Find Leads",
     state: "unlock",
-    state_label: "Unlock area",
+    state_label: "Unlock — $19 + your P&R bridge record",
     blurb:
-      "Muse finds the leads and works them in this app — prospecting, SEO audits, DM + email outreach drafts — and Super Muse turns a lead into a short personalized video from you. Outbound to prospects is DM + email, each draft approved by you first; a prospect is never mailed a card.",
-    hook: "Your first 20 leads are free.",
+      "Find Leads is the Grow unlock: Muse finds 50 real leads for your business — each saved with the facts found and where they were found — and Super Muse can turn a lead into a short personalized video from you. Find Leads only finds: it never contacts anyone. Outreach is a separate lane — your own Muse drafts DM + email openers from the leads you pick, through your own channels, each one approved by you first; that lane is not part of this unlock, and a prospect is never mailed a card.",
+    hook: "One-time $19 unlock — and it takes both gates: the $19 purchase AND your Plunder & Riffle bridge record. Either one alone stays locked.",
   },
   {
     id: "grow",
     name: "Grow",
     state: "locked",
-    state_label: "Locked",
+    state_label: "Locked — Find Leads is the Grow unlock",
     blurb:
       "Grow joins the Plunder & Riffle ecosystem: your Affiliate Manager, the referral loop, and agents running the rotator. It comes after the win here — this Space is the first stop, before Mission Control, not underneath it.",
     hook: "Nothing to buy to start. Grow opens up as you use the engine — if an upgrade ever comes up, it comes up when you reach for it, never as a setup question.",
@@ -734,7 +736,7 @@ function prospectMission(
   query: string,
   opts?: { batchSize?: number; autopilot?: boolean; excludeNames?: string[] },
 ): string {
-  const batch = opts?.batchSize ?? 10;
+  const batch = opts?.batchSize ?? 50;
   const lines = [
     `You are the prospecting agent for the Thank You Engine Space (slug: thank-you-engine). ${opts?.autopilot ? `This is an AUTOPILOT SWEEP from the member's standing brief. The line is: "${query}".` : `A member submitted ONE line: "${query}".`} Find real businesses for it and save them through this Space's saveProspects action (run_id ${runId}).`,
     "",
@@ -812,6 +814,71 @@ async function dispatchSeoAudits(
     dedupeKey: `tye-audit-${runId}`,
   });
   return res.ok;
+}
+
+/* ----- Draft-constraint enforcement (D3/I5, 2026-12-03) -----
+ * The draft rules used to live ONLY in the prompt text below; a violating
+ * model output was stored as-is. These helpers enforce the deterministic
+ * subset IN CODE on every draft before it is stored or returned:
+ *   - DM body: every URL removed, then trimmed to UNDER 60 words.
+ *   - Email body: trimmed to UNDER 120 words, and the offer-link rule is
+ *     enforced structurally — any literal URL the model typed is replaced
+ *     by the '[offer link from my record]' placeholder (the link itself is
+ *     resolved from the member's record at send time, never typed here),
+ *     and exactly one placeholder is guaranteed present.
+ *   - Card message: trimmed to UNDER 40 words.
+ * Trimming cuts at a sentence boundary when one falls inside the limit,
+ * otherwise at a word boundary with an ellipsis-free hard cut.
+ * What stays PROMPT-ONLY (not code-enforced, by nature): the honesty
+ * rules (no invented metrics, tier-correct phrasing of audit findings,
+ * no promised results), the angle pick, and plain-language style. */
+const OFFER_LINK_PLACEHOLDER = "[offer link from my record]";
+const URL_PATTERN = /https?:\/\/[^\s)]+|www\.[^\s)]+|\b[a-z0-9-]+\.(?:com|net|org|io|co|biz|info|me|us|uk|ca|au|de|fr|es|it|nl|shop|store|online|site|page|link)\/[^\s)]*/gi;
+
+function countWords(text: string): number {
+  const t = text.trim();
+  return t === "" ? 0 : t.split(/\s+/).length;
+}
+
+/** Trim to at most `maxWords` words, preferring the last sentence end
+ *  that fits inside the limit; falls back to a plain word-boundary cut. */
+function trimToWordLimit(text: string, maxWords: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (countWords(clean) <= maxWords) return clean;
+  const words = clean.split(" ");
+  const hardCut = words.slice(0, maxWords).join(" ");
+  // Sentence boundary inside the cut (at least half the budget in) wins.
+  const sentenceEnd = Math.max(
+    hardCut.lastIndexOf(". "),
+    hardCut.lastIndexOf("! "),
+    hardCut.lastIndexOf("? "),
+  );
+  if (sentenceEnd > hardCut.length / 2) return hardCut.slice(0, sentenceEnd + 1).trim();
+  return hardCut.trim();
+}
+
+/** DM enforcement: strip every URL, then hold the body under 60 words. */
+function enforceDmBody(raw: string): string {
+  const noUrls = raw.replace(URL_PATTERN, " ").replace(/\s+/g, " ").trim();
+  return trimToWordLimit(noUrls, 59);
+}
+
+/** Email enforcement: under 120 words, no literal URL anywhere — a typed
+ *  URL becomes the placeholder — and exactly one placeholder present. */
+function enforceEmailBody(raw: string): string {
+  let body = raw.replace(URL_PATTERN, OFFER_LINK_PLACEHOLDER);
+  body = trimToWordLimit(body, 119);
+  const occurrences = body.split(OFFER_LINK_PLACEHOLDER).length - 1;
+  if (occurrences === 0) {
+    // Reserve room for the door line + placeholder before appending.
+    body = `${trimToWordLimit(body, 113)} Worth a look? ${OFFER_LINK_PLACEHOLDER}`.trim();
+  } else if (occurrences > 1) {
+    let seen = 0;
+    body = body.replaceAll(OFFER_LINK_PLACEHOLDER, () =>
+      ++seen === 1 ? OFFER_LINK_PLACEHOLDER : "",
+    ).replace(/\s+/g, " ").trim();
+  }
+  return body;
 }
 
 /** Draft ONE prospect's outreach and store it at Ready. Shared by the
@@ -894,8 +961,12 @@ async function draftForProspect(
         "Rules: the DM body is under 60 words; one breath, grade-6 plain words, mirror the reader; no marketing nouns (no synergy, leverage, solutions); never promise replies, leads, customers, income or referrals; no testimonials or invented results; never say a card is on its way or anything has been mailed — nothing has. The dm_label field is just an internal label naming the angle picked, e.g. 'DM — Manners angle'. The card_message is a sample thank-you the business could send its OWN customers, under 40 words, handwritten voice, using the business name.",
       ];
   const result = await ctx.inference.complete(promptLines.join("\n"), { schema: draftSchema });
-  const body = result.dm_body.replace(/^["']|["']$/g, "").trim();
-  const emailBody = result.email_body.replace(/^["']|["']$/g, "").trim();
+  // Code enforcement (D3/I5): the stored drafts ALWAYS satisfy the DM /
+  // email / card constraints, whatever the model returned — see the
+  // enforce* helpers above for exactly what is enforced vs prompt-only.
+  const body = enforceDmBody(result.dm_body.replace(/^["']|["']$/g, ""));
+  const emailBody = enforceEmailBody(result.email_body.replace(/^["']|["']$/g, ""));
+  const cardMessage = trimToWordLimit(result.card_message.replace(/^["']|["']$/g, ""), 39).slice(0, 400);
   await db
     .update(schema.prospects)
     .set({
@@ -906,7 +977,7 @@ async function draftForProspect(
       emailBody,
       dmStage: "ready",
       emailStage: "ready",
-      cardMessage: result.card_message.slice(0, 400),
+      cardMessage,
       updatedAt: new Date(),
     })
     .where(eq(schema.prospects.id, p.id));
@@ -917,7 +988,7 @@ async function draftForProspect(
       ? `DM + email drafts ready for ${p.name} — Gap angle, led by their seo-gaps audit (score ${p.seoScore}/100, top gap: ${p.seoTopGap || "—"}). Drafts only — nothing sent; each channel waits for its own approval.`
       : `DM + email drafts ready for ${p.name} — angle matched to their fact on file. Drafts only — nothing sent; each channel waits for its own approval.`,
   );
-  return { subject: result.dm_label, body, card_message: result.card_message, email_subject: result.email_subject, email_body: emailBody, dm_body: body };
+  return { subject: result.dm_label, body, card_message: cardMessage, email_subject: result.email_subject, email_body: emailBody, dm_body: body };
 }
 
 /** Start one Autopilot sweep NOW (used by the executor when a sweep is
@@ -2150,7 +2221,7 @@ async function buildGatewayBoard(ctx: Ctx, partition: GatewayPartition): Promise
 
 export const Actions = {
   getBoard: defineAction({
-    description: "Everything the Thank You Engine renders, across the three declared areas (SEND open / FIND LEADS unlock area / GROW locked — the framework states are declared in code in AREAS; access levels are Dave's decision, the Space renders what is declared). Also the Super Muse personalized-video rows for Find Leads (scripting / ready / approved / sent / failed, each with its code-picked on-screen fact). SEND side: the scoped setup state (current step derived from real state — connection, customers, card pick, notes), the member's own customers (ready / missing-address, drafted notes, skip picks, sent state), import jobs, send batches with preview/order state, the trial balance read live from their thanks.io account, and the member-owned QR pick. GROW side: the member's thanks.io connection state (Factory shape — status, plan, test mode read live; raw key never returned), the mail format catalog with trial math, the offer ladder as IDs only (two fixed doors + the member's offer identities synced from their P&R record — no links in this payload, Affiliate Manager resolves at use time), the thanks.io sign-up door's referral state (the member's referrer snapshot — who invited them — plus whose referral the sign-up will use: the inviter's, the admin default, an honest gap, or the member's un-referred choice; the resolved link itself is never in this payload), the Autopilot standing brief + sweep state, prospects ranked by SEO gap severity then fit score with honesty-checked DM + email drafts, legacy prospect-mail campaigns (read-only — the postal path is retired), funnel counts, runs, sync state, settings picks, and the kept history.",
+    description: "Everything the Thank You Engine renders, across the three declared areas (SEND open / FIND LEADS — the Grow unlock itself, dual-gated on the $19 purchase AND a P&R bridge record, find-only: it finds leads and never contacts them / GROW locked — the framework states are declared in code in AREAS; access levels are Dave's decision, the Space renders what is declared). The DM + email drafts on the board belong to the member's own Muse outreach lane — a separate lane outside the Find Leads unlock, drafted from leads the member picks, approved per item per channel, and sent only through the member's own channels. Also the Super Muse personalized-video rows for Find Leads (scripting / ready / approved / sent / failed, each with its code-picked on-screen fact). SEND side: the scoped setup state (current step derived from real state — connection, customers, card pick, notes), the member's own customers (ready / missing-address, drafted notes, skip picks, sent state), import jobs, send batches with preview/order state, the trial balance read live from their thanks.io account, and the member-owned QR pick. GROW side: the member's thanks.io connection state (Factory shape — status, plan, test mode read live; raw key never returned), the mail format catalog with trial math, the offer ladder as IDs only (two fixed doors + the member's offer identities synced from their P&R record — no links in this payload, Affiliate Manager resolves at use time), the thanks.io sign-up door's referral state (the member's referrer snapshot — who invited them — plus whose referral the sign-up will use: the inviter's, the admin default, an honest gap, or the member's un-referred choice; the resolved link itself is never in this payload), the Autopilot standing brief + sweep state, prospects ranked by SEO gap severity then fit score with honesty-checked DM + email drafts, legacy prospect-mail campaigns (read-only — the postal path is retired), funnel counts, runs, sync state, settings picks, and the kept history.",
     request: z.object({}),
     response: z.object({
       thanks: z.object({
@@ -2457,7 +2528,7 @@ export const Actions = {
   }),
 
   startProspectRun: defineAction({
-    description: "THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find 6–10 real prospects (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only.",
+    description: "THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find up to 50 real prospects (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only.",
     request: z.object({ query: z.string().trim().min(3).max(300) }),
     response: z.object({ run_id: z.number(), dispatched: z.boolean() }),
     async handler(ctx, args) {
@@ -2494,7 +2565,7 @@ export const Actions = {
             fit_notes: z.string().trim().max(600).default(""),
           }),
         )
-        .max(20),
+        .max(50),
     }),
     response: z.object({ saved: z.number(), skipped_duplicates: z.number(), skipped_over_cap: z.number() }),
     async handler(ctx, args) {
@@ -2643,7 +2714,7 @@ export const Actions = {
   }),
 
   draftOutreach: defineAction({
-    description: "Drafts BOTH of one prospect's outreach channels (Dave, 2026-12-03): a DM opener (ANGLES.md — no link in the opener: the link moves only after a reply) AND an outreach email (COPY.md §4 shape — real subject, under 120 words, offer link resolved from the member's record at send time, never typed). Postal mail to a prospect stays retired — no card, ever. The angle is matched to the prospect's one real fact: Manners → Thank You Engine, Dead List → Dead Lead Revival, Reviews → Google Review Engine; if the prospect carries a real seo-gaps audit, the Gap angle leads instead → SEO Audit Stage, naming ONE finding with tier-correct phrasing (live_confirmed as fact, replay_stable only as a scan signal). Also drafts the sample card message the business could send its OWN customers (under 40 words). Both drafts are stored for the member's per-item, per-channel approval — nothing is ever sent from here.",
+    description: "The member's Muse OUTREACH lane — separate from the Find Leads unlock, which only finds leads and never contacts anyone (Dave, 2026-12-03). Drafts BOTH of one prospect's outreach channels: a DM opener (ANGLES.md — no link in the opener: the link moves only after a reply) AND an outreach email (COPY.md §4 shape — real subject, under 120 words, offer link resolved from the member's record at send time, never typed). Postal mail to a prospect stays retired — no card, ever. The angle is matched to the prospect's one real fact: Manners → Thank You Engine, Dead List → Dead Lead Revival, Reviews → Google Review Engine; if the prospect carries a real seo-gaps audit, the Gap angle leads instead → SEO Audit Stage, naming ONE finding with tier-correct phrasing (live_confirmed as fact, replay_stable only as a scan signal). Also drafts the sample card message the business could send its OWN customers (under 40 words). Both drafts are stored for the member's per-item, per-channel approval — nothing is ever sent from here.",
     request: z.object({
       prospect_id: z.number().int().positive(),
       offer_id: z.string().trim().min(1).max(64),
@@ -4686,7 +4757,7 @@ export const Actions = {
     request: z.object({
       business_types: z.array(z.string().trim().min(1).max(80)).min(1).max(12),
       towns: z.array(z.string().trim().min(1).max(80)).min(1).max(12),
-      batch_size: z.number().int().min(1).max(20),
+      batch_size: z.number().int().min(1).max(50),
       cadence: z.enum(["daily", "weekly"]),
       auto_draft: z.boolean(),
       audit_cap: z.number().int().min(0).max(10),

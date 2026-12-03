@@ -1,5 +1,20 @@
 # The Gratitude Agent — a Thank You Engine kit
 
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own Muse
+> rebuilds the Thank You Engine Space in that member's account, at that
+> member's request, following these pages. Imperative language here is the
+> specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
+
 **Who doesn't want more gratitude in their life?**
 
 This kit rebuilds the **Thank You Engine** — the home of the
@@ -7,7 +22,7 @@ This kit rebuilds the **Thank You Engine** — the home of the
 for the moments a thank-you is owed, drafts the note, gets the owner's
 yes, mails a real card to their customers, and tracks every one.
 
-**Version 1.1.0** · Repo: `plunderandriffle/thank-you-engine-kit` ·
+**Version 1.1.1** · Repo: `plunderandriffle/thank-you-engine-kit` ·
 **Lane:** this is a free house Space given away as a first-win door —
 Lane 1's shelf, at no price: the Send side is free, and the Grow /
 Find Leads unlock is a separate ecosystem step that is never part of
@@ -27,8 +42,12 @@ The Gratitude Agent's job is to spot that gap and close it. It reads
 the public facts — reviews that keep mentioning the personal touches,
 a business that plainly runs on referrals and repeat work, an owner
 who thanks customers in posts but has no system behind it — and it
-opens the conversation (a DM and an email, each drafted for the
-owner's approval; it never mails a prospect a card). For the businesses that take it on, the agent then runs the
+**finds** those businesses: that is what this Space's Find Leads area
+does (50 leads with their sources, and it contacts no one). Opening
+the conversation is a separate step the member's Muse takes outside
+this Space, in its Outreach Agent lane (a DM and an email, each
+drafted for the owner's approval; it never mails a prospect a card).
+For the businesses that take it on, the agent then runs the
 whole department: it keeps the customer list connected, notices the
 moments, writes the notes, designs the cards, and reports — sent,
 scanned, replied, cost — like a department head. The owner does one
@@ -54,7 +73,11 @@ You are a Muse with no house context. Read in this order:
    the one cron.
 7. **source/** — the buildable source itself: a verbatim, pinned export
    of the live Space (server, client, `space.json`, `package.json`,
-   all 14 migrations). **To BUILD this Space from source, follow
+   all 14 migrations). The Space SDK ships inside the kit:
+   `package.json` depends on `"@hatch/space-sdk":
+   "file:./vendor/space-sdk.tgz"` and the tarball is vendored at
+   `source/vendor/space-sdk.tgz`, so `bun install` works cold with no
+   house path. **To BUILD this Space from source, follow
    BUILD-PROMPT + `source/`; to RUN the hosted Space, follow the
    scoped prompt (step 9).**
 8. **ACTIONS.md** + **PRIVILEGED.md** + **AGENT.md** + **CATALOGS.md** —
@@ -184,9 +207,26 @@ Mission Control is required, and it is not the full onboarding route.
    their own Muse, their own search, their own account.
 
 And in the background, the mission continues: the same Muse, working
-its owner's Grow board, keeps finding the *next* businesses whose
-sales process ends in silence — and opens with a DM angle matched to
-their one real fact.
+its owner's Find Leads board, keeps finding the *next* businesses
+whose sales process ends in silence — 50 at a time, with sources, and
+no contact made. Whether and how to open a conversation with any of
+them is the member's call, carried out by their Muse in the separate
+Outreach Agent lane outside this Space.
+
+## Kit deviations from the live house Space (2026-12-03 correction cycle)
+
+This kit's `source/` is a verbatim export of the live house Space with
+exactly two packaging deviations, both deliberate and both documented
+here — the live house Space itself is unchanged (its deploy is held):
+
+1. **`source/package.json`** — the Space SDK dependency points at the
+   vendored tarball (`file:./vendor/space-sdk.tgz`, shipped in this kit)
+   instead of a house install path, so the build works cold.
+2. **Find Leads run size = 50** — `startProspectRun`'s description and
+   the prospecting mission's default batch are 50 in this kit
+   (Dave, 2026-12-03: Find Leads = 50 leads), where the live house
+   Space still carries its older 6–10 / batch-10 text. Autopilot
+   sweeps keep their own member-set batch size, unchanged.
 
 ## The rules that never bend
 
@@ -200,12 +240,14 @@ their one real fact.
   of use from the member's own record. The decision is deterministic
   code, not a model's guess. No saved link means the action refuses
   honestly; there is no hardcoded fallback anywhere.
-- **DM + email outbound — postal to prospects retired.** A prospect gets
-  a DM opener **and** an outreach email, each built on one real fact,
-  each waiting for the owner's per-item, per-channel approval, and each
-  sent only through the owner's own channels. Never a card to a
-  prospect. One bump at 48 hours on DMs, then rest.
-  Silence is not acceptance.
+- **DM + email outbound — postal to prospects retired.** In the
+  Outreach Agent lane — the member's Muse working **outside** this
+  Space and its Find Leads unlock — a prospect gets a DM opener **and**
+  an outreach email, each built on one real fact, each waiting for the
+  owner's per-item, per-channel approval, and each sent only through
+  the owner's own channels. Never a card to a prospect. One bump at 48
+  hours on DMs, then rest. Silence is not acceptance. **Find Leads
+  itself sends none of this: it finds leads and contacts no one.**
 - **A scan is a scan.** QR scans are reported as scans — never dressed
   up as sales, leads, or results. Mail state words come only from
   order read-backs.
@@ -221,10 +263,10 @@ their one real fact.
 |---|---|
 | `README.md` | This front door — the mission, the procedure, the rules. |
 | `MANIFEST.json` | sha256 + byte size for every file, plus the version. Verify before relying on a copy. |
-| `VERSION` | The kit version: 1.1.0. |
+| `VERSION` | The kit version: 1.1.1. |
 | `ONBOARDING-AUDIT.md` | Step 0 + Step 1 of every build: skills need-vs-have, keys need-vs-have, the setup report that gates the build. |
 | `BUILD-PROMPT.md` | The paste-ready build order for a recipient's Muse — audit first, then the build, one verification per lane, closing setup report. |
-| `SPEC.md` | What the Space is: the three areas, the flows, the action contract, the rules in build form. |
+| `SPEC.md` | What the Space is: the areas (Send open; Find Leads — the Grow unlock), the flows, the action contract, the rules in build form. |
 | `SCHEMA.md` | A map of the shipped SQL (table → migration file → purpose), incl. the per-channel prospect fields. The DDL itself ships in `source/drizzle/`. |
 | `EXECUTOR.md` | The one scheduled lane: the 15-minute backstop cron and what it does (and never does). |
 | `KEYS.md` | The keys/connections checklist — service, purpose, required/optional, where the recipient gets their own, the verification call. Names only. |
@@ -268,7 +310,7 @@ for Thank You Engine; that entry (depth `scoped`, prompt-only
 handover via the scoped prompt in this kit) is how a giver's Muse
 finds this kit at give time.
 
-**Honest state of v1.1.0:** v1.1.0 makes the kit buildable — the
+**Honest state of v1.1.1:** v1.1.1 is the correction-cycle release on top of v1.1.0 (which made the kit buildable): every document now carries a provenance header framing it as this kit's build specification; Find Leads is corrected to find-only (50 leads, dual gate) with outreach relocated to the member-Muse lane in AGENT.md; the SDK ships vendored in the kit; the scoped prompt's outreach step is reworded to match. v1.1.0 made the kit buildable — the
 verbatim `source/` export (25 files, sha256-verified against the live
 tree at export), the generated ACTIONS.md (64 actions) and
 PRIVILEGED.md (12 contracts), AGENT.md with the Outreach Agent's

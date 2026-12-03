@@ -1,5 +1,20 @@
 # VERIFY — Thank You Engine (fixtures + the fresh-account rebuild checklist)
 
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own Muse
+> rebuilds the Thank You Engine Space in that member's account, at that
+> member's request, following these pages. Imperative language here is the
+> specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
+
 Fixtures are data, not prose: each names its input and the expected output
 *shape*. Phase E runs these fixtures unchanged against a Space rebuilt from
 this kit alone. Any fixture whose output shape differs is a packaging defect
@@ -21,10 +36,16 @@ with the fixture customer → `draftCustomerNotes` → `createSendBatch` →
 - The customer lands exactly once (a duplicate `saveCustomers` re-save adds
   zero rows), status `ready` (full address on file).
 - The drafted note is a string grounded only in `facts` — no invented detail.
-- `previewSendBatch` returns: proof URLs (non-empty array), an **exact total**
-  string from the member's own account preview, and a preview fingerprint.
-  Changing the batch after preview invalidates the fingerprint — the send
-  tap must refuse until re-preview.
+- `previewSendBatch` returns exactly `{ total, proof_urls }` (the shape
+  in ACTIONS.md, which is generated from the source — that shape is the
+  truth): an **exact total** string from the member's own account
+  preview, and proof URLs (non-empty array). **There is no fingerprint
+  in the return value.** The preview fingerprint is a stored column on
+  the batch row (`send_batches.preview_fingerprint`, migration 0004):
+  `previewSendBatch` writes it server-side, and `sendSendBatch`
+  compares the batch's current state against it — changing the batch
+  after preview makes the stored fingerprint stale, and the send tap
+  must refuse (the stale-preview refusal) until re-preview.
 - In test mode, `sendSendBatch` returns an order id whose read-back
   (`thanksOrderReads` / board) states: accepted in test mode, **$0.00
   charged, nothing mailed**.
@@ -80,8 +101,10 @@ P&R record.
    distinct from both other layers.
 3. **Whop layer:** the member's Find Leads entitlement state reads back
    from the Whop production record (product `Thank You Engine — Find
-   Leads`, $19 one-time) — locked before purchase, unlocked after, as its
-   own read; no Whop purchase is required or pitched for Send.
+   Leads`, $19 one-time) — as its own read. Find Leads is **dual-gated**:
+   it opens only when BOTH this $19 purchase AND a P&R bridge record
+   (layer 2) exist; either one alone stays locked, and an invite never
+   opens it. No Whop purchase is required or pitched for Send.
 - After signup, the member's OWN thanks.io affiliate code is saved by
   their Muse (`save_my_offer`, step `thanksio`) and read back via
   `list_my_offers` — joining ≠ owning.
@@ -98,13 +121,28 @@ P&R record.
 batches, runs, sync state, settings, and history sections the ACTIONS.md
 shape declares. An empty install returns honest empty states, not errors.
 
+## Local action-test harness (runs Fixtures 1/2/4 without the host runtime)
+
+The kit ships a local harness at `source/tools/local-harness/` (`harness.ts` + its own README). It applies all 14 migrations to a temporary SQLite database (19 tables), wraps the shipped action handlers the way the host worker does, and stubs the three things only the host can really provide: `ctx.inference.complete` (returns fixture responses), the privileged handlers (stubbed by contract name), and task spawning. Run it from `source/` after `bun install`:
+
+```
+bun tools/local-harness/harness.ts
+```
+
+It exercises: a 50-lead `saveProspects` write-back (and that 51 is refused), the Autopilot `batch_size` cap at 50, `draftForProspect` constraint enforcement against a deliberately violating fixture draft (DM ≤59 words with no URL, email ≤119 words with exactly one `[offer link from my record]`, card ≤39 words, stored draft = returned draft), and `previewSendBatch` returning exactly `{total, proof_urls}`. **Limits, stated plainly:** the harness does not run the host worker, cron, entitlement checks, real inference, or real privileged calls (no mail is sent, no vendor account is touched) — Fixtures 1's executed send and 3's live attribution read-backs still need the member's own account and the live connect leg (see the checklist below).
+
 ## The fresh-account rebuild checklist (Phase E — the gate)
 
 Reproduced from the packaging standard §6. One forced invention = fail.
 
 1. **Fresh account, cold Muse.** No house context, no house skills
-   pre-loaded, no house paths. It receives exactly two things: this kit
-   at its pinned commit, and the handover a giver would send.
+   pre-loaded, no house paths. "No house paths" is checkable, and the
+   checker checks it literally: no absolute `/opt/hatch` or
+   `/home/hatch` path appears in `source/package.json` or in any build
+   config under `source/` (the SDK dependency is the vendored
+   `file:./vendor/space-sdk.tgz` — see BUILD-PROMPT Step 2). It
+   receives exactly two things: this kit at its pinned commit, and the
+   handover a giver would send.
 2. **Manifest + skills.** Verify MANIFEST.json at the pin (files +
    per-skill blocks); load the arrival core + this kit's bundled
    `skills/seo-gaps` (scripts included); discoverability read-back:
@@ -117,8 +155,10 @@ Reproduced from the packaging standard §6. One forced invention = fail.
    approval taps. If the paste-prompt fallback is used, that is recorded
    as a finding, not hidden.
 4. **Build.** Build the Space from `source/` + BUILD-PROMPT.md +
-   ACTIONS.md / PRIVILEGED.md / AGENT.md / CATALOGS.md; create the
-   executor cron from EXECUTOR.md and read it back. **Any step where the
+   ACTIONS.md / PRIVILEGED.md / AGENT.md / CATALOGS.md; verify the
+   executor cron the platform materializes from `space.json`'s
+   `managedCronJobs` (EXECUTOR.md) and read it back via the scheduler
+   tools. **Any step where the
    builder must invent** — a shape, a contract, a mission text, a
    catalog value, a channel rule — is logged as a packaging defect
    naming the file that should have carried it.

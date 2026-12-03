@@ -1,6 +1,23 @@
 # AGENT — Thank You Engine Outreach Agent (verbatim missions, prompts, and copy)
 
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own Muse
+> rebuilds the Thank You Engine Space in that member's account, at that
+> member's request, following these pages. Imperative language here is the
+> specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
+
 Assembled 2026-12-03. The mission and draft functions are **verbatim from the shipped `source/server/src/actions.ts`** (post-A2 two-channel fix). The design-doc sections are verbatim from the house design docs named in each heading — they now live in this kit, not only in the house folder.
+
+> **Kit framing note (2026-12-03, Dave's correction):** the Outreach Agent documented in this file is the **member's Muse working in a separate lane OUTSIDE the Space's paid Find Leads unlock**. Find Leads itself — the area inside the Space — finds **50 leads** with sources, unlimited worldwide, and **contacts no one**: no drafts, no sends, no conversation-opening happen inside it. The drafting and sending in this file happen only when the member's Muse takes the found leads up separately, through the member's own channels, per-item approval. Nothing in this file is a Find Leads feature, and the $19 unlock does not include it.
 
 ## 1. The channel rule (controlling, Dave 2026-12-03)
 
@@ -12,7 +29,36 @@ Outbound to prospects runs on **two channels: DM and email**. The Outreach Agent
 function prospectMission(
   runId: number,
   query: string,
-  opts?: { batchSize?: number; autopilot?: boolean; excludeNames?: string[] }
+  opts?: { batchSize?: number; autopilot?: boolean; excludeNames?: string[] },
+): string {
+  const batch = opts?.batchSize ?? 50;
+  const lines = [
+    `You are the prospecting agent for the Thank You Engine Space (slug: thank-you-engine). ${opts?.autopilot ? `This is an AUTOPILOT SWEEP from the member's standing brief. The line is: "${query}".` : `A member submitted ONE line: "${query}".`} Find real businesses for it and save them through this Space's saveProspects action (run_id ${runId}).`,
+    "",
+    `WHAT TO FIND: up to ${batch} real businesses of that type in that town (or, if the line is one business's website, that business and close peers like it) from public sources only — Google Places / public business listings, the business's own website, its public social pages. Open the actual pages; a search snippet is not a read.`,
+    "",
+    "FOR EACH BUSINESS, save through saveProspects with: name, business_type, city — exactly as the page states them; public website; public business email / phone / street address ONLY when published on a page you actually opened (the street address matters — it is what a first card mails to); source_name + the exact source_url you read, copied byte-for-byte; fit_notes of 1–2 sentences grounded ONLY in what you found (reviews mentioning personal touches, a family-owned line, a site with no review link — each must trace to the page you read).",
+    "",
+    "HARD RULES: public information only · do NOT contact, message, or email anyone · never invent a detail — blank beats guessed · do not assert a fit score or a likelihood to buy (the Space computes the score in code from the facts) · no lead purchases, no paid lookups · if you cannot find real candidates, call reportRunFailed with { run_id: " + runId + ", reason } — the honest reason — instead of padding the list.",
+  ];
+  if (opts?.excludeNames && opts.excludeNames.length > 0) {
+    lines.push(
+      "",
+      `ALREADY WORKED — never re-add any of these (the board already holds them, in some stage): ${opts.excludeNames.slice(0, 200).join(" · ")}. The server dedupes on name + city as a backstop, but skip them in your search too and spend the batch on fresh businesses.`,
+    );
+  }
+  if (opts?.autopilot) {
+    lines.push(
+      "",
+      "AUTOPILOT NOTES: after this run closes, the Space itself queues seo-gaps audits for the top website prospects (up to the brief's audit cap) and auto-drafts the rest — you do NOT audit, draft, preview, send, or spend anything. Finding + saving is your whole job.",
+    );
+  }
+  lines.push(
+    "",
+    `When you have saved what you found, call saveProspects one final time with an empty prospects array to close the run — or, if you saved at least one batch, the run closes when your task ends. Report back through the actions only; do not message the member directly.`,
+  );
+  return lines.join("\n");
+}
 ```
 
 `saveProspects` fields (from the action's Zod shape in ACTIONS.md): per prospect — `name`, `business_type`, `city`, `website`, `email`, `phone`, `address` (public fields only, only when published on a page actually opened), `source_name`, `source_url` (exact URL read, byte-for-byte), `fit_notes`. The fit score is computed in code from the stored facts (published email/phone on file scores higher) — the agent never asserts a score. Dedupe is on normalized name + city.
@@ -22,14 +68,65 @@ function prospectMission(
 Note for a rebuild: the mission text names the house install's scanner path (`~/workspace/custom-skills/seo-gaps/scripts/seo_gap_scan.py`). In a member rebuild the same scanner ships inside this kit at `skills/seo-gaps/scripts/seo_gap_scan.py` — run that copy; it is the same engine, never a second one.
 
 ```ts
-function seoAuditMission(runId: number, targets: { id: number; name: string; city: string; website: string }
+function seoAuditMission(runId: number, targets: { id: number; name: string; city: string; website: string }[]): string {
+  const list = targets
+    .map((t) => `- Prospect ${t.id}: ${t.name} (${t.city || "city on file"}) — website: ${t.website}`)
+    .join("\n");
+  return [
+    `You are the SEO audit executor for the Thank You Engine Space (slug: thank-you-engine), sweep run #${runId}. Run the house seo-gaps audit on each business below and write the results back through this Space's saveSeoAudit action. This is the SAME seo-gaps engine the SEO Audit Stage Space uses — do not substitute another scanner, another score, or your own judgement of their site.`,
+    "",
+    "TARGETS:",
+    list,
+    "",
+    "FOR EACH TARGET, run the scanner exactly as the SEO Audit Stage executor does:",
+    `  python3 ~/workspace/custom-skills/seo-gaps/scripts/seo_gap_scan.py <website> --location "<city>" --name "<business name>"`,
+    "",
+    "TIER RULE (hard): a finding labelled replay_stable (sample-, threshold- or timing-derived — slow TTFB, thin pages, title length, script bloat, duplicate titles, few question headings, no lazy loading, few H2s) may only be reported after a SECOND scan reproduces it. So: run the scan; run it a second time; report live_confirmed findings from the scan, and replay_stable findings ONLY when their code appears in both runs. (The Space stamps each finding's tier in code from its code — you never label tiers; you just apply this two-run rule before reporting replay-type codes.) If in doubt about a code's type, treat it as replay-type and require both runs.",
+    "",
+    "WRITE BACK per target with saveSeoAudit: { prospect_id, score (scores.overall from the scanner), grade, limited, findings: up to 8 from findings[] — each { code, severity, title, fix, evidence } with evidence quoting the scanner's measured values, never paraphrased into new numbers }. No invented metrics: every number in the write-back comes out of the scanner output.",
+    "",
+    "CREDIT: each audit is a P&R call on the member's ALREADY-SAVED BYOK / P&R key at the standing rate of 1 credit per audit — settle the charge on the P&R side when you claim the target (create_packaging pattern), exactly as the SEO Audit Stage executor does. There is NO new key setup in this Space and never a house key, no fallback. If the member's existing key is unavailable, or the scan fully fails, or the site blocks the fetch so nothing is measurable, call reportSeoAuditFailed { prospect_id, reason } instead — the Space flips that audit's credit to refunded automatically.",
+    "",
+    "Never contact the business. Never preview, send, or spend on mail — audits and write-backs only.",
+  ].join("\n");
+}
 ```
 
 ## 4. The draft function — `draftForProspect` (verbatim from source, post-A2)
 
 This one function carries BOTH draft prompts: the audited-prospect variant (Gap angle, led by the prospect's real seo-gaps audit) and the standard variant (Manners / Dead List / Reviews angle matched to the one real fact). DM rules: under 60 words, no link pre-reply. Email rules: COPY.md §4 shape, real subject, under 120 words, offer link resolved from the member's record at send time — never typed. `decidePromotion` (CATALOGS.md) may override the caller's offer pick from the prospect's real facts.
 
+**Constraint enforcement (v1.2.0 — code, not just prompt):** the mechanical draft rules are enforced deterministically in `draftForProspect`'s post-processing (`enforceDmBody` / `enforceEmailBody` / `trimToWordLimit` in the shipped source): DM body has URLs stripped and is trimmed to ≤59 words; email body is trimmed to ≤119 words, typed URLs are replaced by the placeholder, and exactly one `[offer link from my record]` is guaranteed; the card message is trimmed to ≤39 words. Trimming prefers a sentence boundary. What remains **prompt-only, honestly**: honesty/angle/style rules (no invented metrics, no promised results, grade-6 plain words) — no code can check those, and the kit does not claim otherwise.
+
 ```ts
+function enforceDmBody(raw: string): string {
+  const noUrls = raw.replace(URL_PATTERN, " ").replace(/\s+/g, " ").trim();
+  return trimToWordLimit(noUrls, 59);
+}
+
+/** Email enforcement: under 120 words, no literal URL anywhere — a typed
+ *  URL becomes the placeholder — and exactly one placeholder present. */
+function enforceEmailBody(raw: string): string {
+  let body = raw.replace(URL_PATTERN, OFFER_LINK_PLACEHOLDER);
+  body = trimToWordLimit(body, 119);
+  const occurrences = body.split(OFFER_LINK_PLACEHOLDER).length - 1;
+  if (occurrences === 0) {
+    // Reserve room for the door line + placeholder before appending.
+    body = `${trimToWordLimit(body, 113)} Worth a look? ${OFFER_LINK_PLACEHOLDER}`.trim();
+  } else if (occurrences > 1) {
+    let seen = 0;
+    body = body.replaceAll(OFFER_LINK_PLACEHOLDER, () =>
+      ++seen === 1 ? OFFER_LINK_PLACEHOLDER : "",
+    ).replace(/\s+/g, " ").trim();
+  }
+  return body;
+}
+
+/** Draft ONE prospect's outreach and store it at Ready. Shared by the
+ *  manual draftOutreach tap and Autopilot auto-drafting. When the
+ *  prospect carries a real seo-gaps audit, the draft is the door-2
+ *  opener: it leads with THEIR audit, naming the pre-phrased tier-correct
+ *  finding lines, with the thank-you card as the vehicle. */
 async function draftForProspect(
   ctx: Ctx,
   db: Db,
@@ -105,8 +202,12 @@ async function draftForProspect(
         "Rules: the DM body is under 60 words; one breath, grade-6 plain words, mirror the reader; no marketing nouns (no synergy, leverage, solutions); never promise replies, leads, customers, income or referrals; no testimonials or invented results; never say a card is on its way or anything has been mailed — nothing has. The dm_label field is just an internal label naming the angle picked, e.g. 'DM — Manners angle'. The card_message is a sample thank-you the business could send its OWN customers, under 40 words, handwritten voice, using the business name.",
       ];
   const result = await ctx.inference.complete(promptLines.join("\n"), { schema: draftSchema });
-  const body = result.dm_body.replace(/^["']|["']$/g, "").trim();
-  const emailBody = result.email_body.replace(/^["']|["']$/g, "").trim();
+  // Code enforcement (D3/I5): the stored drafts ALWAYS satisfy the DM /
+  // email / card constraints, whatever the model returned — see the
+  // enforce* helpers above for exactly what is enforced vs prompt-only.
+  const body = enforceDmBody(result.dm_body.replace(/^["']|["']$/g, ""));
+  const emailBody = enforceEmailBody(result.email_body.replace(/^["']|["']$/g, ""));
+  const cardMessage = trimToWordLimit(result.card_message.replace(/^["']|["']$/g, ""), 39).slice(0, 400);
   await db
     .update(schema.prospects)
     .set({
@@ -117,7 +218,7 @@ async function draftForProspect(
       emailBody,
       dmStage: "ready",
       emailStage: "ready",
-      cardMessage: result.card_message.slice(0, 400),
+      cardMessage,
       updatedAt: new Date(),
     })
     .where(eq(schema.prospects.id, p.id));
@@ -128,7 +229,7 @@ async function draftForProspect(
       ? `DM + email drafts ready for ${p.name} — Gap angle, led by their seo-gaps audit (score ${p.seoScore}/100, top gap: ${p.seoTopGap || "—"}). Drafts only — nothing sent; each channel waits for its own approval.`
       : `DM + email drafts ready for ${p.name} — angle matched to their fact on file. Drafts only — nothing sent; each channel waits for its own approval.`,
   );
-  return { subject: result.dm_label, body, card_message: result.card_message, email_subject: result.email_subject, email_body: emailBody, dm_body: body };
+  return { subject: result.dm_label, body, card_message: cardMessage, email_subject: result.email_subject, email_body: emailBody, dm_body: body };
 }
 ```
 
@@ -321,7 +422,7 @@ Who buys: local businesses that live on repeat customers and referrals — realt
 Input: one line — business type + town, or one business's website URL.
 
 1. Search public sources only: Google Places / public business listings, the business's own website, its public social pages. Open the actual pages; a snippet is not a read.
-2. Collect 6–10 real businesses. For each, save through the Space's `saveProspects` write-back:
+2. Collect 50 real businesses (the Find Leads run size — Dave, 2026-12-03; this supersedes the 6–10 figure in the original playbook text). For each, save through the Space's `saveProspects` write-back:
    - name, business type, city — exactly as the page states them
    - public website; public business email / phone / street address ONLY when published on a page you opened (the street address matters — it's what the first card mails to)
    - source name + the exact source URL you read, copied byte-for-byte

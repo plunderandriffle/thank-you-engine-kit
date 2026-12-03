@@ -1,68 +1,68 @@
 {
   "repo": "plunderandriffle/thank-you-engine-kit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "generated": "2026-12-03",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ is a verbatim export of the live Thank You Engine Space working tree (~/workspace/ts-spaces/thank-you-engine, not a git checkout): 25 files, sha256-verified byte-identical at export (initial Phase B freeze 2026-12-03, plus a same-day re-export of source/server/src/actions.ts to include the live bridge-hardening that landed seconds after the freeze \u2014 owner-only bootstrap + peer identity binding; action count unchanged). ACTIONS.md / PRIVILEGED.md / CATALOGS.md / SCHEMA.md are generated from that source (64 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180. Recompute and compare before relying on a copy.",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ is a verbatim export of the live Thank You Engine Space working tree (~/workspace/ts-spaces/thank-you-engine, not a git checkout): 34 files, sha256-verified byte-identical at export (Phase E correction cycle, 2026-12-03) — the only deliberate divergence is source/package.json, whose @hatch/space-sdk dependency points at the vendored tarball (file:./vendor/space-sdk.tgz, sha256 f403e353079036c5…) instead of the live tree's runtime path, so the kit installs cold on a fresh account. Export includes the Grow copy-CTA client build, the 50-lead caps, code-enforced draft constraints, and the local action-test harness (source/tools/local-harness/). ACTIONS.md / PRIVILEGED.md / CATALOGS.md / SCHEMA.md are generated from that source (64 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180. Recompute and compare before relying on a copy.",
   "files": {
     "ACTIONS.md": {
-      "sha256": "fe0acae0ac999cded5dd3af18cd57c246d11d87af90d16d6d3a8c325dbba6ab6",
-      "bytes": 60062
+      "sha256": "ad38e82f384c94ba86f1d9d219f381d104c101fdd034fb0981537cf0dbe1bc7d",
+      "bytes": 62240
     },
     "AGENT.md": {
-      "sha256": "3833f93f158c86d0221a897646646411cf19bbc83bcda7f0777f36fe96a9ca9c",
-      "bytes": 38428
+      "sha256": "2633e72286dd67fcef868dfd3de0eb5d416fdcb10fe94a9528aa1f4a9d829128",
+      "bytes": 47890
     },
     "BUILD-PROMPT.md": {
-      "sha256": "aa0f152a7e86397dc79f5daf2d3da7f1a7fe30d589581011d8be642b83c6d3f1",
-      "bytes": 10107
+      "sha256": "3b424ab24923658143cbc8a99496bbbc20b249f9675b2a15e02be19d9c6a44fd",
+      "bytes": 13024
     },
     "CATALOGS.md": {
-      "sha256": "044d3e7a05bd485cfdde17e663a12cd80b76edc4ff6f0e95a6680265b91b1599",
-      "bytes": 7749
+      "sha256": "5743c972163481a116fcba91952f30fa2625ac99f9fc2d36c012cd978fe40410",
+      "bytes": 8727
     },
     "EXECUTOR.md": {
-      "sha256": "29dd272f0b362b5da3925635ab1caa373c5d9b13c46f9945b0f8441a91098920",
-      "bytes": 2008
+      "sha256": "1e2b097e3f7cec95b072970229697f65712037056203e1ee98160a1e70bc75ee",
+      "bytes": 6020
     },
     "KEYS.md": {
-      "sha256": "06fd5b4fdb7daa5a10d862a724500a21214287f0cde69df6737648a6844bc641",
-      "bytes": 5388
+      "sha256": "2b883a142d49818f1819d879fad526377addff48e6f4a7bfa1fe221cb7e14780",
+      "bytes": 6787
     },
     "ONBOARDING-AUDIT.md": {
-      "sha256": "e9f6104668c1951f4be69c83a743a9800fe66a3b9a0c3ee9e85a65763df1ec21",
-      "bytes": 3779
+      "sha256": "52fcb09a3f5241d39645254fb47c0e6f98fd07e5eae6a3574cf61be903566575",
+      "bytes": 4757
     },
     "PRIVILEGED.md": {
-      "sha256": "29a36cc9c3c9faba71cea07011ad3e91e4a273ec63cff4621fa5a434dbf02134",
-      "bytes": 12359
+      "sha256": "54e89cd313c8edca90be02b6bd98c5636234f877b2bdfe50d4b01388fbe0ee92",
+      "bytes": 13337
     },
     "README.md": {
-      "sha256": "5dc5b9701ded86f1aef7bab0ae8ff8b8965a7c82f3ff5f1938e9da1773552519",
-      "bytes": 17962
+      "sha256": "0e831429f592d6c43fbb3eda2a93b3a82485c2e3a96b81a8a10278085c4aef93",
+      "bytes": 21000
     },
     "SCHEMA.md": {
       "sha256": "3c4e79f4b278031a1bfabd7e3d3efc5bf0e40006089133798f1949c2d82fa498",
       "bytes": 5340
     },
     "SPEC.md": {
-      "sha256": "6a764ff7335e31bfc2d13d21cc89b2c403300d33233b4c3ec1398a423ddb7570",
-      "bytes": 8794
+      "sha256": "fcc2f67faca5afcd0fd6a4c64f6f2d3fe738d5f8d5cb59aaec83b6ed732236f2",
+      "bytes": 11133
     },
     "THANK-YOU-ENGINE-SCOPED-PROMPT.md": {
-      "sha256": "330e1c69ff96f18ede757b4f3f4623c5fe870edab2d8195bfa96e4cec6f77673",
-      "bytes": 20595
+      "sha256": "4dc043ac34a921e3c31232c2c1e87a6ab68ee3843caeb1e9149ed0ae5bbb0bed",
+      "bytes": 21641
     },
     "VERIFY.md": {
-      "sha256": "53b7b836d2badebf2ebd4ba44ea5ddf31833d331c71fef272208b3253baea083",
-      "bytes": 7364
+      "sha256": "63c422eea66e5a52946a1753c89426cdc96d4255355c9eae4eb69b371a190ef6",
+      "bytes": 10632
     },
     "VERSION": {
-      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+      "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989",
       "bytes": 6
     },
     "screenshots/README.md": {
-      "sha256": "f632337185240f09088913a3f11cf9151a514a96ca3f537ff707fd8d08e0824e",
-      "bytes": 981
+      "sha256": "c4a055debea6cb69ae9a62b25fc1258d270a36965ed23052e0707a70ebd9faff",
+      "bytes": 1959
     },
     "screenshots/home-areas.png": {
       "sha256": "839ccbbf34d7f3fe8f552d685541b064fcf4c76d2854471ebe3c29e6267f1981",
@@ -81,8 +81,8 @@
       "bytes": 13
     },
     "skills/seo-gaps/SKILL.md": {
-      "sha256": "44d4a50320764afee52679b4b5faaccd73e18d3ebea47b8ca0c18d775523e729",
-      "bytes": 16663
+      "sha256": "b281fffb671035c7de6d291c8e1a7a462752f019a37a67b10746ebce429fa401",
+      "bytes": 17641
     },
     "skills/seo-gaps/scripts/crawl_first_fetch.py": {
       "sha256": "8eba77c9b5c12626ec75248a47373a8d599555faa7117f8532a32b2e3fce40f6",
@@ -104,9 +104,17 @@
       "sha256": "fccce8a8292ad1b9428dc7dec3c39dbfdf0c875bb88d37d82b4b97b1fe1f17d9",
       "bytes": 476
     },
+    "source/client/build.mjs": {
+      "sha256": "e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc",
+      "bytes": 361
+    },
+    "source/client/index.html": {
+      "sha256": "9889e2ed8252a8089e13943ef78e680e307d93e60f90d51b046c31c139d17a79",
+      "bytes": 650
+    },
     "source/client/src/App.tsx": {
-      "sha256": "98bec2521a7dcac9835b1b13eee6e1ab86ca5514b93fa860a14cc48987509120",
-      "bytes": 154741
+      "sha256": "054a74f411786437ec49fbfd3c9b0fd377c94707344cef65a9cebc99105f71cb",
+      "bytes": 161328
     },
     "source/client/src/api.ts": {
       "sha256": "b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69",
@@ -123,6 +131,10 @@
     "source/client/src/theme.css": {
       "sha256": "dd9905818ab3e5f03f594d6fe303741f3a023f526d684024a0a81f144d6a464d",
       "bytes": 2047
+    },
+    "source/client/tsconfig.json": {
+      "sha256": "d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971",
+      "bytes": 430
     },
     "source/drizzle/0001_initial.sql": {
       "sha256": "f80c5bf6f7a9bf54eda650a2ac2fcc4390051e8c56a52d5be51e5cbf641b7ba9",
@@ -185,12 +197,16 @@
       "bytes": 2190
     },
     "source/package.json": {
-      "sha256": "f8f557474559b46dbb5134bff4a798039c20ba7214d188033b24ea3f5c4d2340",
-      "bytes": 950
+      "sha256": "cb0b6026dd0c578008142cf9a941174f86ed179ec2e1c3dc883c5a5ba55de7c1",
+      "bytes": 917
+    },
+    "source/server/.generated/privileged.contract.ts": {
+      "sha256": "bc7ae890ef8f141c1e3b3f210891d52db2b501cb379220c1872f57912b5decc0",
+      "bytes": 7549
     },
     "source/server/src/actions.ts": {
-      "sha256": "7aedc1401a00d354ec8a5211cabe34eb3f4e5263f99de58d1b3da0866afa103b",
-      "bytes": 307630
+      "sha256": "4a86458b27725884d4e9909a9d733f4984cac25a3ff05d8845e9f13a45b1c313",
+      "bytes": 312142
     },
     "source/server/src/privileged.ts": {
       "sha256": "f1cbd1fdf703b4314889a31025c08251146cddf1a19594b012bef465b78d5de2",
@@ -200,9 +216,29 @@
       "sha256": "4b9c5b4ba925e72bd3f771ac6221d4ec02486237217db4b79dafdc609cc86888",
       "bytes": 27463
     },
+    "source/server/tsconfig.json": {
+      "sha256": "5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5",
+      "bytes": 343
+    },
     "source/space.json": {
       "sha256": "ed74da0d58764433b0d6f07aa764c74a1374fc3d3c1f0346504378af7e1f535c",
       "bytes": 1270
+    },
+    "source/tools/local-harness/README.md": {
+      "sha256": "250c78f03b7e5efe26af4d4843d07465043bed75a4201ac9e9da39ee9e686fd2",
+      "bytes": 3987
+    },
+    "source/tools/local-harness/harness.ts": {
+      "sha256": "304fdfe0caf8ad5bc6031ed4b4cbab0e873b0533e68372b4f3ee0dee6b8443b2",
+      "bytes": 9314
+    },
+    "source/tsconfig.base.json": {
+      "sha256": "1000b5fb48cee172a53a1ad37c821330b3f48b227f4fc580070b393e1d80ba1f",
+      "bytes": 635
+    },
+    "source/vendor/space-sdk.tgz": {
+      "sha256": "f403e353079036c55939e74703fdcb846c44a354d8ec4ca547832c8a84fa8644",
+      "bytes": 2074567
     }
   },
   "skills": {
@@ -215,8 +251,8 @@
           "bytes": 13
         },
         "SKILL.md": {
-          "sha256": "44d4a50320764afee52679b4b5faaccd73e18d3ebea47b8ca0c18d775523e729",
-          "bytes": 16663
+          "sha256": "b281fffb671035c7de6d291c8e1a7a462752f019a37a67b10746ebce429fa401",
+          "bytes": 17641
         },
         "scripts/crawl_first_fetch.py": {
           "sha256": "8eba77c9b5c12626ec75248a47373a8d599555faa7117f8532a32b2e3fce40f6",
@@ -238,10 +274,7 @@
           "sha256": "fccce8a8292ad1b9428dc7dec3c39dbfdf0c875bb88d37d82b4b97b1fe1f17d9",
           "bytes": 476
         }
-      },
-      "key_names": [],
-      "house_paths_scrubbed": true,
-      "license": "MIT \u2014 methodology adapted from the MIT-licensed claude-seo project (per SKILL.md)"
+      }
     }
   }
 }

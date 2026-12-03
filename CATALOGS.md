@@ -1,5 +1,20 @@
 # CATALOGS — Thank You Engine (code constants, verbatim)
 
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own Muse
+> rebuilds the Thank You Engine Space in that member's account, at that
+> member's request, following these pages. Imperative language here is the
+> specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
+
 Extracted verbatim from `source/server/src/actions.ts` at the 2026-12-03 freeze point. These are code constants in the build — not seed data. Regenerate at every bump; never hand-edit.
 
 ## MAIL_FORMATS — the mail catalog (with per-format trial counts)

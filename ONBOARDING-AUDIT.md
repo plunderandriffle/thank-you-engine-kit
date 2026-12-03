@@ -1,4 +1,19 @@
 # Onboarding Audit — drop-in for every replication kit's BUILD-PROMPT
+
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own Muse
+> rebuilds the Thank You Engine Space in that member's account, at that
+> member's request, following these pages. Imperative language here is the
+> specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
 ## Dave's order, 2026-11-27 · Goes in as Step 0 + Step 1, before any build step
 
 The receiving Muse runs this audit FIRST, in the recipient's own Muse, in one

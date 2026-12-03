@@ -77,6 +77,125 @@ const ANGLES: { name: string; space: string; fits: string; opener: string }[] = 
 
 const STEP_LABELS = ["Connect Thanks.io", "Connect your customers", "Pick the card", "Muse writes the notes"];
 
+// Grow copy-button prompts (Dave, 2026-12-03) — exact texts the member
+// pastes to their own Muse. No links, no vendor name, nothing sent or
+// spent by copying — the prompts tell Muse to resolve any link from the
+// member's own record at the moment of use.
+const GROW_PROMPT_FINISH =
+  "Let's finish my onboarding. Continue my Thank You Engine checklist from wherever I left off, one step at a time, and check each item off only when it's actually done and verified: (1) my Plunder & Riffle bridge record — connect me if I'm not connected; (2) my Muse Mail address confirmed; (3) my customer list connected and cleaned; (4) my mail account signed in (passwords and any phone verification are mine to do, with my own hands); (5) my affiliate code — you get it yourself, save it to my record, then read it back to prove it landed; (6) my links collected once and read back; (7) my first batch of thank-yous to 4–5 past clients — drafts and the exact total shown to me, and nothing ordered until I approve. Then check my Find Leads access and tell me exactly what's left.";
+const GROW_PROMPT_UNLOCK =
+  "Help me unlock Find Leads in my Thank You Engine. It has two gates and both have to be true — either one alone stays locked: (1) the Find Leads purchase, a one-time $19, and (2) my Plunder & Riffle bridge record. Walk me through whichever one I'm missing: if I don't have a bridge record yet, connect me first. For the purchase, resolve the checkout from my Plunder & Riffle record through Affiliate Manager at that moment — never use a link pasted into a Space or into a chat. Any payment or password step is mine to do with my own hands. When both gates are done, prove it: read my Find Leads access back and show me it's open before we use it.";
+const GROW_PROMPT_LEADS =
+  "Run Find Leads for me. My business type and town are in my notes — ask me if you don't have them. Find me 50 leads: real businesses, each one saved with the facts you found and where you found them, anywhere in the world. Find Leads only finds and saves leads — do NOT contact anyone: no DMs, no emails, no outreach of any kind comes out of Find Leads. When the 50 are saved, show me the list and tell me plainly what my options are from there.";
+
+async function copyPromptText(text: string): Promise<boolean> {
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Space iframes can deny the async Clipboard API silently — fall through.
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch {
+    return false;
+  }
+}
+
+function GrowCopyCtas() {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [fallback, setFallback] = useState<{ id: string; text: string } | null>(null);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  async function handleCopy(id: string, text: string) {
+    const ok = await copyPromptText(text);
+    if (ok) {
+      setFallback(null);
+      setCopiedId(id);
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setCopiedId(null), 3500);
+    } else {
+      setCopiedId(null);
+      setFallback({ id, text });
+    }
+  }
+
+  const copiedLabel = "Copied — paste it to your Muse";
+
+  return (
+    <div className="mt-5 rounded-lg border-2 border-[var(--accent)] bg-[var(--surface-alt)] p-4">
+      <h3 className="font-display text-xl font-bold leading-tight">Take it to your Muse</h3>
+      <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[var(--dim)]">
+        Tap a button to copy a ready-made prompt, then paste it to your Muse. Nothing is sent, ordered, or spent by these buttons — they only copy text.
+      </p>
+      <div className="mt-4 grid gap-3">
+        <button
+          type="button"
+          onClick={() => handleCopy("finish", GROW_PROMPT_FINISH)}
+          className="min-h-12 w-full rounded-lg bg-[var(--accent)] px-4 py-3 font-display text-base font-bold text-[var(--accent-ink)]"
+          aria-label="Finish my onboarding — copy the prompt"
+        >
+          {copiedId === "finish" ? copiedLabel : "Finish my onboarding"}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleCopy("unlock", GROW_PROMPT_UNLOCK)}
+          className="min-h-12 w-full rounded-lg border-2 border-[var(--text)] bg-[var(--surface)] px-4 py-3 font-display text-base font-bold"
+          aria-label="Unlock Find Leads — copy the prompt"
+        >
+          {copiedId === "unlock" ? copiedLabel : "Unlock Find Leads"}
+        </button>
+        <div>
+          <p className="mb-2 text-sm font-semibold text-[var(--dim)]">After Find Leads is unlocked</p>
+          <button
+            type="button"
+            onClick={() => handleCopy("leads", GROW_PROMPT_LEADS)}
+            className="min-h-12 w-full rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-display text-base font-bold"
+            aria-label="Find my 50 leads — copy the prompt"
+          >
+            {copiedId === "leads" ? copiedLabel : "Find my 50 leads"}
+          </button>
+        </div>
+      </div>
+      {fallback ? (
+        <div className="mt-4">
+          <p className="text-sm leading-relaxed text-[var(--dim)]" role="status">
+            Automatic copy was blocked — select the text below and copy it manually.
+          </p>
+          <textarea
+            readOnly
+            value={fallback.text}
+            rows={6}
+            aria-label="Prompt text — copy manually"
+            onFocus={(e) => e.currentTarget.select()}
+            className="mt-2 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 text-sm leading-relaxed"
+          />
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function App() {
   const queryClient = useQueryClient();
   const [notice, setNotice] = useState("");
@@ -464,7 +583,7 @@ export function App() {
         <div className="mx-auto max-w-6xl px-4 pb-6 pt-10">
           <h1 className="font-display text-4xl font-bold leading-tight">The Thank You Engine</h1>
           <p className="mt-2 max-w-2xl text-base text-[#a7b0b8]">
-            Send thank-yous to your own customers — Muse does all the work. Find new customers and open with a DM. Three areas, one engine: Send is open, Find Leads is the unlock, Grow joins the ecosystem. And this Space is the first stop — before Mission Control: Muse does the marketing here, and the first sign-up can land on day zero.
+            Send thank-yous to your own customers — Muse does all the work. Find Leads finds new customers — 50 leads, saved with their sources, and it never contacts anyone; outreach is your own Muse's separate lane. Three areas, one engine: Send is open, Find Leads is the Grow unlock, Grow joins the ecosystem. And this Space is the first stop — before Mission Control: Muse does the marketing here, and the first sign-up can land on day zero.
           </p>
           {data?.thanks.testing_mode ? (
             <p className="mt-5 rounded-[10px] border border-[#e8a33d] bg-[#171d23] p-3 text-sm" role="status">
@@ -1328,7 +1447,7 @@ export function App() {
                     <span className="rounded-full bg-[var(--accent)] px-3 py-1 font-display text-sm font-bold text-[var(--accent-ink)]">Lives in Find Leads</span>
                   </div>
                   <p className="mt-2 max-w-3xl text-base leading-relaxed">
-                    You just saw Muse working in this app — finding the leads below, auditing their websites, drafting the openers. Super Muse takes the next step: for any lead on the board, it scripts a short video <strong>from you</strong> to that business.
+                    You just saw Muse working in this app — finding the leads below and auditing their websites. Super Muse takes the next step: for any lead on the board, it scripts a short video <strong>from you</strong> to that business.
                   </p>
                   <div className="mt-4 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
                     <div className="rounded-lg bg-[#171d23] p-3">
@@ -1349,7 +1468,7 @@ export function App() {
                     </div>
                   </div>
                   <p className="mt-3 text-sm text-[var(--ink-panel-dim)]">
-                    Pick any lead on the board below and tap “Personalized video” on its card. Your first 20 leads here are free.
+                    Pick any lead on the board below and tap “Personalized video” on its card. Find Leads is the one-time $19 unlock — it finds 50 leads and never contacts anyone.
                   </p>
                 </section>
 
@@ -1362,12 +1481,12 @@ export function App() {
                     <div className="hidden items-center font-display text-[var(--teal)] sm:flex" aria-hidden="true">→</div>
                     <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-3">
                       <p className="font-display font-semibold text-[var(--teal)]">Engine</p>
-                      <p className="mt-1 text-[var(--dim)]">Prospects found, websites audited, DM openers drafted</p>
+                      <p className="mt-1 text-[var(--dim)]">Prospects found and saved with their sources, websites audited</p>
                     </div>
                     <div className="hidden items-center font-display text-[var(--teal)] sm:flex" aria-hidden="true">→</div>
                     <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-3">
                       <p className="font-display font-semibold text-[var(--teal)]">Out</p>
-                      <p className="mt-1 text-[var(--dim)]">A DM built on one real fact, offering the one Space that fits it</p>
+                      <p className="mt-1 text-[var(--dim)]">Your lead list — 50 found, none contacted. Outreach drafting is your own Muse's separate lane, per-lead, with your approval</p>
                     </div>
                   </div>
 
@@ -1882,6 +2001,7 @@ export function App() {
                     <p className="mt-2 max-w-3xl text-base leading-relaxed">
                       Grow is where this Space joins the Plunder &amp; Riffle ecosystem. Send stays the open front door — no account, no keys, nothing needed. Grow is the other side of that door: the record your work builds, and the machine that pays you for building it. It comes after the win here, not before it — nobody needs Grow, or an upgrade, to start.
                     </p>
+                    <GrowCopyCtas />
                     <div className="mt-4 grid gap-2 text-sm md:grid-cols-3">
                       <div className="rounded-lg bg-[var(--surface-alt)] p-3">
                         <p className="font-display font-bold">Your Affiliate Manager</p>

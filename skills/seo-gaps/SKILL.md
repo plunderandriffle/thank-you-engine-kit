@@ -5,6 +5,21 @@ description: "SEO Gaps — find a local business's search and AI-visibility gaps
 
 # SEO Gaps — find a local business's search + AI-visibility gaps
 
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own Muse
+> rebuilds the Thank You Engine Space in that member's account, at that
+> member's request, following these pages. Imperative language here is the
+> specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
+
 Port of Dave's SEO Audit Factory (github.com/davenamovich/theseoauditfactory — live at theseoauditfactory.vercel.app), whose methodology is adapted from the MIT-licensed claude-seo project (AgriciDaniel/claude-seo). Dave's order, 2026-11-18: port the factory's gap checks as a Muse skill first, so any agent session can run them without the factory app. **Scanner v2 (2026-11-18) bakes in the factory's full audit engine** — check taxonomy, thresholds, scoring, savings scenarios, action plan — verified line-by-line against the factory source (`./seo-factory-src`). The factory code is the source of truth; this skill states scanner coverage honestly where the two differ.
 
 Use when: a business website needs its SEO / AI-search gaps found — as a free gap scan (lead magnet), as the technical-evidence half of an AI Visibility assessment (AI Assessments app, Execution module), or to QA one of our own pages.

@@ -1,12 +1,27 @@
 # SPEC — Thank You Engine (what the rebuild must be)
 
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own Muse
+> rebuilds the Thank You Engine Space in that member's account, at that
+> member's request, following these pages. Imperative language here is the
+> specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
+
 A full-stack TypeScript Space, slug `thank-you-engine`. The home of the
 **Gratitude Agent**: a member's Muse runs their gratitude department —
 watches for the moments a thank-you is owed, drafts the note, gets the
 owner's yes, mails a real card through the member's own thanks.io
 account, and tracks every one.
 
-## The three areas (declared in code; the Space renders what is declared)
+## The areas (declared in code; the Space renders what is declared)
 
 1. **SEND — open, keyless.** The scoped door. A member sends
    thank-yous to their OWN customers: 4-step setup (1 connect thanks.io ·
@@ -19,16 +34,28 @@ account, and tracks every one.
    **referrer's** P&R record via Affiliate Manager (bridge-lite —
    see the referral-chain rule below), because a member with no
    account yet has no record of their own to resolve from.
-2. **FIND LEADS — the unlock area.** Prospecting (the one input:
-   business type + town), SEO audits of prospects' sites, DM opener
-   drafts, and the Super Muse personalized-video flow (a short video
-   from the member to a lead: the business's name in the first three
-   seconds, one real fact on screen, member approves, sent by DM only).
-3. **GROW — locked.** Joins the Plunder & Riffle ecosystem (Affiliate
-   Manager, the referral loop, agents). The lock is enforced server-side
-   by an entitlement read — and it is **never pitched during
-   onboarding**: it surfaces only when the member themselves tries to
-   use Grow / Find Leads.
+2. **FIND LEADS — the Grow unlock (one area, locked).** "Grow" is not
+   a separate area: Find Leads IS the Grow unlock. It does exactly one
+   thing: **find leads.** One run (the one input: business type +
+   town — or any place on earth; the search is unlimited worldwide)
+   finds **50 leads**, each with its public facts and source URLs,
+   saved to the board. **Find Leads contacts no one** — no DM drafts,
+   no email drafts, no videos-by-DM, no conversation-opening of any
+   kind happens inside this area or anywhere in this Space.
+   **The dual gate (never bend): Find Leads opens only when BOTH are
+   true — (1) the member has bought the $19 one-time Find Leads unlock
+   (Whop production record), AND (2) a P&R bridge record exists for
+   the member. Either one alone stays locked. An invite never opens
+   it — an invite carries attribution only.** The lock is enforced
+   server-side by an entitlement read that checks both legs — and it
+   is **never pitched during onboarding**: it surfaces only when the
+   member themselves tries to use Find Leads.
+   *Outreach is a different lane, outside this unlock:* if the member
+   wants the found leads contacted, their own Muse does that
+   separately, outside the paid Space — DM + email through the
+   member's own channels, per-item approval (the Outreach Agent,
+   AGENT.md). That lane is not part of Find Leads, is not unlocked by
+   the $19, and never runs inside this area.
 
 ## The flows
 
@@ -49,12 +76,18 @@ account, and tracks every one.
   paint chain in `source/`, three QA gates) · thanks.io's
   own street-view photo of the customer's address. No home is ever
   invented; a route with no real photo refuses plainly.
-- **Prospecting:** one input → instant dispatch → 6–10 real businesses
-  with public facts + source URLs → DM **and** email drafts matched to
-  each prospect's one real fact (ANGLES: Manners/Gratitude, Gap, Dead
-  List, Reviews) → member approves or skips, per item, per channel.
+- **Find Leads runs:** one input → instant dispatch → **50 real
+  businesses** with public facts + source URLs, saved to the board.
+  The run ends there: nothing is drafted, sent, or opened. Any
+  outreach the member wants happens later, in the separate Outreach
+  Agent lane run by their Muse outside this Space (AGENT.md) — DM
+  **and** email drafts matched to each prospect's one real fact
+  (ANGLES: Manners/Gratitude, Gap, Dead List, Reviews), member
+  approves or skips, per item, per channel, through the member's own
+  channels.
 - **Autopilot (Grow):** the member's standing brief, OFF by default;
-  sweeps find + draft only, on the member's cadence, inside their caps.
+  sweeps find leads only (no drafting, no contact), on the member's
+  cadence, inside their caps.
 
 ## The rules that never bend
 
@@ -66,13 +99,18 @@ account, and tracks every one.
   returns on the member's own account.
 - **Outbound to prospects runs on two channels: DM and email. Postal mail to a
   prospect is retired — never send a prospect a thank-you card, never offer
-  one as proof, never say a card is on its way to them.** The Outreach Agent
-  finds prospects in search, drafts a DM opener **and** an outreach email for
-  each (each built on one real fact, each offering the one Space that fits),
-  and both drafts wait for the member's per-item approval. Approved sends go
-  out through the member's own channels, by their Muse, and are logged with
-  their receipt. The agent never sends unapproved, and never contacts anyone
-  during the search step itself.
+  one as proof, never say a card is on its way to them.** This outbound
+  rule governs the **Outreach Agent lane, which lives OUTSIDE this
+  Space's paid Find Leads unlock** (see area 2): the member's Muse,
+  working separately from the Space, drafts a DM opener **and** an
+  outreach email for each prospect it works (each built on one real
+  fact, each offering the one Space that fits), and both drafts wait
+  for the member's per-item approval. Approved sends go out through
+  the member's own channels, by their Muse, and are logged with their
+  receipt. The agent never sends unapproved, and never contacts anyone
+  during the search step itself. Find Leads itself — the area inside
+  this Space — finds and saves leads only; it drafts nothing and
+  contacts no one.
   A scan is a scan — never dressed up as a sale or a lead.
 - **NO raw links (Dave, 2026-12-03).** The Space carries offer
   IDENTITIES only — IDs, never URLs. Affiliate Manager decides which

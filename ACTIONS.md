@@ -1,5 +1,20 @@
 # ACTIONS — Thank You Engine (generated from live source)
 
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own Muse
+> rebuilds the Thank You Engine Space in that member's account, at that
+> member's request, following these pages. Imperative language here is the
+> specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
+
 Generated 2026-12-03 from `source/server/src/actions.ts` at the Phase B freeze point. **64 actions** — counted from `defineAction` entries in the shipped source; this file, SPEC.md, and the shipped source all carry the same count. Do not hand-edit: regenerate from source at every version bump (STD §5).
 
 Per action: the verbatim `description` from source (it carries the action's side effects and approval gate in the author's own words), then the verbatim Zod `request` and `response` shapes. Mail spend exists only behind the two-tap gate (Preview → Send) and runs through the privileged layer (PRIVILEGED.md); no action in this list sends prospect outreach — DM/email drafts are stored here and sent by the member through their own channels after per-item, per-channel approval.
@@ -134,7 +149,7 @@ const prospectShape = z.object({
 
 ### `getBoard`
 
-**Description (verbatim):** Everything the Thank You Engine renders, across the three declared areas (SEND open / FIND LEADS unlock area / GROW locked — the framework states are declared in code in AREAS; access levels are Dave's decision, the Space renders what is declared). Also the Super Muse personalized-video rows for Find Leads (scripting / ready / approved / sent / failed, each with its code-picked on-screen fact). SEND side: the scoped setup state (current step derived from real state — connection, customers, card pick, notes), the member's own customers (ready / missing-address, drafted notes, skip picks, sent state), import jobs, send batches with preview/order state, the trial balance read live from their thanks.io account, and the member-owned QR pick. GROW side: the member's thanks.io connection state (Factory shape — status, plan, test mode read live; raw key never returned), the mail format catalog with trial math, the offer ladder as IDs only (two fixed doors + the member's offer identities synced from their P&R record — no links in this payload, Affiliate Manager resolves at use time), the thanks.io sign-up door's referral state (the member's referrer snapshot — who invited them — plus whose referral the sign-up will use: the inviter's, the admin default, an honest gap, or the member's un-referred choice; the resolved link itself is never in this payload), the Autopilot standing brief + sweep state, prospects ranked by SEO gap severity then fit score with honesty-checked DM + email drafts, legacy prospect-mail campaigns (read-only — the postal path is retired), funnel counts, runs, sync state, settings picks, and the kept history.
+**Description (verbatim):** Everything the Thank You Engine renders, across the three declared areas (SEND open / FIND LEADS — the Grow unlock itself, dual-gated on the $19 purchase AND a P&R bridge record, find-only: it finds leads and never contacts them / GROW locked — the framework states are declared in code in AREAS; access levels are Dave's decision, the Space renders what is declared). The DM + email drafts on the board belong to the member's own Muse outreach lane — a separate lane outside the Find Leads unlock, drafted from leads the member picks, approved per item per channel, and sent only through the member's own channels. Also the Super Muse personalized-video rows for Find Leads (scripting / ready / approved / sent / failed, each with its code-picked on-screen fact). SEND side: the scoped setup state (current step derived from real state — connection, customers, card pick, notes), the member's own customers (ready / missing-address, drafted notes, skip picks, sent state), import jobs, send batches with preview/order state, the trial balance read live from their thanks.io account, and the member-owned QR pick. GROW side: the member's thanks.io connection state (Factory shape — status, plan, test mode read live; raw key never returned), the mail format catalog with trial math, the offer ladder as IDs only (two fixed doors + the member's offer identities synced from their P&R record — no links in this payload, Affiliate Manager resolves at use time), the thanks.io sign-up door's referral state (the member's referrer snapshot — who invited them — plus whose referral the sign-up will use: the inviter's, the admin default, an honest gap, or the member's un-referred choice; the resolved link itself is never in this payload), the Autopilot standing brief + sweep state, prospects ranked by SEO gap severity then fit score with honesty-checked DM + email drafts, legacy prospect-mail campaigns (read-only — the postal path is retired), funnel counts, runs, sync state, settings picks, and the kept history.
 
 **Request:**
 
@@ -281,7 +296,7 @@ z.object({
 
 ### `startProspectRun`
 
-**Description (verbatim):** THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find 6–10 real prospects (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only.
+**Description (verbatim):** THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find up to 50 real prospects (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only.
 
 **Request:**
 
@@ -363,7 +378,7 @@ z.object({ dispatched: z.boolean(), attempts: z.number() })
 
 ### `draftOutreach`
 
-**Description (verbatim):** Drafts BOTH of one prospect's outreach channels (Dave, 2026-12-03): a DM opener (ANGLES.md — no link in the opener: the link moves only after a reply) AND an outreach email (COPY.md §4 shape — real subject, under 120 words, offer link resolved from the member's record at send time, never typed). Postal mail to a prospect stays retired — no card, ever. The angle is matched to the prospect's one real fact: Manners → Thank You Engine, Dead List → Dead Lead Revival, Reviews → Google Review Engine; if the prospect carries a real seo-gaps audit, the Gap angle leads instead → SEO Audit Stage, naming ONE finding with tier-correct phrasing (live_confirmed as fact, replay_stable only as a scan signal). Also drafts the sample card message the business could send its OWN customers (under 40 words). Both drafts are stored for the member's per-item, per-channel approval — nothing is ever sent from here.
+**Description (verbatim):** The member's Muse OUTREACH lane — separate from the Find Leads unlock, which only finds leads and never contacts anyone (Dave, 2026-12-03). Drafts BOTH of one prospect's outreach channels: a DM opener (ANGLES.md — no link in the opener: the link moves only after a reply) AND an outreach email (COPY.md §4 shape — real subject, under 120 words, offer link resolved from the member's record at send time, never typed). Postal mail to a prospect stays retired — no card, ever. The angle is matched to the prospect's one real fact: Manners → Thank You Engine, Dead List → Dead Lead Revival, Reviews → Google Review Engine; if the prospect carries a real seo-gaps audit, the Gap angle leads instead → SEO Audit Stage, naming ONE finding with tier-correct phrasing (live_confirmed as fact, replay_stable only as a scan signal). Also drafts the sample card message the business could send its OWN customers (under 40 words). Both drafts are stored for the member's per-item, per-channel approval — nothing is ever sent from here.
 
 **Request:**
 
@@ -668,7 +683,7 @@ z.object({ started: z.boolean(), queued: z.number() })
 
 ### `completeSignupResolveJob`
 
-**Description (verbatim):** Signup-resolve write-back: stores the Affiliate-Manager-supplied sign-up link in meta ONLY (signup_resolved_link — transient, never copied into any table the board reads, never returned by getBoard; the member's Muse reads it server-side at sign-up time). The anti-substitution guard lives HERE in code: when the job's snapshot says a referrer IS recorded, resolved_kind must be \"inviter\" — an admin-default link is refused outright; when no referrer is recorded, only \"admin_default\" is accepted. A successful resolve clears any recorded gap and fallback choice.
+**Description (verbatim):** Signup-resolve write-back: stores the Affiliate-Manager-supplied sign-up link in meta ONLY (signup_resolved_link — transient, never copied into any table the board reads, never returned by getBoard; the member's Muse reads it server-side at sign-up time). The anti-substitution guard lives HERE in code: when the job's snapshot says a referrer IS recorded, resolved_kind must be "inviter" — an admin-default link is refused outright; when no referrer is recorded, only "admin_default" is accepted. A successful resolve clears any recorded gap and fallback choice.
 
 **Request:**
 
@@ -708,7 +723,7 @@ okResponse
 
 ### `chooseSignupFallback`
 
-**Description (verbatim):** The member's own choice in the signup honest-gap state (a referrer is recorded but their thanks.io link can't be resolved): \"unreferred\" — sign up without any referral, their call, recorded as their choice; or \"wait\" — hold the sign-up until the inviter saves their link, then resolve again. Only available while a gap is recorded; a later successful resolve (completeSignupResolveJob) clears the choice. This action supplies no link and substitutes nothing.
+**Description (verbatim):** The member's own choice in the signup honest-gap state (a referrer is recorded but their thanks.io link can't be resolved): "unreferred" — sign up without any referral, their call, recorded as their choice; or "wait" — hold the sign-up until the inviter saves their link, then resolve again. Only available while a gap is recorded; a later successful resolve (completeSignupResolveJob) clears the choice. This action supplies no link and substitutes nothing.
 
 **Request:**
 
@@ -765,6 +780,9 @@ okResponse
 
 **Description (verbatim):** LEGACY prospect-campaign preview — RETIRED for new work (postal mail-to-prospects is retired per Dave's corrections; prospect outreach is DM + email). Refuses any campaign that has not already sent; customer mail previews live on the Send side (previewSendBatch). Kept only so historical campaign rows keep their shape.
 
+**Refusal (literal, from source `actions.ts` ~L3335):** for any campaign that has not already sent, this action throws exactly:
+> "Mailing prospects is retired — postal cards to prospects are retired; prospect outreach is DM + email through the Outreach Agent. To mail your own customers, use the Send side: a send batch previews and sends from there."
+
 **Request:**
 
 ```ts
@@ -780,6 +798,9 @@ z.object({ total: z.string(), proof_urls: z.array(z.string()) })
 ### `sendCampaign`
 
 **Description (verbatim):** LEGACY prospect-campaign send — RETIRED (postal mail-to-prospects is retired per Dave's corrections). Refuses any campaign that has not already sent; customer mail sends live on the Send side (sendSendBatch, the separate spend tap there).
+
+**Refusal (literal, from source `actions.ts` ~L3410):** for any campaign that has not already sent, this action throws exactly:
+> "Mailing prospects is retired — postal cards to prospects are retired; prospect outreach is DM + email through the Outreach Agent. To mail your own customers, use the Send side: a send batch previews and sends from there."
 
 **Request:**
 
