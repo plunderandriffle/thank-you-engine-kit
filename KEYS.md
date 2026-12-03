@@ -29,6 +29,15 @@ through its own connectors and writes the results back.
 | 4 | **Plunder & Riffle bridge record (P&R MCP)** | The **bridge-lite connect** — step 0 of the scoped flow, three jobs only: (1) the attribution snapshot (who referred this member — first arrival wins, snapshotted once, never re-derived); (2) resolving the thanks.io signup link from the **referrer's** record at signup time (row 2's ladder); (3) saving the member's **own** Thanks.io affiliate code after signup (`save_my_offer`, step `thanksio`, read back with `list_my_offers`) — joining ≠ owning. After the first win it also carries the Affiliate Manager, offer sync + promotion resolution, and one leg of the Find Leads unlock check: **Find Leads is dual-gated — it opens only with BOTH this bridge record AND the $19 one-time Find Leads purchase (Whop production record); either alone stays locked, and an invite never opens it.** | **Required — bridge-lite.** No BYOK spend, no Mission Control, no full onboarding rides on it. Send's mail itself still runs on the member's own thanks.io account (row 2) — the connect is never a payment or usage gate. | The member arrives with a prompt carrying a bridge code: their giver's gift invite (crafted via /bridge-code, which stashes `?gift=` and registers the gift server-side when the setup prompt is crafted), or a code the member mints themselves at /bridge-code when nobody referred them. A cold download of the public kit cannot resolve any link — the connect is the gate. | `list_my_offers` read-back shows the member's own saved Thanks.io link on their record; the signup-link resolution reads back which record the link came from (referrer / admin default / honest gap). |
 | 5 | **The member's existing BYOK / P&R key** | Grow-side SEO audits only (Autopilot sweeps): each audit runs on the member's existing key at the standing 1-credit rate, capped per sweep by the brief they set. No separate in-Space BYOK flow exists or is built. | Optional — Grow only | Already on the member's P&R record if they have one; Send never waits on it. | One audit write-back (`saveSeoAudit`) lands with score + tier-stamped findings, or an honest failure with the credit refunded. |
 
+**Environment names the shipped source reads (names only, never
+values):** `THANKS_IO_CLIENT_PATH` — optional explicit path to the
+member's own thanks.io connector helper; `SPACE_WORKSPACE_ROOT` —
+optional override for the member's workspace root (defaults to
+`~/workspace`), from which the connector helper, the paint-lane
+reference paintings, and the executor's painting files all resolve
+(PRIVILEGED.md §"Vendor client — the cold route"). Neither is a
+credential; both are the member's own machine layout.
+
 **Explicitly NOT needed:** no Whop purchase **for Send** (Send is free —
 the $19 Whop purchase is only one of the two legs of the Find Leads
 dual gate, alongside the row-4 bridge record; neither leg alone opens

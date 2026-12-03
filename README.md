@@ -22,7 +22,7 @@ This kit rebuilds the **Thank You Engine** — the home of the
 for the moments a thank-you is owed, drafts the note, gets the owner's
 yes, mails a real card to their customers, and tracks every one.
 
-**Version 1.1.1** · Repo: `plunderandriffle/thank-you-engine-kit` ·
+**Version 1.1.2** · Repo: `plunderandriffle/thank-you-engine-kit` ·
 **Lane:** this is a free house Space given away as a first-win door —
 Lane 1's shelf, at no price: the Send side is free, and the Grow /
 Find Leads unlock is a separate ecosystem step that is never part of
@@ -215,9 +215,11 @@ Outreach Agent lane outside this Space.
 
 ## Kit deviations from the live house Space (2026-12-03 correction cycle)
 
-This kit's `source/` is a verbatim export of the live house Space with
-exactly two packaging deviations, both deliberate and both documented
-here — the live house Space itself is unchanged (its deploy is held):
+This kit's `source/` began as a verbatim export of the live house
+Space. The packaging deviations below are deliberate and documented —
+the live house Space itself is unchanged (its deploy is held), and
+each deviation exists so a cold build from this kit alone works and
+tells the truth:
 
 1. **`source/package.json`** — the Space SDK dependency points at the
    vendored tarball (`file:./vendor/space-sdk.tgz`, shipped in this kit)
@@ -227,6 +229,31 @@ here — the live house Space itself is unchanged (its deploy is held):
    (Dave, 2026-12-03: Find Leads = 50 leads), where the live house
    Space still carries its older 6–10 / batch-10 text. Autopilot
    sweeps keep their own member-set batch size, unchanged.
+3. **Vendor-client cold route (v1.1.2, Phase E finding N1)** — the
+   privileged layer resolves the mail-vendor client from the MEMBER's
+   own connector registration (`THANKS_IO_CLIENT_PATH`, else
+   `<SPACE_WORKSPACE_ROOT>/custom-connectors/custom.thanks-io/bin/client.py`),
+   never a hardcoded house path; the two file-reading handlers confine
+   to the member's workspace root the same way. PRIVILEGED.md
+   §"Vendor client — the cold route" is the contract.
+4. **Paint-lane assets ship in the kit (v1.1.2, finding N2)** — the
+   four approved style-reference paintings are IN the kit at
+   `source/assets/style-references/` (byte-identical to the approved
+   Closing Frame references) and install to
+   `<workspace>/thank-you-engine/assets/style-references/` at build
+   time (BUILD-PROMPT Step 1b); `PAINT_FILE_DIR` resolves under the
+   member's workspace too. No house path remains in the shipped
+   server/client source.
+5. **Find Leads dual gate enforced in the kit source (v1.1.2,
+   finding N3)** — `startProspectRun` checks a recorded entitlement
+   read-back (`recordFindLeadsEntitlement`: both the $19 Whop
+   purchase leg AND the P&R bridge-record leg, read by the member's
+   Muse where they live) before creating a run, and refuses with a
+   readable locked reason when either is missing; Autopilot sweeps
+   wait the same way, and `getBoard` exposes `find_leads_access`.
+   The hosted house architecture resolves the same two legs
+   bridge-side in whoparmy (`resolveFindLeadsAccess`); this is the
+   identical rule, enforced in-Space for a cold rebuild.
 
 ## The rules that never bend
 
@@ -263,7 +290,7 @@ here — the live house Space itself is unchanged (its deploy is held):
 |---|---|
 | `README.md` | This front door — the mission, the procedure, the rules. |
 | `MANIFEST.json` | sha256 + byte size for every file, plus the version. Verify before relying on a copy. |
-| `VERSION` | The kit version: 1.1.1. |
+| `VERSION` | The kit version: 1.1.2. |
 | `ONBOARDING-AUDIT.md` | Step 0 + Step 1 of every build: skills need-vs-have, keys need-vs-have, the setup report that gates the build. |
 | `BUILD-PROMPT.md` | The paste-ready build order for a recipient's Muse — audit first, then the build, one verification per lane, closing setup report. |
 | `SPEC.md` | What the Space is: the areas (Send open; Find Leads — the Grow unlock), the flows, the action contract, the rules in build form. |
@@ -272,7 +299,7 @@ here — the live house Space itself is unchanged (its deploy is held):
 | `KEYS.md` | The keys/connections checklist — service, purpose, required/optional, where the recipient gets their own, the verification call. Names only. |
 | `THANK-YOU-ENGINE-SCOPED-PROMPT.md` | The member-facing scoped prompt: the first-win walkthrough a member pastes into their own Muse. |
 | `source/` | The buildable source: verbatim pinned export of the live Space — `space.json`, `package.json`, `server/src/` (actions, schema, privileged), `client/src/`, and `drizzle/` (all 14 migrations). Byte-identical to the live tree at the export date in MANIFEST.json (sha256-verified). |
-| `ACTIONS.md` | All 64 actions: verbatim descriptions + Zod request/response shapes, generated from `source/server/src/actions.ts`; the `getBoard` payload spelled out key by key. |
+| `ACTIONS.md` | All 65 actions: verbatim descriptions + Zod request/response shapes, generated from `source/server/src/actions.ts`; the `getBoard` payload spelled out key by key. |
 | `PRIVILEGED.md` | The 12 privileged-layer contracts (thanks.io account, preview-order, send, Studio, image templates, order reads, painting publish): shapes, capabilities, registration, and the test-mode read that proves each. |
 | `AGENT.md` | The Outreach Agent verbatim: search mission, both draft prompts (DM + email), ANGLES opener shapes, COPY §4 email shape, follow-up/reply rules, the channel rule. |
 | `CATALOGS.md` | Code-constant catalogs verbatim: `MAIL_FORMATS` with per-format trial counts, `FIXED_OFFERS`, and the full `decidePromotion` matrix. |
@@ -310,7 +337,7 @@ for Thank You Engine; that entry (depth `scoped`, prompt-only
 handover via the scoped prompt in this kit) is how a giver's Muse
 finds this kit at give time.
 
-**Honest state of v1.1.1:** v1.1.1 is the correction-cycle release on top of v1.1.0 (which made the kit buildable): every document now carries a provenance header framing it as this kit's build specification; Find Leads is corrected to find-only (50 leads, dual gate) with outreach relocated to the member-Muse lane in AGENT.md; the SDK ships vendored in the kit; the scoped prompt's outreach step is reworded to match. v1.1.0 made the kit buildable — the
+**Honest state of v1.1.2:** v1.1.2 is the N-fix release on top of v1.1.1: the Phase E cold re-run's deeper findings are fixed in the shipped source — the privileged vendor client resolves from the member's own environment (no house path, N1), the paint lane's four style-reference paintings ship in the kit with member-relative paths (N2), the Find Leads dual gate is enforced in code via a recorded entitlement read-back with a VERIFY fixture and harness checks (N3), VERIFY Fixture 2 and the docs tell one story about the outreach lane (N4), and the harness README is kit-relative (N5). Verified in this cycle from the kit tree itself: cold `bun install`, server + client typechecks clean, local harness 18/18 PASS. v1.1.1 was the correction-cycle release on top of v1.1.0 (which made the kit buildable): every document now carries a provenance header framing it as this kit's build specification; Find Leads is corrected to find-only (50 leads, dual gate) with outreach relocated to the member-Muse lane in AGENT.md; the SDK ships vendored in the kit; the scoped prompt's outreach step is reworded to match. v1.1.0 made the kit buildable — the
 verbatim `source/` export (25 files, sha256-verified against the live
 tree at export), the generated ACTIONS.md (64 actions) and
 PRIVILEGED.md (12 contracts), AGENT.md with the Outreach Agent's

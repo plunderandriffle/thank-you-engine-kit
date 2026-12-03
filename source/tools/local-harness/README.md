@@ -7,14 +7,15 @@ Fixtures 1/2/4 could not be executed locally.
 ## Run it
 
 ```bash
-cd ~/workspace/ts-spaces/thank-you-engine
+cd source            # this kit's source/ directory
+bun install          # cold-installs from the vendored SDK tarball
 bun run tools/local-harness/harness.ts
 ```
 
 Exit 0 = all checks passed. It writes only to `/tmp/tye-local-harness.db`
 (deleted at start) — never to the Space's `app.db`, never to `.space-build/`.
 
-## What it CAN run (verified 2026-12-03, all 12 checks PASS)
+## What it CAN run (verified 2026-12-03, all 18 checks PASS — the original 12 plus the v1.1.2 dual-gate set)
 
 - Applies all 14 drizzle migrations to a fresh temp SQLite DB
   (result: 19 tables — matches the Phase E coordinator count).
@@ -45,13 +46,24 @@ Exit 0 = all checks passed. It writes only to `/tmp/tye-local-harness.db`
     and the stored row matches the returned drafts (D3).
   - `previewSendBatch` — response is exactly `{ total, proof_urls }`
     (the D5 shape), total summed from the privileged fixture.
+  - The **Find Leads dual gate** (N3, kit v1.1.2): with no entitlement
+    read-back recorded, `startProspectRun` refuses with the readable
+    locked reason and creates no run; with only the purchase leg
+    recorded (`recordFindLeadsEntitlement`) it still refuses; with
+    both legs recorded it dispatches. The harness proves the in-Space
+    enforcement of a recorded read-back — the live reads themselves
+    (the member's Whop purchase, the bridge's `check_my_unlock`)
+    happen member-side and are not simulated here.
 
 ## What it CANNOT run
 
 - **The host worker / dispatch layer.** It calls handlers directly; it
-  does not prove the built bundle, the worker's action scanning, cron
-  scheduling (`space.json` `managedCronJobs`), or entitlement checks —
-  those live in the host runtime, not in this source tree.
+  does not prove the built bundle, the worker's action scanning, or
+  cron scheduling (`space.json` `managedCronJobs`) — those live in the
+  host runtime, not in this source tree. (The Find Leads gate IS
+  proven here since v1.1.2 — it is action-layer code, not a host
+  entitlement service; the live member-side read-backs behind it are
+  the part that stays unproven locally.)
 - **Real privileged handlers.** `server/src/privileged.ts` implementations
   (thanks.io API calls, here.now publishing) are replaced by fixtures;
   the harness proves the *action-side* contract use, not the vendor lane.

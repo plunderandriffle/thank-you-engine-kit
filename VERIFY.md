@@ -50,7 +50,16 @@ with the fixture customer → `draftCustomerNotes` → `createSendBatch` →
   (`thanksOrderReads` / board) states: accepted in test mode, **$0.00
   charged, nothing mailed**.
 
-## Fixture 2 — Test prospect WITH a published email (the Outreach Agent)
+## Fixture 2 — Test prospect WITH a published email (the member-Muse Outreach lane)
+
+> **Whose capability this tests (kit v1.1.2 — finding N4, one story):**
+> outreach drafting is the **member-Muse capability** armed by
+> AGENT.md, operating on a lead that Find Leads found and stored.
+> It is NOT part of the Find Leads unlock: Find Leads only finds
+> (Fixture 5's gate governs the run that finds this prospect);
+> drafting happens in the member-Muse lane, per-item approval,
+> sends only through the member's own channels. The `draftOutreach`
+> action below is the write-back surface that lane uses.
 
 **Input:**
 ```json
@@ -60,7 +69,8 @@ with the fixture customer → `draftCustomerNotes` → `createSendBatch` →
   "fit_notes": "Reviews repeatedly mention the personal touches and hand-written notes tucked into orders." }
 ```
 
-**Flow:** `startProspectRun` with the line `florist in Cincinnati` (or a
+**Flow:** (on an install where Fixture 5's dual gate reads unlocked)
+`startProspectRun` with the line `florist in Cincinnati` (or a
 manual run whose agent saves this prospect) → `saveProspects` with the
 fixture prospect → `draftOutreach` → `setProspectStage` per channel.
 
@@ -121,6 +131,34 @@ P&R record.
 batches, runs, sync state, settings, and history sections the ACTIONS.md
 shape declares. An empty install returns honest empty states, not errors.
 
+## Fixture 5 — Find Leads dual gate, enforced in code (kit v1.1.2)
+
+**Input:** a fresh rebuilt install (no entitlement read-back recorded),
+then `recordFindLeadsEntitlement` read-backs in three states.
+
+**Expected, in order:**
+1. **No record:** `startProspectRun` with any valid line refuses with
+   the readable locked reason ("no entitlement read-back has been
+   recorded yet… both legs together"), creates NO run row, and
+   dispatches nothing. `getBoard.find_leads_access` reads
+   `{ unlocked: false, purchase_ok: false, bridge_record_ok: false, checked_at: "" }`
+   and the board's Find Leads area state stays `unlock`.
+2. **One leg only:** after `recordFindLeadsEntitlement
+   { purchase_ok: true, bridge_record_ok: false }`, `startProspectRun`
+   still refuses, naming the missing bridge-record leg. The mirror
+   case (bridge record only) refuses naming the missing $19 purchase.
+3. **Both legs:** after `recordFindLeadsEntitlement
+   { purchase_ok: true, bridge_record_ok: true }`, the same
+   `startProspectRun` call creates the run and dispatches;
+   `getBoard.find_leads_access.unlocked` reads `true` and the Find
+   Leads area state reads `open`.
+4. **Autopilot:** with the gate locked, a sweep attempt returns the
+   locked error and creates no run.
+- The harness (below) executes cases 1–3 plus the both-legs dispatch
+  locally. The live read-backs behind the record (the member's Whop
+  purchase + bridge `check_my_unlock`) happen member-side — the Space
+  never self-asserts a leg.
+
 ## Local action-test harness (runs Fixtures 1/2/4 without the host runtime)
 
 The kit ships a local harness at `source/tools/local-harness/` (`harness.ts` + its own README). It applies all 14 migrations to a temporary SQLite database (19 tables), wraps the shipped action handlers the way the host worker does, and stubs the three things only the host can really provide: `ctx.inference.complete` (returns fixture responses), the privileged handlers (stubbed by contract name), and task spawning. Run it from `source/` after `bun install`:
@@ -129,7 +167,7 @@ The kit ships a local harness at `source/tools/local-harness/` (`harness.ts` + i
 bun tools/local-harness/harness.ts
 ```
 
-It exercises: a 50-lead `saveProspects` write-back (and that 51 is refused), the Autopilot `batch_size` cap at 50, `draftForProspect` constraint enforcement against a deliberately violating fixture draft (DM ≤59 words with no URL, email ≤119 words with exactly one `[offer link from my record]`, card ≤39 words, stored draft = returned draft), and `previewSendBatch` returning exactly `{total, proof_urls}`. **Limits, stated plainly:** the harness does not run the host worker, cron, entitlement checks, real inference, or real privileged calls (no mail is sent, no vendor account is touched) — Fixtures 1's executed send and 3's live attribution read-backs still need the member's own account and the live connect leg (see the checklist below).
+It exercises: a 50-lead `saveProspects` write-back (and that 51 is refused), the Autopilot `batch_size` cap at 50, `draftForProspect` constraint enforcement against a deliberately violating fixture draft (DM ≤59 words with no URL, email ≤119 words with exactly one `[offer link from my record]`, card ≤39 words, stored draft = returned draft), `previewSendBatch` returning exactly `{total, proof_urls}`, and — since v1.1.2 — the **Find Leads dual gate** (Fixture 5's local cases: no record → refusal with no run created, one leg → still refused, both legs → the run dispatches; 18 checks in all). **Limits, stated plainly:** the harness does not run the host worker or cron, real inference, or real privileged calls (no mail is sent, no vendor account is touched), and it does not perform the live entitlement read-backs themselves (the member's Whop purchase + bridge reads happen member-side; the harness proves the in-Space enforcement of the recorded result) — Fixtures 1's executed send and 3's live attribution read-backs still need the member's own account and the live connect leg (see the checklist below).
 
 ## The fresh-account rebuild checklist (Phase E — the gate)
 
@@ -162,7 +200,7 @@ Reproduced from the packaging standard §6. One forced invention = fail.
    builder must invent** — a shape, a contract, a mission text, a
    catalog value, a channel rule — is logged as a packaging defect
    naming the file that should have carried it.
-5. **Fixtures.** Run Fixtures 1–4 above, unchanged.
+5. **Fixtures.** Run Fixtures 1–5 above, unchanged.
 6. **First win.** From the rebuilt Space: Muse Mail confirmed → the
    inviter's thanks.io link resolved from the record → the member's own
    affiliate code saved + `list_my_offers` read-back → links collected

@@ -25,6 +25,35 @@ Generated 2026-12-03 from the live source: contract shapes are verbatim from `so
 - Blocked by design (source header): no buy-targeted-leads, no create-campaign / set-campaign-active, no webhooks — tracking polls the order reads only.
 - Error shape, every contract: the response object always carries `ok: boolean` and `error: string` (`error` is empty on success; handlers return `ok: false` + the reason rather than throwing across the boundary).
 
+## Vendor client — the cold route (kit v1.1.2, Phase E finding N1)
+
+The mail handlers shell out to ONE program: the **member's own**
+registered thanks.io connector helper, `client.py`. There is no
+hardcoded house path anywhere in the shipped source. Resolution, in
+`source/server/src/privileged.ts`, in order:
+
+1. **`THANKS_IO_CLIENT_PATH`** (environment) — an explicit path to the
+   member's connector helper, when their registration produced it
+   somewhere non-standard.
+2. **`<SPACE_WORKSPACE_ROOT>/custom-connectors/custom.thanks-io/bin/client.py`** —
+   `SPACE_WORKSPACE_ROOT` (environment) defaults to the member's own
+   workspace, `~/workspace` — exactly where a Muse custom-connector
+   registration for thanks.io (the `custom_connector_setup` flow, the
+   member's own thanks.io API key entered through secure entry)
+   installs its helper.
+
+So the cold route a rebuilding Muse follows is: (1) the member
+connects their own thanks.io account through the connector setup
+(KEYS.md row 2 — their key, secure entry, never a value in this kit);
+(2) confirm the helper exists at the resolved path; (3) the
+`thanksAccountInfo` contract is the verification call — it must return
+the member's own account (plan, test mode, balance). If the helper is
+missing, every mail contract returns `ok: false` with an error naming
+the resolved path and this route — nothing fails silently and no
+vendor call is attempted. The same `SPACE_WORKSPACE_ROOT` root confines
+the two file-reading handlers (`publishPaintingToHereNow`,
+`readImageFile`): paths outside the member's workspace are refused.
+
 ## Contracts
 
 ### `thanksAccountInfo`

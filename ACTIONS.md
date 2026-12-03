@@ -15,76 +15,77 @@
 > through secure entry (this kit carries key names only, never values).
 
 
-Generated 2026-12-03 from `source/server/src/actions.ts` at the Phase B freeze point. **64 actions** — counted from `defineAction` entries in the shipped source; this file, SPEC.md, and the shipped source all carry the same count. Do not hand-edit: regenerate from source at every version bump (STD §5).
+Generated 2026-12-03 from `source/server/src/actions.ts` at the Phase B freeze point. **65 actions** — counted from `defineAction` entries in the shipped source; this file, SPEC.md, and the shipped source all carry the same count. Do not hand-edit: regenerate from source at every version bump (STD §5).
 
 Per action: the verbatim `description` from source (it carries the action's side effects and approval gate in the author's own words), then the verbatim Zod `request` and `response` shapes. Mail spend exists only behind the two-tap gate (Preview → Send) and runs through the privileged layer (PRIVILEGED.md); no action in this list sends prospect outreach — DM/email drafts are stored here and sent by the member through their own channels after per-item, per-channel approval.
 
 ## Index
 
 1. `getBoard`
-2. `startProspectRun`
-3. `saveProspects`
-4. `reportRunFailed`
-5. `retryRun`
-6. `draftOutreach`
-7. `setProspectStage`
-8. `startLeadVideo`
-9. `saveLeadVideo`
-10. `reportLeadVideoFailed`
-11. `setLeadVideoStage`
-12. `queueOffersSync`
-13. `runOffersSync`
-14. `completeSyncJob`
-15. `failSyncJob`
-16. `queuePromotionResolve`
-17. `runPromotionResolve`
-18. `completeResolveJob`
-19. `recordReferrer`
-20. `queueSignupResolve`
-21. `runSignupResolve`
-22. `completeSignupResolveJob`
-23. `reportSignupResolveGap`
-24. `chooseSignupFallback`
-25. `recordCustomerSource`
-26. `setCampaignMessage`
-27. `previewCampaign`
-28. `sendCampaign`
-29. `refreshTracking`
-30. `checkThanksConnection`
-31. `saveCardPick`
-32. `saveBrand`
-33. `setArtPublishOptIn`
-34. `startCustomerImport`
-35. `saveCustomers`
-36. `reportImportFailed`
-37. `draftCustomerNotes`
-38. `setCustomerSkipped`
-39. `createSendBatch`
-40. `previewSendBatch`
-41. `sendSendBatch`
-42. `startStudioDesign`
-43. `refreshStudioDesign`
-44. `refineStudioDesign`
-45. `useStudioArt`
-46. `setArtRoute`
-47. `startHomeRender`
-48. `completeHomeRender`
-49. `reportHomeRenderFailed`
-50. `useStreetViewArt`
-51. `trackArtworkQr`
-52. `queuePayItForward`
-53. `updateSettings`
-54. `saveAutopilotBrief`
-55. `setAutopilotEnabled`
-56. `runAutopilotSweep`
-57. `saveSeoAudit`
-58. `reportSeoAuditFailed`
-59. `executorBackstop`
-60. `gatewayBridgeInfo`
-61. `gatewayGetBoard`
-62. `gatewayRequestThankYou`
-63. `gatewaySetBridgeToken`
-64. `gatewaySetOwnerMemberIds`
+2. `recordFindLeadsEntitlement`
+3. `startProspectRun`
+4. `saveProspects`
+5. `reportRunFailed`
+6. `retryRun`
+7. `draftOutreach`
+8. `setProspectStage`
+9. `startLeadVideo`
+10. `saveLeadVideo`
+11. `reportLeadVideoFailed`
+12. `setLeadVideoStage`
+13. `queueOffersSync`
+14. `runOffersSync`
+15. `completeSyncJob`
+16. `failSyncJob`
+17. `queuePromotionResolve`
+18. `runPromotionResolve`
+19. `completeResolveJob`
+20. `recordReferrer`
+21. `queueSignupResolve`
+22. `runSignupResolve`
+23. `completeSignupResolveJob`
+24. `reportSignupResolveGap`
+25. `chooseSignupFallback`
+26. `recordCustomerSource`
+27. `setCampaignMessage`
+28. `previewCampaign`
+29. `sendCampaign`
+30. `refreshTracking`
+31. `checkThanksConnection`
+32. `saveCardPick`
+33. `saveBrand`
+34. `setArtPublishOptIn`
+35. `startCustomerImport`
+36. `saveCustomers`
+37. `reportImportFailed`
+38. `draftCustomerNotes`
+39. `setCustomerSkipped`
+40. `createSendBatch`
+41. `previewSendBatch`
+42. `sendSendBatch`
+43. `startStudioDesign`
+44. `refreshStudioDesign`
+45. `refineStudioDesign`
+46. `useStudioArt`
+47. `setArtRoute`
+48. `startHomeRender`
+49. `completeHomeRender`
+50. `reportHomeRenderFailed`
+51. `useStreetViewArt`
+52. `trackArtworkQr`
+53. `queuePayItForward`
+54. `updateSettings`
+55. `saveAutopilotBrief`
+56. `setAutopilotEnabled`
+57. `runAutopilotSweep`
+58. `saveSeoAudit`
+59. `reportSeoAuditFailed`
+60. `executorBackstop`
+61. `gatewayBridgeInfo`
+62. `gatewayGetBoard`
+63. `gatewayRequestThankYou`
+64. `gatewaySetBridgeToken`
+65. `gatewaySetOwnerMemberIds`
 
 ## Shared shapes (verbatim from source)
 
@@ -250,6 +251,12 @@ z.object({
       areas: z.array(
         z.object({ id: z.string(), name: z.string(), state: z.string(), state_label: z.string(), blurb: z.string(), hook: z.string() }),
       ),
+      find_leads_access: z.object({
+        unlocked: z.boolean(),
+        purchase_ok: z.boolean(),
+        bridge_record_ok: z.boolean(),
+        checked_at: z.string(),
+      }),
       lead_videos: z.array(leadVideoShape),
       history: z.array(z.object({ id: z.number(), kind: z.string(), text: z.string(), created_at: z.string() })),
       send: z.object({
@@ -294,9 +301,34 @@ z.object({
     })
 ```
 
+### `recordFindLeadsEntitlement`
+
+**Description (verbatim):** Find Leads dual-gate read-back (kit v1.1.2 — Phase E finding N3): the member's Muse records the entitlement it read where the two legs live — the $19 one-time Find Leads purchase on the member's Whop record AND the member's P&R bridge record (the bridge's check_my_unlock / list_my_spaces read-backs). The Space never self-asserts either leg: no record, or a record with a leg missing, leaves Find Leads locked — startProspectRun refuses with a readable reason and dispatches nothing, and Autopilot sweeps wait. Re-recording overwrites the previous read-back (the latest honest read wins). An invite never opens Find Leads.
+
+**Request:**
+
+```ts
+z.object({
+  purchase_ok: z.boolean(),
+  bridge_record_ok: z.boolean(),
+  source: z.string().trim().max(200).default(""),
+})
+```
+
+**Response:**
+
+```ts
+z.object({
+  unlocked: z.boolean(),
+  purchase_ok: z.boolean(),
+  bridge_record_ok: z.boolean(),
+  checked_at: z.string(),
+})
+```
+
 ### `startProspectRun`
 
-**Description (verbatim):** THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find up to 50 real prospects (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only.
+**Description (verbatim):** THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find up to 50 real prospects (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only. DUAL GATE ENFORCED HERE (kit v1.1.2): before the run row is created, the recorded Find Leads entitlement read-back must show BOTH legs — the $19 purchase AND the P&R bridge record (recordFindLeadsEntitlement); otherwise the call refuses with the readable locked reason and nothing is created or dispatched.
 
 **Request:**
 

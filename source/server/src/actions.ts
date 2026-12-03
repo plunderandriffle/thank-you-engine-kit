@@ -26,6 +26,8 @@ import { defineAction, z, type ActionsModule, type Ctx } from "@hatch/space-sdk"
 import { ThanksPrivileged } from "@space/privileged";
 import { asc, desc, eq } from "drizzle-orm";
 import * as schema from "./schema";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 /* ---------------- THANKS.IO CONSTANTS (copied from Pat's Factory) -------- */
 
@@ -125,6 +127,52 @@ async function setMeta(db: Db, key: string, value: string): Promise<void> {
     .insert(schema.meta)
     .values({ key, value })
     .onConflictDoUpdate({ target: schema.meta.key, set: { value } });
+}
+
+/* ----- FIND LEADS DUAL GATE — enforced in code (kit v1.1.2, Phase E
+ * finding N3). Find Leads opens only with BOTH legs, and the Space never
+ * self-asserts either one:
+ *   (a) the $19 one-time Find Leads purchase (the member's Whop record), and
+ *   (b) the member's P&R bridge record.
+ * The member's Muse reads both legs where they live — the Whop purchase
+ * record and the bridge read-backs (check_my_unlock / list_my_spaces) —
+ * and records the result through recordFindLeadsEntitlement. No record,
+ * or a record with either leg missing, = LOCKED: startProspectRun refuses
+ * with the readable reason below and dispatches nothing, and Autopilot
+ * sweeps wait. In the hosted house architecture whoparmy resolves the
+ * same two legs bridge-side (resolveFindLeadsAccess); this in-Space check
+ * enforces the identical rule for a build from this kit alone. An invite
+ * never opens Find Leads. */
+const FIND_LEADS_PURCHASE_META_KEY = "find_leads_purchase_ok";
+const FIND_LEADS_BRIDGE_META_KEY = "find_leads_bridge_record_ok";
+const FIND_LEADS_CHECKED_AT_META_KEY = "find_leads_entitlement_checked_at";
+
+async function findLeadsAccess(db: Db): Promise<{
+  unlocked: boolean;
+  purchase_ok: boolean;
+  bridge_record_ok: boolean;
+  checked_at: string;
+}> {
+  const purchase_ok = (await getMeta(db, FIND_LEADS_PURCHASE_META_KEY)) === "1";
+  const bridge_record_ok = (await getMeta(db, FIND_LEADS_BRIDGE_META_KEY)) === "1";
+  const checked_at = await getMeta(db, FIND_LEADS_CHECKED_AT_META_KEY);
+  return { unlocked: purchase_ok && bridge_record_ok, purchase_ok, bridge_record_ok, checked_at };
+}
+
+async function requireFindLeadsAccess(db: Db): Promise<void> {
+  const a = await findLeadsAccess(db);
+  if (a.unlocked) return;
+  const missing = [
+    !a.purchase_ok ? "the $19 Find Leads purchase (Whop)" : "",
+    !a.bridge_record_ok ? "your Plunder & Riffle bridge record" : "",
+  ]
+    .filter(Boolean)
+    .join(" and ");
+  throw new Error(
+    a.checked_at
+      ? `Find Leads is locked: the recorded entitlement read-back is missing ${missing}. Both legs together open it — either alone stays locked, and an invite never opens it.`
+      : "Find Leads is locked: no entitlement read-back has been recorded yet. It takes both legs together — the $19 Find Leads purchase (Whop) AND your Plunder & Riffle bridge record; either alone stays locked, and an invite never opens it. Your Muse records the read-back (recordFindLeadsEntitlement) after checking both where they live. Nothing was dispatched.",
+  );
 }
 
 /** Fit score computed IN CODE from stored facts — never by the model.
@@ -1002,6 +1050,13 @@ async function startSweep(
 ): Promise<{ run_id: number; query: string } | { error: string }> {
   const a = await getAutopilot(db);
   if (a.enabled !== 1) return { error: "Autopilot is off." };
+  const flAccess = await findLeadsAccess(db);
+  if (!flAccess.unlocked) {
+    return {
+      error:
+        "Find Leads is locked — Autopilot sweeps are Find Leads runs, and the dual gate (the $19 purchase AND your P&R bridge record, recorded via recordFindLeadsEntitlement) has not read back both legs present. Sweeps wait until it does.",
+    };
+  }
   const types = parseList(a.businessTypes);
   const towns = parseList(a.towns);
   const combos = rotationCombos(types, towns);
@@ -1166,26 +1221,39 @@ export const STUDIO_CHIPS = [
 // fallback paint is never allowed.
 // ===========================================================================
 
+/** Member-workspace resolution (kit v1.1.2 — Phase E finding N2):
+ *  every file this Space reads or writes lives under the MEMBER's
+ *  workspace — SPACE_WORKSPACE_ROOT when set, else ~/workspace — never a
+ *  hardcoded house path. The paint lane's reference paintings SHIP IN
+ *  THIS KIT at source/assets/style-references/ and are installed at
+ *  build time to <workspace>/thank-you-engine/assets/style-references/
+ *  (BUILD-PROMPT Step 1); executor paintings land in
+ *  <workspace>/thank-you-engine/executor/. */
+const WORKSPACE_ROOT = process.env.SPACE_WORKSPACE_ROOT || join(homedir(), "workspace");
+const PAINT_REFERENCE_DIR = join(WORKSPACE_ROOT, "thank-you-engine", "assets", "style-references");
+
 export const PAINT_RECIPE = {
   version: "tiered-v2",
   // Per-style approved reference paintings — the repaint's SECOND image
-  // is the one matching the job's style. All four files are banked in
-  // ~/workspace/closing-frame/ (verified on disk 2026-12-01).
+  // is the one matching the job's style. All four files ship in this kit
+  // at source/assets/style-references/ (byte-identical to the approved
+  // Closing Frame references, verified 2026-12-01) and are installed to
+  // PAINT_REFERENCE_DIR at build time.
   references: {
     "ink-wash": {
-      path: "/home/hatch/workspace/closing-frame/style-reference-ink-wash.jpg",
+      path: join(PAINT_REFERENCE_DIR, "style-reference-ink-wash.jpg"),
       label: "the approved ink & wash reference painting",
     },
     "fine-art-watercolor": {
-      path: "/home/hatch/workspace/closing-frame/style-reference-fineart-watercolor.jpg",
+      path: join(PAINT_REFERENCE_DIR, "style-reference-fineart-watercolor.jpg"),
       label: "the approved fine-art watercolor reference painting",
     },
     "watercolor-realism": {
-      path: "/home/hatch/workspace/closing-frame/style-reference-pember-watercolor.jpg",
+      path: join(PAINT_REFERENCE_DIR, "style-reference-pember-watercolor.jpg"),
       label: "the approved loose-watercolor reference painting",
     },
     "oil-painting": {
-      path: "/home/hatch/workspace/closing-frame/style-reference-oil.jpg",
+      path: join(PAINT_REFERENCE_DIR, "style-reference-oil.jpg"),
       label: "the approved oil-painting reference painting",
     },
   } as Record<string, { path: string; label: string }>,
@@ -1228,7 +1296,7 @@ export function recipeReference(style: string): { path: string; label: string } 
   return (
     PAINT_RECIPE.references[style] ??
     PAINT_RECIPE.references[PAINT_RECIPE.defaultStyle] ?? {
-      path: "/home/hatch/workspace/closing-frame/style-reference-ink-wash.jpg",
+      path: join(PAINT_REFERENCE_DIR, "style-reference-ink-wash.jpg"),
       label: "the approved ink & wash reference painting",
     }
   );
@@ -1585,8 +1653,10 @@ async function dispatchRender(
 }
 
 /** The executor work dir the paint assignment writes into — the
- *  painting file for artwork N always lands at art-N-painting.jpg. */
-const PAINT_FILE_DIR = "/home/hatch/workspace/thank-you-engine/executor";
+ *  painting file for artwork N always lands at art-N-painting.jpg.
+ *  Member-relative since kit v1.1.2 (finding N2): resolved from
+ *  WORKSPACE_ROOT above, alongside PAINT_REFERENCE_DIR. */
+const PAINT_FILE_DIR = join(WORKSPACE_ROOT, "thank-you-engine", "executor");
 
 /** Route 2's last step (ART-HOSTING-FIX): publish a QA-passed painting
  *  to a here.now page, then save it as the customer's thanks.io image
@@ -2313,6 +2383,12 @@ export const Actions = {
       areas: z.array(
         z.object({ id: z.string(), name: z.string(), state: z.string(), state_label: z.string(), blurb: z.string(), hook: z.string() }),
       ),
+      find_leads_access: z.object({
+        unlocked: z.boolean(),
+        purchase_ok: z.boolean(),
+        bridge_record_ok: z.boolean(),
+        checked_at: z.string(),
+      }),
       lead_videos: z.array(leadVideoShape),
       history: z.array(z.object({ id: z.number(), kind: z.string(), text: z.string(), created_at: z.string() })),
       send: z.object({
@@ -2433,6 +2509,7 @@ export const Actions = {
       const leadVideoRows = await db.select().from(schema.leadVideos).orderBy(desc(schema.leadVideos.id)).limit(60);
       const prospectNameById = new Map(allProspectRows.map((p) => [p.id, p.name] as const));
 
+      const flAccess = await findLeadsAccess(db);
       return {
         thanks: {
           status: thanksStatus,
@@ -2486,7 +2563,18 @@ export const Actions = {
         autopilot: autopilotOut(autopilotRow),
         sync_jobs: syncRows.map((j) => ({ id: j.id, kind: j.kind, status: j.status, reason: j.reason ?? "" })),
         settings: { default_format: profile.defaultMailFormat, default_offer_id: profile.defaultOfferId },
-        areas: AREAS.map((a) => ({ ...a })),
+        areas: AREAS.map((a) =>
+          a.id === "find_leads"
+            ? {
+                ...a,
+                state: flAccess.unlocked ? "open" : "unlock",
+                state_label: flAccess.unlocked
+                  ? "Open — dual gate read back present"
+                  : a.state_label,
+              }
+            : { ...a },
+        ),
+        find_leads_access: flAccess,
         lead_videos: leadVideoRows.map((v) => leadVideoOut(v, prospectNameById.get(v.prospectId) ?? "A lead")),
         history: historyRows.map((h) => ({ id: h.id, kind: h.kind, text: h.text, created_at: h.createdAt.toISOString() })),
         send: {
@@ -2527,12 +2615,48 @@ export const Actions = {
     },
   }),
 
+  recordFindLeadsEntitlement: defineAction({
+    description: "Find Leads dual-gate read-back (kit v1.1.2 — Phase E finding N3): the member's Muse records the entitlement it read where the two legs live — the $19 one-time Find Leads purchase on the member's Whop record AND the member's P&R bridge record (the bridge's check_my_unlock / list_my_spaces read-backs). The Space never self-asserts either leg: no record, or a record with a leg missing, leaves Find Leads locked — startProspectRun refuses with a readable reason and dispatches nothing, and Autopilot sweeps wait. Re-recording overwrites the previous read-back (the latest honest read wins). An invite never opens Find Leads.",
+    request: z.object({
+      purchase_ok: z.boolean(),
+      bridge_record_ok: z.boolean(),
+      source: z.string().trim().max(200).default(""),
+    }),
+    response: z.object({
+      unlocked: z.boolean(),
+      purchase_ok: z.boolean(),
+      bridge_record_ok: z.boolean(),
+      checked_at: z.string(),
+    }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      const now = new Date().toISOString();
+      await setMeta(db, FIND_LEADS_PURCHASE_META_KEY, args.purchase_ok ? "1" : "");
+      await setMeta(db, FIND_LEADS_BRIDGE_META_KEY, args.bridge_record_ok ? "1" : "");
+      await setMeta(db, FIND_LEADS_CHECKED_AT_META_KEY, now);
+      const access = await findLeadsAccess(db);
+      await logHistory(
+        db,
+        "find_leads_gate",
+        `Find Leads entitlement read-back recorded${args.source ? ` (${args.source})` : ""}: $19 purchase ${access.purchase_ok ? "present" : "missing"}, bridge record ${access.bridge_record_ok ? "present" : "missing"} — Find Leads is ${access.unlocked ? "unlocked" : "still locked"}.`,
+      );
+      ctx.invalidateQueries();
+      return {
+        unlocked: access.unlocked,
+        purchase_ok: access.purchase_ok,
+        bridge_record_ok: access.bridge_record_ok,
+        checked_at: now,
+      };
+    },
+  }),
+
   startProspectRun: defineAction({
-    description: "THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find up to 50 real prospects (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only.",
+    description: "THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find up to 50 real prospects (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only. DUAL GATE ENFORCED HERE (kit v1.1.2): before the run row is created, the recorded Find Leads entitlement read-back must show BOTH legs — the $19 purchase AND the P&R bridge record (recordFindLeadsEntitlement); otherwise the call refuses with the readable locked reason and nothing is created or dispatched.",
     request: z.object({ query: z.string().trim().min(3).max(300) }),
     response: z.object({ run_id: z.number(), dispatched: z.boolean() }),
     async handler(ctx, args) {
       const db = ctx.db<typeof schema>();
+      await requireFindLeadsAccess(db);
       const inserted = await db
         .insert(schema.runs)
         .values({ query: args.query, status: "running", attempts: 1 })

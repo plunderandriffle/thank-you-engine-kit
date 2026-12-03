@@ -1,20 +1,20 @@
 {
   "repo": "plunderandriffle/thank-you-engine-kit",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "generated": "2026-12-03",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ is a verbatim export of the live Thank You Engine Space working tree (~/workspace/ts-spaces/thank-you-engine, not a git checkout): 34 files, sha256-verified byte-identical at export (Phase E correction cycle, 2026-12-03) — the only deliberate divergence is source/package.json, whose @hatch/space-sdk dependency points at the vendored tarball (file:./vendor/space-sdk.tgz, sha256 f403e353079036c5…) instead of the live tree's runtime path, so the kit installs cold on a fresh account. Export includes the Grow copy-CTA client build, the 50-lead caps, code-enforced draft constraints, and the local action-test harness (source/tools/local-harness/). ACTIONS.md / PRIVILEGED.md / CATALOGS.md / SCHEMA.md are generated from that source (64 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180. Recompute and compare before relying on a copy.",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ began as a verbatim export of the live Thank You Engine Space working tree and carries the documented kit deviations (README \u00a7'Kit deviations'): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz, sha256 f403e353079036c5...), Find Leads run size 50, and \u2014 since v1.1.2 (Phase E N-fix cycle) \u2014 the privileged vendor-client cold route (member-env-resolved, no house path), the paint-lane style-reference paintings shipped at source/assets/style-references/ with member-relative paths, and the Find Leads dual gate enforced in source via the recordFindLeadsEntitlement read-back (65 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Local proof from the kit tree: cold bun install, server+client typechecks clean, harness 18/18 PASS. Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180 (unchanged by v1.1.2). Recompute and compare before relying on a copy.",
   "files": {
     "ACTIONS.md": {
-      "sha256": "ad38e82f384c94ba86f1d9d219f381d104c101fdd034fb0981537cf0dbe1bc7d",
-      "bytes": 62240
+      "sha256": "e906cb99baea5f88b760c2571efab2ceff6e43e7728a227bcaebe6495159874f",
+      "bytes": 63759
     },
     "AGENT.md": {
       "sha256": "2633e72286dd67fcef868dfd3de0eb5d416fdcb10fe94a9528aa1f4a9d829128",
       "bytes": 47890
     },
     "BUILD-PROMPT.md": {
-      "sha256": "3b424ab24923658143cbc8a99496bbbc20b249f9675b2a15e02be19d9c6a44fd",
-      "bytes": 13024
+      "sha256": "10cb19ef497f8406fccd72c9bad191f4d7cbd6cc5bd0e84db8ba4bc18ae2c15e",
+      "bytes": 14108
     },
     "CATALOGS.md": {
       "sha256": "5743c972163481a116fcba91952f30fa2625ac99f9fc2d36c012cd978fe40410",
@@ -25,39 +25,39 @@
       "bytes": 6020
     },
     "KEYS.md": {
-      "sha256": "2b883a142d49818f1819d879fad526377addff48e6f4a7bfa1fe221cb7e14780",
-      "bytes": 6787
+      "sha256": "ff227ec87e3964af1e17402ab510762738b9a8c9a25b849a0851322a1103b1b5",
+      "bytes": 7304
     },
     "ONBOARDING-AUDIT.md": {
       "sha256": "52fcb09a3f5241d39645254fb47c0e6f98fd07e5eae6a3574cf61be903566575",
       "bytes": 4757
     },
     "PRIVILEGED.md": {
-      "sha256": "54e89cd313c8edca90be02b6bd98c5636234f877b2bdfe50d4b01388fbe0ee92",
-      "bytes": 13337
+      "sha256": "9ecaa8154402d45de10c912e4e213956426342abd538d872b1e00a3b38028831",
+      "bytes": 14939
     },
     "README.md": {
-      "sha256": "0e831429f592d6c43fbb3eda2a93b3a82485c2e3a96b81a8a10278085c4aef93",
-      "bytes": 21000
+      "sha256": "c7bd4468d3d47e14a5044388f39f7a17b7aedddaafc8235f11c711a8eb3802a6",
+      "bytes": 23354
     },
     "SCHEMA.md": {
       "sha256": "3c4e79f4b278031a1bfabd7e3d3efc5bf0e40006089133798f1949c2d82fa498",
       "bytes": 5340
     },
     "SPEC.md": {
-      "sha256": "fcc2f67faca5afcd0fd6a4c64f6f2d3fe738d5f8d5cb59aaec83b6ed732236f2",
-      "bytes": 11133
+      "sha256": "c78c664a20c7583880055fcdc35491d3e486f994f65ec10af5cd3c3d8197d669",
+      "bytes": 12071
     },
     "THANK-YOU-ENGINE-SCOPED-PROMPT.md": {
       "sha256": "4dc043ac34a921e3c31232c2c1e87a6ab68ee3843caeb1e9149ed0ae5bbb0bed",
       "bytes": 21641
     },
     "VERIFY.md": {
-      "sha256": "63c422eea66e5a52946a1753c89426cdc96d4255355c9eae4eb69b371a190ef6",
-      "bytes": 10632
+      "sha256": "fc15f9d15f4ac799da77abcc0bc34a665610caba4e2905d6b34bc0f51dd07b5d",
+      "bytes": 13112
     },
     "VERSION": {
-      "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989",
+      "sha256": "77123b8e4bdbd54505bf6e8021527ac60281602a06fe307564532c4dba39dbca",
       "bytes": 6
     },
     "screenshots/README.md": {
@@ -103,6 +103,22 @@
     "skills/seo-gaps/skill.yaml": {
       "sha256": "fccce8a8292ad1b9428dc7dec3c39dbfdf0c875bb88d37d82b4b97b1fe1f17d9",
       "bytes": 476
+    },
+    "source/assets/style-references/style-reference-fineart-watercolor.jpg": {
+      "sha256": "0fcbcbc07cbee4725ae7f8b5502fe4c4c8a1976efdf73e8b7d2fdcff2904d4d5",
+      "bytes": 1034593
+    },
+    "source/assets/style-references/style-reference-ink-wash.jpg": {
+      "sha256": "78afa61d4f14b652595796fbec98cfc9796ae614fc03812d28449b68fc28797b",
+      "bytes": 1061596
+    },
+    "source/assets/style-references/style-reference-oil.jpg": {
+      "sha256": "eb5b33da9de3dd2ae70451fbd2e817c0c07174605585f01fbce3a43a07fee951",
+      "bytes": 1059443
+    },
+    "source/assets/style-references/style-reference-pember-watercolor.jpg": {
+      "sha256": "2bf565607cbf2e3e0a1dfd776242732139e080be8ec98218701065db7d584705",
+      "bytes": 777722
     },
     "source/client/build.mjs": {
       "sha256": "e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc",
@@ -205,12 +221,12 @@
       "bytes": 7549
     },
     "source/server/src/actions.ts": {
-      "sha256": "4a86458b27725884d4e9909a9d733f4984cac25a3ff05d8845e9f13a45b1c313",
-      "bytes": 312142
+      "sha256": "84cea081ab531b5fa97dd4e274767ce0c3e4f0735420e40428108a0e6fbbfd88",
+      "bytes": 318932
     },
     "source/server/src/privileged.ts": {
-      "sha256": "f1cbd1fdf703b4314889a31025c08251146cddf1a19594b012bef465b78d5de2",
-      "bytes": 36726
+      "sha256": "8422aa47ae6627964384a4b9d4929b682ec8dfc45d4fd1c4b11ad3dee4fede49",
+      "bytes": 38182
     },
     "source/server/src/schema.ts": {
       "sha256": "4b9c5b4ba925e72bd3f771ac6221d4ec02486237217db4b79dafdc609cc86888",
@@ -225,12 +241,12 @@
       "bytes": 1270
     },
     "source/tools/local-harness/README.md": {
-      "sha256": "250c78f03b7e5efe26af4d4843d07465043bed75a4201ac9e9da39ee9e686fd2",
-      "bytes": 3987
+      "sha256": "1686ae229b464dd049b22297dc9f2e0d90c7670172ee2223f6ec39e37e182362",
+      "bytes": 4823
     },
     "source/tools/local-harness/harness.ts": {
-      "sha256": "304fdfe0caf8ad5bc6031ed4b4cbab0e873b0533e68372b4f3ee0dee6b8443b2",
-      "bytes": 9314
+      "sha256": "3c0ed171dcb7346d7b78b5639f2558429a88a39f96f919cef88fe6c6803f0fde",
+      "bytes": 11046
     },
     "source/tsconfig.base.json": {
       "sha256": "1000b5fb48cee172a53a1ad37c821330b3f48b227f4fc580070b393e1d80ba1f",

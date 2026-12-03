@@ -88,6 +88,17 @@ verbatim) first, in one sitting:
   keys connected/skipped/unverified, lanes that stay off) and wait for
   the owner's go before Step 2.
 
+- **Step 1b — Install the paint-lane assets.** The kit ships the four
+  approved style-reference paintings at
+  `source/assets/style-references/` (byte-identical to the approved
+  Closing Frame references). Copy them to
+  `<workspace>/thank-you-engine/assets/style-references/` in the
+  member's workspace — the shipped source resolves them there (via
+  `SPACE_WORKSPACE_ROOT`, default `~/workspace`; PRIVILEGED.md /
+  KEYS.md carry the env names). A build that skips this step paints
+  nothing: the paint lane refuses honestly when a reference is
+  missing, and never substitutes another image.
+
 ## Step 2 — Build the Space
 
 Build a full-stack TypeScript Space, slug `thank-you-engine`, to
@@ -112,7 +123,8 @@ that is equivalent; do not treat the difference as a defect.
 shipped harness — `bun tools/local-harness/harness.ts` from `source/`
 (see VERIFY.md, "Local action-test harness"). It applies the migrations
 to a temp database and exercises the 50-lead write-back, the draft
-constraint enforcement, and the Send preview shape with stubbed
+constraint enforcement, the Send preview shape, and the Find Leads
+dual-gate enforcement (v1.1.2) with stubbed
 inference/privileged handlers. A harness failure is a build failure;
 its stated limits (no worker, cron, entitlement, or real vendor calls)
 are expected, not defects.
@@ -124,15 +136,22 @@ are expected, not defects.
    section.
 2. **The areas** (Send open · Find Leads — the Grow unlock; there is
    no separate Grow area: Find Leads IS the Grow unlock), declared in
-   code. **The Find Leads gate is DUAL, enforced server-side by an
-   entitlement read — never a client flag: Find Leads opens only when
-   BOTH (1) the $19 one-time Find Leads purchase is on the member's
-   Whop production record AND (2) a P&R bridge record exists for the
-   member. Either leg alone stays locked; an invite never opens it.**
-   *Verify:* a profile with neither leg, and a profile with only one
-   leg, both see Find Leads locked and cannot run a Find Leads action
-   (the refusal reads back); a profile with both legs can. Send is
-   fully usable with no P&R state at all.
+   code. **The Find Leads gate is DUAL, enforced in code server-side —
+   never a client flag: Find Leads opens only when BOTH (1) the $19
+   one-time Find Leads purchase is on the member's Whop production
+   record AND (2) a P&R bridge record exists for the member. The
+   shipped mechanism (v1.1.2): the member's Muse reads both legs
+   where they live (Whop purchase record; the bridge's
+   `check_my_unlock` / `list_my_spaces` read-backs) and records them
+   via the `recordFindLeadsEntitlement` action; `startProspectRun`
+   checks that recorded read-back before creating any run and refuses
+   with a readable locked reason when a leg is missing — the Space
+   never self-asserts either leg. Either leg alone stays locked; an
+   invite never opens it.**
+   *Verify:* VERIFY.md Fixture 5 — no read-back recorded, and a
+   read-back with only one leg, both refuse with no run created; both
+   legs recorded, the run dispatches. The harness executes these
+   cases locally. Send is fully usable with no P&R state at all.
 3. **The Send lane:** 4-step setup with the step derived from real
    state; step 2's primary route is the **chat** (you ask where their
    customers live, set the source up, pull, then ask about closed-deal

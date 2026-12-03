@@ -1,13 +1,13 @@
 // Host-side privileged handlers: the thanks.io mail lane.
 //
-// The mail itself is sent through the member's own thanks.io account — in
-// this house install, through the registered custom.thanks-io connector
-// account. The connector helper (~/workspace/custom-connectors/
-// custom.thanks-io/bin/client.py) carries the registered credential itself;
-// no API key is ever stored in this Space, passed through an action, or
-// logged. This module only shells out to that helper with JSON argument
-// files written to a temp dir, and flattens the tool replies for the
-// action layer.
+// The mail itself is sent through the member's own thanks.io account,
+// through the member's OWN registered custom.thanks-io connector. The
+// connector helper (<workspace>/custom-connectors/custom.thanks-io/bin/
+// client.py — resolved below, never a hardcoded house path) carries the
+// registered credential itself; no API key is ever stored in this Space,
+// passed through an action, or logged. This module only shells out to
+// that helper with JSON argument files written to a temp dir, and
+// flattens the tool replies for the action layer.
 //
 // Supported send path per the connector doc: preview-order first (proofs +
 // EXACT total, no charge), then the format's send-* tool with qrcode_url
@@ -18,8 +18,9 @@
 // order reads only.
 
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import {
 definePrivilegedContracts,
@@ -27,7 +28,22 @@ definePrivilegedHandlers,
 z,
 } from "@hatch/space-sdk";
 
-const CLIENT = "/home/hatch/workspace/custom-connectors/custom.thanks-io/bin/client.py";
+// COLD ROUTE (kit v1.1.2 — Phase E finding N1): the vendor client is the
+// MEMBER's own registered thanks.io connector helper, resolved from the
+// member's own environment — never a hardcoded house path. Resolution
+// order:
+//   1. THANKS_IO_CLIENT_PATH — explicit path to the member's connector
+//      helper (name only in KEYS.md; the value is the member's own).
+//   2. <SPACE_WORKSPACE_ROOT>/custom-connectors/custom.thanks-io/bin/client.py
+//      where SPACE_WORKSPACE_ROOT defaults to the member's workspace
+//      (~/workspace) — the standard location a Muse connector
+//      registration produces (see PRIVILEGED.md §"Vendor client — the
+//      cold route"). The credential itself lives inside the member's
+//      connector registration; this module never sees a key value.
+const WORKSPACE_ROOT = process.env.SPACE_WORKSPACE_ROOT || join(homedir(), "workspace");
+const CLIENT =
+  process.env.THANKS_IO_CLIENT_PATH ||
+  join(WORKSPACE_ROOT, "custom-connectors", "custom.thanks-io", "bin", "client.py");
 
 // NOTE: contract request shapes are inlined in each contract below —
 // the generated contract module cannot see module-level consts.
@@ -272,6 +288,18 @@ async function callTool(
   name: string,
   args: Record<string, unknown>,
 ): Promise<{ ok: boolean; json: Record<string, unknown> | null; text: string; error: string }> {
+  if (!existsSync(CLIENT)) {
+    return {
+      ok: false,
+      json: null,
+      text: "",
+      error:
+        `The member's thanks.io connector helper was not found at ${CLIENT}. ` +
+        "It is produced by the member's own custom.thanks-io connector registration " +
+        "(PRIVILEGED.md §\"Vendor client — the cold route\"); set THANKS_IO_CLIENT_PATH " +
+        "if the member's helper lives elsewhere. No vendor call was made.",
+    };
+  }
   const dir = await mkdtemp(join(tmpdir(), "tye-thanks-"));
   try {
     const file = join(dir, "args.json");
@@ -677,7 +705,7 @@ export const ThanksPrivilegedHandlers = definePrivilegedHandlers(ThanksPrivilege
     const fail = (error: string) => ({ ok: false, page_url: "", image_url: "", content_type: "", error });
     // Read + sniff the painting exactly like readImageFile: workspace-
     // confined, format from bytes, truncated JPEGs refused.
-    const root = "/home/hatch/workspace";
+    const root = WORKSPACE_ROOT;
     const path = resolve(args.path);
     if (path !== root && !path.startsWith(`${root}/`)) {
       return fail("That file is outside the workspace — refused.");
@@ -824,7 +852,7 @@ export const ThanksPrivilegedHandlers = definePrivilegedHandlers(ThanksPrivilege
 
   async readImageFile(args) {
     const fail = (error: string) => ({ ok: false, data_base64: "", mime: "", error });
-    const root = "/home/hatch/workspace";
+    const root = WORKSPACE_ROOT;
     const path = resolve(args.path);
     if (path !== root && !path.startsWith(`${root}/`)) {
       return fail("That file is outside the workspace — refused.");

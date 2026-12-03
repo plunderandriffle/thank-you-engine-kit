@@ -41,15 +41,30 @@ account, and tracks every one.
    finds **50 leads**, each with its public facts and source URLs,
    saved to the board. **Find Leads contacts no one** — no DM drafts,
    no email drafts, no videos-by-DM, no conversation-opening of any
-   kind happens inside this area or anywhere in this Space.
+   kind happens inside this area — Find Leads finds and stores,
+   full stop. (The board does hold the member-Muse outreach lane's
+   drafts for approval — stored via the `draftOutreach` write-back —
+   but that lane is the member's Muse working outside this unlock;
+   see the outreach paragraph below. One story, stated once: the
+   unlock finds, the member's Muse drafts, the member approves,
+   the member's own channels send.)
    **The dual gate (never bend): Find Leads opens only when BOTH are
    true — (1) the member has bought the $19 one-time Find Leads unlock
    (Whop production record), AND (2) a P&R bridge record exists for
    the member. Either one alone stays locked. An invite never opens
    it — an invite carries attribution only.** The lock is enforced
-   server-side by an entitlement read that checks both legs — and it
-   is **never pitched during onboarding**: it surfaces only when the
-   member themselves tries to use Find Leads.
+   in code, server-side (kit v1.1.2): `startProspectRun` checks the
+   recorded entitlement read-back BEFORE creating a run — the
+   member's Muse reads both legs where they live (the Whop purchase
+   record; the bridge's `check_my_unlock` / `list_my_spaces`) and
+   records them via `recordFindLeadsEntitlement`; no record, or
+   either leg missing, refuses with a readable locked reason and
+   dispatches nothing, and Autopilot sweeps wait. (In the hosted
+   house architecture whoparmy resolves the same two legs
+   bridge-side, `resolveFindLeadsAccess` — the identical rule, read
+   at the identical two sources.) The gate is **never pitched
+   during onboarding**: it surfaces only when the member themselves
+   tries to use Find Leads.
    *Outreach is a different lane, outside this unlock:* if the member
    wants the found leads contacted, their own Muse does that
    separately, outside the paid Space — DM + email through the
@@ -152,7 +167,7 @@ account, and tracks every one.
 
 ## Actions (the rebuild's contract, by lane)
 
-**64 actions, counted from `source/server/src/actions.ts` at export (2026-12-03).**
+**65 actions, counted from `source/server/src/actions.ts` at export (2026-12-03).**
 Every action's verbatim description + Zod request/response shapes are in
 **ACTIONS.md** (generated from the same source — the counts cannot drift
 apart). The board payload (`getBoard`) is spelled out key by key there.

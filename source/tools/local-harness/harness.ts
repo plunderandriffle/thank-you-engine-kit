@@ -250,5 +250,52 @@ check(
 );
 check("previewSendBatch total comes from the privileged fixture", previewOut.total === "$1.00");
 
+// ---------- 4. Find Leads dual gate, enforced in code (N3, kit v1.1.2) ----------
+// No entitlement read-back recorded yet in this fresh DB.
+const spawnedBeforeGate = spawnedTasks.length;
+let lockedMsg = "";
+try {
+  await invoke("startProspectRun", { query: "Florists in Cincinnati" });
+} catch (e) {
+  lockedMsg = e instanceof Error ? e.message : String(e);
+}
+check(
+  "startProspectRun refuses with no entitlement read-back recorded",
+  lockedMsg.includes("Find Leads is locked"),
+  lockedMsg.slice(0, 80),
+);
+const runsAfterLocked = await db.select().from(schema.runs);
+check("the locked refusal created no run and dispatched nothing", runsAfterLocked.length === 1 && spawnedTasks.length === spawnedBeforeGate);
+
+const oneLeg = (await invoke("recordFindLeadsEntitlement", {
+  purchase_ok: true,
+  bridge_record_ok: false,
+  source: "harness fixture",
+})) as { unlocked: boolean };
+check("one leg recorded (purchase only) still reads locked", oneLeg.unlocked === false);
+let oneLegRefused = false;
+try {
+  await invoke("startProspectRun", { query: "Florists in Cincinnati" });
+} catch {
+  oneLegRefused = true;
+}
+check("startProspectRun still refuses with only the purchase leg", oneLegRefused);
+
+const bothLegs = (await invoke("recordFindLeadsEntitlement", {
+  purchase_ok: true,
+  bridge_record_ok: true,
+  source: "harness fixture",
+})) as { unlocked: boolean };
+check("both legs recorded reads unlocked", bothLegs.unlocked === true);
+const runOut = (await invoke("startProspectRun", { query: "Florists in Cincinnati" })) as {
+  run_id: number;
+  dispatched: boolean;
+};
+check(
+  "startProspectRun dispatches once both legs read back present",
+  runOut.dispatched === true && runOut.run_id > 0,
+  JSON.stringify(runOut),
+);
+
 console.log(failures === 0 ? "HARNESS RESULT: ALL CHECKS PASSED" : `HARNESS RESULT: ${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
