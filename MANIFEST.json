@@ -1,43 +1,43 @@
 {
   "repo": "plunderandriffle/thank-you-engine-kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "generated": "2026-12-03",
   "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. Recompute and compare before relying on a copy.",
   "files": {
     "BUILD-PROMPT.md": {
-      "sha256": "301a2a4a3c1016ec926d3b5711f24f0c3f4ba8411e12cae397561884898ae553",
-      "bytes": 8320
+      "sha256": "8044e8c4f05aea691fee4d62e9941d4544a2b621b3954e6cc584863b7981db43",
+      "bytes": 8735
     },
     "EXECUTOR.md": {
       "sha256": "29dd272f0b362b5da3925635ab1caa373c5d9b13c46f9945b0f8441a91098920",
       "bytes": 2008
     },
     "KEYS.md": {
-      "sha256": "c068adef287e49ef3c335c00dfb7ed04bfe5ec7e0198e3e93aabe9a73a2db898",
-      "bytes": 4097
+      "sha256": "06fd5b4fdb7daa5a10d862a724500a21214287f0cde69df6737648a6844bc641",
+      "bytes": 5388
     },
     "ONBOARDING-AUDIT.md": {
       "sha256": "e9f6104668c1951f4be69c83a743a9800fe66a3b9a0c3ee9e85a65763df1ec21",
       "bytes": 3779
     },
     "README.md": {
-      "sha256": "6c7f18ed8632483024b3df8016f612deacd308ac64bc483615ce21e710445923",
-      "bytes": 10743
+      "sha256": "850d0f1c1dccb802c6d677d4dad3caaf0a00b191aa7ce2444a85eef58e6df605",
+      "bytes": 14302
     },
     "SCHEMA.md": {
       "sha256": "19a61cd073a452d3860c18849b49c78f6a0d50d18ab63b24032ae87e5571b8ba",
       "bytes": 5438
     },
     "SPEC.md": {
-      "sha256": "efdf6b861907aa427d128aaf387361543271c97eac5b5e55ecc767993670d037",
-      "bytes": 6594
+      "sha256": "fdb11067ef22e3092be1787ee045bfa5432687ef95f4ddecf38476a3ad47acba",
+      "bytes": 7810
     },
     "THANK-YOU-ENGINE-SCOPED-PROMPT.md": {
-      "sha256": "cab3ba409b3515afcd123197c81b25b4e7655dea36b64240e3b7785571ddfeb8",
-      "bytes": 10893
+      "sha256": "6049c4fffc1f40d45db2cf74f37f1744c83dde033600fe0d8b2486242ea27e39",
+      "bytes": 15278
     },
     "VERSION": {
-      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+      "sha256": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
       "bytes": 6
     },
     "screenshots/README.md": {

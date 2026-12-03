@@ -8,11 +8,17 @@ account, and tracks every one.
 
 ## The three areas (declared in code; the Space renders what is declared)
 
-1. **SEND — open, nothing needed.** The scoped door. A member sends
+1. **SEND — open, keyless.** The scoped door. A member sends
    thank-yous to their OWN customers: 4-step setup (1 connect thanks.io ·
    2 connect your customers · 3 pick the card · 4 Muse writes the
-   notes), then batches with the two-tap gate. No P&R record, no
-   affiliate code, no BYOK anywhere in this path.
+   notes), then batches with the two-tap gate. Sending itself needs
+   no P&R key and no BYOK — the mail runs on the member's own
+   thanks.io account. The one bridge touch in this path is the
+   **signup door** (`door:thanks-io-signup`): the link a NEW member
+   signs up through is resolved at signup time from the
+   **referrer's** P&R record via Affiliate Manager (bridge-lite —
+   see the referral-chain rule below), because a member with no
+   account yet has no record of their own to resolve from.
 2. **FIND LEADS — the unlock area.** Prospecting (the one input:
    business type + town), SEO audits of prospects' sites, DM opener
    drafts, and the Super Muse personalized-video flow (a short video
@@ -74,6 +80,19 @@ account, and tracks every one.
   Revival**; thin/stale reviews → **Google Review Engine**;
   replay-stable-only signals rank below gratitude; no fit → nothing
   is promoted. Exactly one offer, or none. No Jev on this decision.
+- **The thanks.io signup door resolves to the referrer (Dave,
+  2026-12-03).** A new member signs up through their REFERRER's
+  saved thanks.io link, resolved from the referrer's record at the
+  moment of signup (the referrer comes from the gift-invite /
+  referredBy snapshot taken at the bridge-lite connect). Ladder:
+  referrer's saved link → no referrer: the admin default, resolved
+  from the admin's record → referrer with no saved link: an honest
+  gap — the member is told plainly and chooses (un-referred signup,
+  or wait); never a silent substitution, never a hardcoded link.
+  The link is only ever obtained through a connected Muse — a cold
+  download of the public kit cannot resolve one. After signup, the
+  member's OWN affiliate code is saved on their own record and read
+  back — joining ≠ owning.
 - **No upgrade ask in onboarding.** The member's first 50 sends run
   with no upgrade pitch of any kind.
 - **Test mode discipline.** The Space reads thanks.io test mode from

@@ -8,21 +8,43 @@ Engine first-win leg of it — not a standalone sidetrack** (Dave,
 when the member is bridge-connected, the affiliate save inside it runs
 over the bridge MCP, exactly as onboarding does — the MCP save in step 3
 below is part of this flow, not something that arrives later. The giver
-fills in the two marked spots from their own record before sending.
+fills in the ONE marked spot from their own record before sending, and
+the prompt itself is delivered WITH a bridge code (see the giver
+section below — the code is what makes the referral chain work).
 Assembled 2026-12-02 from Dave's standing scoped-setup decisions in
-`~/MEMORY.md`; first-win sequence set by Dave 2026-12-03.
+`~/MEMORY.md`; first-win sequence set by Dave 2026-12-03. **Updated
+2026-12-03 (kit v1.0.1) — the bridge-code gate + referral chain
+(Dave):** the flow now opens with the step-0 bridge-lite connect, and
+the thanks.io signup link is resolved from the referrer's record at
+signup time — it is never pasted into this prompt by anyone.
 
 ---
 
-## ✂️ GIVER: fill these two spots, then send the block below as-is
+## ✂️ GIVER: fill this one spot, then send the block below as-is
 
 1. `<<YOUR MUSE INVITE CODE>>` — your own code, from your own record.
    Send it WITH the download links, before the member joins Muse — the
    code can only be redeemed in the **first 48 hours** after they join.
-2. `<<YOUR THANKS.IO SIGNUP LINK>>` — your own saved Thanks.io link
-   (step `thanksio` on your record), so the member's own account signup
-   carries your attribution. If you don't have one yet, replace the spot
-   with the words `sign up at thanks.io` — the flow still works.
+
+**And deliver this prompt WITH a bridge code** — crafted via
+/bridge-code from your gift invite for this member (the page stashes
+`?gift=` and the gift is registered server-side when the setup prompt
+is crafted, which is what binds YOUR identity as the referrer). A
+prompt that arrives without a code cannot run the referral chain:
+the member's Muse will stop at step 0 and ask for one (a member
+with no giver mints their own code at /bridge-code instead).
+
+**There is no thanks.io link spot anymore — on purpose.** Do NOT
+paste your thanks.io signup link into this prompt, and do not send
+it separately. The member's Muse resolves it at signup time from
+YOUR P&R record, over the bridge, after the step-0 connect. The
+ladder the member's Muse follows: your saved thanks.io link →
+(no referrer) the admin default, resolved from the admin's record →
+(you haven't saved one) an honest gap: the member is told plainly
+and chooses — sign up un-referred, or wait. Nobody substitutes
+another link silently, ever. For the chain to work, YOUR own
+thanks.io link must be saved on your record (step `thanksio`)
+BEFORE you give — check it with `list_my_offers` first.
 
 ---
 
@@ -31,7 +53,11 @@ Assembled 2026-12-02 from Dave's standing scoped-setup decisions in
 Download Muse (App Store / Google Play, publisher Meta Platforms, Inc.;
 web fallback muse.ai), sign up, then redeem the code right away:
 Muse app → Settings → Redeem token (web: Settings → General → Usage →
-Redeem invite code). Then paste the block below into your Muse.
+Redeem invite code). Then paste the block below into your Muse. The
+block works together with the bridge code your giver's invite carried —
+if your copy of the block arrived without one (a forwarded or cold
+copy), your Muse will tell you at step 0 and help you get one before
+anything else happens.
 
 ---
 
@@ -46,9 +72,10 @@ How we work, the whole way through: YOU do everything you can —
 retrieving codes, saving, research, drafting, every setup step. The
 only things I do with my own hands are passwords, API keys (through
 secure entry only), and maybe a phone verification. Keep a checklist
-of this whole setup in your own notes — business + list, my Thanks.io
-account and API key, my affiliate code saved and verified, my best
-prospects, my 4–5 past clients, the first batch, the order read-back —
+of this whole setup in your own notes — my bridge connection and who
+referred me, business + list, my Thanks.io account and API key, my
+affiliate code saved and verified, my best prospects, my 4–5 past
+clients, the first batch, the order read-back —
 and check an item off only when it is actually done and verified. Show
 me where we are on it whenever I ask, and whenever we pick back up
 after a pause. And we go at the speed I am comfortable with: never
@@ -62,6 +89,21 @@ this is shaped by my answers.
 
 Then, in this order:
 
+0. CONNECT — SO THE SIGNUP CAN FIND MY REFERRER. This prompt came
+   with a bridge code. Use it now to connect to my Plunder & Riffle
+   record over the bridge (the one-time code exchanges for my
+   permanent connection). This connection is light — bridge-lite:
+   it exists so my signup in step 2 is attributed to the person who
+   referred me, so the Thanks.io signup link can be resolved from
+   THEIR record, and so my own affiliate code in step 3 has a record
+   to land on. It is not a bigger onboarding and it unlocks nothing
+   else. If this prompt reached me WITHOUT a bridge code (a cold
+   copy), stop here and get me one first: my giver re-sends their
+   invite prompt, or I mint my own code at
+   plunderandriffle.com/bridge-code. Do not proceed to step 2
+   unconnected — an unconnected signup cannot be attributed, and it
+   cannot be fixed afterward.
+
 1. MY CUSTOMER LIST. Ask me what I have — a spreadsheet or CSV, a list
    inside another tool, or names I know by heart. Connect to it or import
    it with my help, then clean it: remove duplicates, fix obvious
@@ -71,8 +113,20 @@ Then, in this order:
 
 2. MY THANKS.IO ACCOUNT + API KEY. Thank-yous are mailed as real cards
    through Thanks.io, from MY account. This account is REQUIRED for
-   this offer, not optional — step 3 says why. Walk me to sign up here:
-   <<YOUR THANKS.IO SIGNUP LINK>>
+   this offer, not optional — step 3 says why. I sign up through my
+   REFERRER's link, and YOU resolve that link: it is never pasted
+   into this prompt, and you never guess one or hardcode one. Using
+   the step-0 connection, resolve the signup link from the record of
+   the person who referred me (Affiliate Manager decides; my
+   referrer was snapshotted when I connected — first arrival wins,
+   never re-derived). If nobody referred me, resolve the admin
+   default the same way, from the admin's record. If my referrer
+   has NOT saved their Thanks.io link, tell me plainly — "your
+   inviter hasn't saved their Thanks.io link yet" — and let ME
+   choose: sign up un-referred now, or wait. Never substitute
+   someone else's link silently; a wrong-attribution signup is
+   worse than an un-referred one. Then walk me to sign up through
+   the resolved link.
    Trying it starts with the free $10 trial. You show me the exact
    total before anything is ordered, and sending more just takes more
    credits in my own account. My first 50 sends run with NO upgrade
@@ -168,6 +222,24 @@ Start with step one: ask me about my business.
   something that "arrives after": Muse gets the member's Thanks.io
   affiliate code and saves it via the bridge MCP (step 3) inside this
   flow, verified by read-back.
+- **Referral chain + bridge-code gate (Dave, 2026-12-03 — supersedes
+  the older "no P&R connection of any kind" scoped framing):** the
+  member's thanks.io signup must land under the referral of whoever
+  referred THEM — that is the pay-it-forward this funnel runs on.
+  The link is resolved by the member's Muse from the referrer's
+  record at signup time, which is why this prompt is delivered with
+  a bridge code and opens with the step-0 connect (bridge-lite:
+  attribution snapshot + signup-link resolution + the step-3
+  own-code save; no BYOK spend, no Mission Control, no full
+  onboarding). A cold copy of the public kit cannot resolve any
+  link — the prompt says so at step 0 and routes the member to a
+  connect prompt rather than letting them self-install unattributed.
+  The ladder and the honest-gap rule live in step 2 of the paste
+  block. The giver's one obligation: their own thanks.io link saved
+  on their record (step `thanksio`, checked with `list_my_offers`)
+  before they give — an inviter who never saved theirs breaks the
+  chain for their invitees until they do, and the flow surfaces that
+  honestly instead of papering over it.
 - **The member's Muse does the work** — connects the list, cleans it,
   retrieves the API key and the affiliate code, saves via MCP, drafts
   every note, member approves, Thanks.io mails. The member's only

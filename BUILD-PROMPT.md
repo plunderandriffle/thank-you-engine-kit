@@ -45,9 +45,14 @@ verbatim) first, in one sitting:
   required first: Muse account (have it — you're running), the owner's
   own Thanks.io account + API key (required; secure entry only; verify
   with `get-account-info`), their customer list source (required; ask,
-  don't assume). The P&R bridge record and the BYOK audit key are
-  **optional and post-win** — name them, do not push them, and never
-  let them gate the build or the first win.
+  don't assume). The BYOK audit key is **optional and Grow-only** —
+  name it, do not push it, and never let it gate the build or the
+  first win. The P&R bridge record is **bridge-lite**: the member's
+  Muse connects once (step 0 of the scoped flow) for attribution,
+  the thanks.io signup-link resolution, and the member's own
+  affiliate-code save — it never gates building the Space itself,
+  and no BYOK spend, Mission Control, or full onboarding rides on
+  it.
 - End with the audit's **setup report** (skills have/installed/missing,
   keys connected/skipped/unverified, lanes that stay off) and wait for
   the owner's go before Step 2.
@@ -129,8 +134,10 @@ Build a full-stack TypeScript Space, slug `thank-you-engine`, to
 
 Once the Space stands, run the member-facing flow in
 **`THANK-YOU-ENGINE-SCOPED-PROMPT.md`** — it is the operating manual
-for the first win: learn the business → connect the list → the owner's
-Thanks.io account + the affiliate-code save with read-back → best
+for the first win: step-0 bridge-lite connect (attribution snapshot)
+→ learn the business → connect the list → resolve the thanks.io
+signup link from the referrer's record → the owner's Thanks.io
+account + their own affiliate-code save with read-back → best
 prospects → 4–5 past clients → drafts + exact total → the owner's
 approval → order + read-back. **No upgrade ask at any point** — the
 first 50 sends run with no pitch; Grow surfaces only when the owner
