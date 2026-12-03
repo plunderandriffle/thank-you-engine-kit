@@ -1,0 +1,5 @@
+name: seo_gaps
+title: SEO Gaps — search + AI-visibility gap scan
+description: Find a local business's SEO and AI-search gaps using the check taxonomy from Dave's SEO Audit Factory (52 checks across technical, content, AI readiness, local, performance) with a stdlib scanner that measures raw-HTML signals, robots.txt AI-bot policy, sitemap and llms.txt, and emits findings in the factory format (severity, evidence, fix, effort).
+category: Research
+include_in_prompt: false
