@@ -1,6 +1,6 @@
 {
   "repo": "plunderandriffle/thank-you-engine-kit",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "generated": "2026-12-03",
   "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. Recompute and compare before relying on a copy.",
   "files": {
@@ -21,8 +21,8 @@
       "bytes": 3779
     },
     "README.md": {
-      "sha256": "850d0f1c1dccb802c6d677d4dad3caaf0a00b191aa7ce2444a85eef58e6df605",
-      "bytes": 14302
+      "sha256": "06a6a477b04475ec149661177ea760e0979095a5e8371798ee66f7d6cdf54945",
+      "bytes": 14580
     },
     "SCHEMA.md": {
       "sha256": "19a61cd073a452d3860c18849b49c78f6a0d50d18ab63b24032ae87e5571b8ba",
@@ -33,11 +33,11 @@
       "bytes": 7810
     },
     "THANK-YOU-ENGINE-SCOPED-PROMPT.md": {
-      "sha256": "6049c4fffc1f40d45db2cf74f37f1744c83dde033600fe0d8b2486242ea27e39",
-      "bytes": 15278
+      "sha256": "dbeffbff14e700829ec2d20d01db333afefc7dc75aac7c26af032833b27340f0",
+      "bytes": 16032
     },
     "VERSION": {
-      "sha256": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+      "sha256": "9fd28642d3aca191e5c7fc2383cfd6fabb2aac8743f029dabb8989ac584e31bc",
       "bytes": 6
     },
     "screenshots/README.md": {

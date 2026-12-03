@@ -73,9 +73,9 @@ retrieving codes, saving, research, drafting, every setup step. The
 only things I do with my own hands are passwords, API keys (through
 secure entry only), and maybe a phone verification. Keep a checklist
 of this whole setup in your own notes — my bridge connection and who
-referred me, business + list, my Thanks.io account and API key, my
-affiliate code saved and verified, my best prospects, my 4–5 past
-clients, the first batch, the order read-back —
+referred me, my Muse Mail address, business + list, my Thanks.io
+account and API key, my affiliate code saved and verified, my best
+prospects, my 4–5 past clients, the first batch, the order read-back —
 and check an item off only when it is actually done and verified. Show
 me where we are on it whenever I ask, and whenever we pick back up
 after a pause. And we go at the speed I am comfortable with: never
@@ -102,7 +102,11 @@ Then, in this order:
    invite prompt, or I mint my own code at
    plunderandriffle.com/bridge-code. Do not proceed to step 2
    unconnected — an unconnected signup cannot be attributed, and it
-   cannot be fixed afterward.
+   cannot be fixed afterward. While you connect, also confirm my
+   Muse Mail address and keep it at the top of my checklist: my
+   Thanks.io signup in step 2 uses THAT address, so the confirmation
+   lands in the inbox you can read — I do not want one more
+   personal inbox to handle.
 
 1. MY CUSTOMER LIST. Ask me what I have — a spreadsheet or CSV, a list
    inside another tool, or names I know by heart. Connect to it or import
@@ -126,7 +130,7 @@ Then, in this order:
    choose: sign up un-referred now, or wait. Never substitute
    someone else's link silently; a wrong-attribution signup is
    worse than an un-referred one. Then walk me to sign up through
-   the resolved link.
+   the resolved link, using my Muse Mail address from step 0.
    Trying it starts with the free $10 trial. You show me the exact
    total before anything is ordered, and sending more just takes more
    credits in my own account. My first 50 sends run with NO upgrade
@@ -263,6 +267,13 @@ Start with step one: ask me about my business.
   game?" line; a no ends it. Not all 13 offers are needs; Amelia
   Robotics and Polyshares are flagged may-drop (Dave, 2026-12-03)
   and are excluded from starter recommendations until he decides.
+- **Free SEO audit door = SEO Lite, never the hosted Stage
+  (KEY-GATE audit, Dave 2026-12-03):** no step in this flow routes a
+  member to hosted SEO or to Mission Control — both are P&R-key
+  rungs that arrive after the first win. If a free SEO audit is
+  offered anywhere around this program, it is SEO Lite
+  (`plunderandriffle/seo-lite-kit` @ its registry pin — scoped,
+  runs in the member's own Muse, no key, no credits).
 - **Claims discipline:** mail costs settle at the preview total on
   the member's own Thanks.io account, which is why the prompt makes
   Muse show the exact total before any order. The 50-send figure is

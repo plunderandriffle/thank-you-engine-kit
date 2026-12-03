@@ -7,7 +7,7 @@ This kit rebuilds the **Thank You Engine** — the home of the
 for the moments a thank-you is owed, drafts the note, gets the owner's
 yes, mails a real card to their customers, and tracks every one.
 
-**Version 1.0.1** · Repo: `plunderandriffle/thank-you-engine-kit` ·
+**Version 1.0.2** · Repo: `plunderandriffle/thank-you-engine-kit` ·
 **Lane:** this is a free house Space given away as a first-win door —
 Lane 1's shelf, at no price: the Send side is free, and the Grow /
 Find Leads unlock is a separate ecosystem step that is never part of
@@ -196,7 +196,7 @@ their one real fact.
 |---|---|
 | `README.md` | This front door — the mission, the procedure, the rules. |
 | `MANIFEST.json` | sha256 + byte size for every file, plus the version. Verify before relying on a copy. |
-| `VERSION` | The kit version: 1.0.1. |
+| `VERSION` | The kit version: 1.0.2. |
 | `ONBOARDING-AUDIT.md` | Step 0 + Step 1 of every build: skills need-vs-have, keys need-vs-have, the setup report that gates the build. |
 | `BUILD-PROMPT.md` | The paste-ready build order for a recipient's Muse — audit first, then the build, one verification per lane, closing setup report. |
 | `SPEC.md` | What the Space is: the three areas, the flows, the action contract, the rules in build form. |
@@ -231,15 +231,20 @@ their one real fact.
 This repo is canonical for this kit. A handover cites **this repo +
 the full pinned commit SHA** + the version — consumers fetch at the
 pin, never a floating branch, when exactness matters. The run that
-created v1.0.1 records its pin in the Space Onboarding Registry entry
+created v1.0.2 records its pin in the Space Onboarding Registry entry
 for Thank You Engine; that entry (depth `scoped`, prompt-only
 handover via the scoped prompt in this kit) is how a giver's Muse
 finds this kit at give time.
 
-**Honest state of v1.0.1:** v1.0.1 changes the signup leg only — the
-referral chain and the bridge-code gate (Dave, 2026-12-03): the new
-member signs up through their referrer's resolved link, and the
-link is only ever obtained through the bridge-lite connect. The
+**Honest state of v1.0.2:** v1.0.2 changes no behavior — it folds
+the Day-0 Muse Mail lines and the SEO Lite giver's-note bullet
+(Dave, 2026-12-03) into this kit's scoped prompt, so the kit copy
+and the onboarding-kit copy of the prompt are byte-identical again;
+the v1.0.1 signup-leg text is unchanged. v1.0.1 changed the signup
+leg only — the referral chain and the bridge-code gate (Dave,
+2026-12-03): the new member signs up through their referrer's
+resolved link, and the link is only ever obtained through the
+bridge-lite connect. The
 Space this kit rebuilds is live and its Send flow has completed end
 to end in thanks.io test mode (preview → send → read-back, $0.00
 charged, nothing mailed); the raw-link strip, Add Customers chat,
