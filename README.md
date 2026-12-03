@@ -236,6 +236,8 @@ their one real fact.
 | `CATALOGS.md` | Code-constant catalogs verbatim: `MAIL_FORMATS` with per-format trial counts, `FIXED_OFFERS`, and the full `decidePromotion` matrix. |
 | `VERIFY.md` | Fixtures (test customer, test prospect with a published email, attribution, board payload) with expected output shapes, plus the fresh-account rebuild checklist. |
 | `skills/seo-gaps/` | Supporting skill (Grow audits): the deterministic SEO/AI-visibility gap scanner, **scripts bundled in the folder** — it runs cold from this kit. Fallback: skip audits; the rest of Grow still works. The Space calls the skill, never a second engine. |
+
+**The wider skill library — `member-skills` (pinned reference, Wave 1 Phase C7):** the full member skill library (arrival core + this Space's pack + library + graduation sets) ships as its own member-gated repo: **`plunderandriffle/member-skills` (PRIVATE), pinned commit `777d75af6e32b40264ac8f08a18d06d38f9ad180`**. It is private because third-party license fields are still Unverified (D2) — members fetch it by entitlement, never anonymously. This kit's bundled `skills/seo-gaps/` is the canonical scrubbed copy for this Space; the rest of the member's skills come from that pin, verified against its MANIFEST (1,188/1,188 files at assembly). Fetch at the pin, never a floating branch.
 | `screenshots/` | Real captures of the original Space (home, full page, mobile) with a caption file — the rebuild is matched against these. |
 
 ## Keys it needs (summary — KEYS.md is the checklist)

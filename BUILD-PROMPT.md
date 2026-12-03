@@ -43,7 +43,12 @@ verbatim) first, in one sitting:
 - **Step 0 — Skills audit.** This kit needs: the bundled supporting
   skill in `skills/` (`seo-gaps` for Grow-side audits — its scanner
   scripts are bundled in the folder and run cold; fallback: skip
-  audits, the rest of Grow still works). There are no other core
+  audits, the rest of Grow still works). The wider member skill
+  library lives in its own member-gated repo —
+  **`plunderandriffle/member-skills` (PRIVATE) at pinned commit
+  `777d75af6e32b40264ac8f08a18d06d38f9ad180`** — fetch at that pin by
+  entitlement and verify its MANIFEST before installing from it.
+  There are no other core
   skills: the Space's procedures live in its own actions and in
   `THANK-YOU-ENGINE-SCOPED-PROMPT.md`. Show
   the have/missing/fallback table, install the bundled skills, and

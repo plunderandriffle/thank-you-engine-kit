@@ -1671,8 +1671,9 @@ function centsToMoney(cents: number): string {
 /*       · Path A local OWNER session: exempt — it already holds full  */
 /*         authority over its own Space (it is the session that sets   */
 /*         the token).                                                 */
-/*     Until a token is set, Path A runs in viewer-only bootstrap      */
-/*     mode and every summary says so (authMode); Path B stays closed. */
+/*     Until a token is set, Path A runs in OWNER-ONLY bootstrap mode   */
+/*     (see the hardening note below) and every summary says so          */
+/*     (authMode); Path B stays closed.                                */
 /* The museId assertion is only trusted AFTER requireBridgeAuth has    */
 /* authenticated the caller (owner session or bridge token) — that is  */
 /* what makes it a partition selector rather than a data leak: the     */
@@ -1680,6 +1681,17 @@ function centsToMoney(cents: number): string {
 /* There is NO prRefCode cross-check here (Affiliate Manager has one;  */
 /* this Space stores no member refCode) — partition resolution below   */
 /* is the identity step instead.                                       */
+/* HARDENING vs the Affiliate Manager original (security review,       */
+/* 2026-12-03): AM's viewer-only bootstrap lets any admitted viewer    */
+/* call while no token is configured. That is NOT safe here — this     */
+/* bridge serves per-member partitions selected by an asserted id,     */
+/* so bootstrap is OWNER-ONLY: until a bridge token is configured,     */
+/* every non-owner caller is refused, and once one is configured a     */
+/* non-owner caller must present it. A PEER caller may only ever       */
+/* assert its OWN Muse id (the daemon injects it as the viewer id) —  */
+/* asserting anyone else's id is an identity mismatch and is refused,  */
+/* so one member's Muse can never read or write another member's      */
+/* partition through this Space.                                       */
 /* Every bridge call (allowed or denied) is audit-logged in            */
 /* bridge_calls with the viewer identity — never the token.            */
 /* HARD RULES for the whole bridge: it NEVER previews or sends mail    */
@@ -1816,8 +1828,19 @@ async function requireBridgeAuth(
   // The local OWNER session is full authority over the owner's own Space
   // (it can already call every action, including setting the token), so the
   // token is not demanded of it. Every OTHER viewer (peer Muse, non-owner
-  // local) must also present the token once one is configured.
+  // local) must present the token once one is configured — and until one
+  // IS configured the bridge is CLOSED to them (hardening, see the block
+  // comment above): the partition served is selected by an asserted
+  // member id, and an unauthenticated assertion is never trusted.
   const isLocalOwner = parts.source === "local" && parts.isOwner;
+  if (!isLocalOwner && !configuredToken) {
+    await logBridgeDenial(
+      db,
+      opts.action,
+      parts,
+      "Bridge: no bridge token is configured on this Space, so the bridge is closed to non-owner callers — the board it serves is selected by an asserted member id, and an unauthenticated assertion is never trusted. The owner sets a bridge token via gatewaySetBridgeToken; until then only the owner's own session can use the bridge.",
+    );
+  }
   if (!isLocalOwner && configuredToken && !tokenOk) {
     await logBridgeDenial(
       db,
@@ -1858,6 +1881,18 @@ async function resolveGatewayPartition(
 ): Promise<{ identity: BridgeIdentity; partition: GatewayPartition }> {
   const db = ctx.db<typeof schema>();
   const asserted = args.gatewayIdentity?.museId?.trim() ?? "";
+  // Peer binding (hardening): a peer caller's own Muse id IS its
+  // authenticated viewer id — it may assert only itself. Asserting any
+  // other member's id (or an owner-listed id that isn't its own) is an
+  // identity mismatch, refused and logged.
+  if (caller.viewerSource === "peer" && asserted !== "" && asserted !== caller.viewerId) {
+    await logBridgeDenial(
+      db,
+      action,
+      { source: caller.viewerSource, id: caller.viewerId },
+      "Bridge: identity mismatch — a peer caller may only assert its own Muse id as the gateway identity. Refusing to serve another member's board.",
+    );
+  }
   if (asserted !== "") {
     const ownerIds = await storedOwnerMemberIds(db);
     if (ownerIds.includes(asserted)) {

@@ -2,7 +2,7 @@
   "repo": "plunderandriffle/thank-you-engine-kit",
   "version": "1.1.0",
   "generated": "2026-12-03",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ is a verbatim export of the live Thank You Engine Space working tree (~/workspace/ts-spaces/thank-you-engine, not a git checkout) taken 2026-12-03 AFTER the Phase A2 two-channel draft fix landed: 25 files, sha256-verified byte-identical at export. ACTIONS.md / PRIVILEGED.md / CATALOGS.md / SCHEMA.md are generated from that source (64 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Recompute and compare before relying on a copy.",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ is a verbatim export of the live Thank You Engine Space working tree (~/workspace/ts-spaces/thank-you-engine, not a git checkout): 25 files, sha256-verified byte-identical at export (initial Phase B freeze 2026-12-03, plus a same-day re-export of source/server/src/actions.ts to include the live bridge-hardening that landed seconds after the freeze \u2014 owner-only bootstrap + peer identity binding; action count unchanged). ACTIONS.md / PRIVILEGED.md / CATALOGS.md / SCHEMA.md are generated from that source (64 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180. Recompute and compare before relying on a copy.",
   "files": {
     "ACTIONS.md": {
       "sha256": "fe0acae0ac999cded5dd3af18cd57c246d11d87af90d16d6d3a8c325dbba6ab6",
@@ -13,8 +13,8 @@
       "bytes": 38428
     },
     "BUILD-PROMPT.md": {
-      "sha256": "6207732644a44431cefc7136c186528627635511f1779b056d68e786ca10cdef",
-      "bytes": 9832
+      "sha256": "aa0f152a7e86397dc79f5daf2d3da7f1a7fe30d589581011d8be642b83c6d3f1",
+      "bytes": 10107
     },
     "CATALOGS.md": {
       "sha256": "044d3e7a05bd485cfdde17e663a12cd80b76edc4ff6f0e95a6680265b91b1599",
@@ -37,8 +37,8 @@
       "bytes": 12359
     },
     "README.md": {
-      "sha256": "ec177d9708410986980954205e6bff7fa88d42a234c8137850ed5d9d2a820220",
-      "bytes": 17267
+      "sha256": "5dc5b9701ded86f1aef7bab0ae8ff8b8965a7c82f3ff5f1938e9da1773552519",
+      "bytes": 17962
     },
     "SCHEMA.md": {
       "sha256": "3c4e79f4b278031a1bfabd7e3d3efc5bf0e40006089133798f1949c2d82fa498",
@@ -189,8 +189,8 @@
       "bytes": 950
     },
     "source/server/src/actions.ts": {
-      "sha256": "4b812aafb594934099b8b53b019e59a7f9fd380692c6ec6e0bc3e370b19f7ca4",
-      "bytes": 305434
+      "sha256": "7aedc1401a00d354ec8a5211cabe34eb3f4e5263f99de58d1b3da0866afa103b",
+      "bytes": 307630
     },
     "source/server/src/privileged.ts": {
       "sha256": "f1cbd1fdf703b4314889a31025c08251146cddf1a19594b012bef465b78d5de2",
