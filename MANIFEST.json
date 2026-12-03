@@ -1,12 +1,24 @@
 {
   "repo": "plunderandriffle/thank-you-engine-kit",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "generated": "2026-12-03",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. Recompute and compare before relying on a copy.",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ is a verbatim export of the live Thank You Engine Space working tree (~/workspace/ts-spaces/thank-you-engine, not a git checkout) taken 2026-12-03 AFTER the Phase A2 two-channel draft fix landed: 25 files, sha256-verified byte-identical at export. ACTIONS.md / PRIVILEGED.md / CATALOGS.md / SCHEMA.md are generated from that source (64 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Recompute and compare before relying on a copy.",
   "files": {
+    "ACTIONS.md": {
+      "sha256": "fe0acae0ac999cded5dd3af18cd57c246d11d87af90d16d6d3a8c325dbba6ab6",
+      "bytes": 60062
+    },
+    "AGENT.md": {
+      "sha256": "3833f93f158c86d0221a897646646411cf19bbc83bcda7f0777f36fe96a9ca9c",
+      "bytes": 38428
+    },
     "BUILD-PROMPT.md": {
-      "sha256": "8044e8c4f05aea691fee4d62e9941d4544a2b621b3954e6cc584863b7981db43",
-      "bytes": 8735
+      "sha256": "6207732644a44431cefc7136c186528627635511f1779b056d68e786ca10cdef",
+      "bytes": 9832
+    },
+    "CATALOGS.md": {
+      "sha256": "044d3e7a05bd485cfdde17e663a12cd80b76edc4ff6f0e95a6680265b91b1599",
+      "bytes": 7749
     },
     "EXECUTOR.md": {
       "sha256": "29dd272f0b362b5da3925635ab1caa373c5d9b13c46f9945b0f8441a91098920",
@@ -20,57 +32,216 @@
       "sha256": "e9f6104668c1951f4be69c83a743a9800fe66a3b9a0c3ee9e85a65763df1ec21",
       "bytes": 3779
     },
+    "PRIVILEGED.md": {
+      "sha256": "29a36cc9c3c9faba71cea07011ad3e91e4a273ec63cff4621fa5a434dbf02134",
+      "bytes": 12359
+    },
     "README.md": {
-      "sha256": "06a6a477b04475ec149661177ea760e0979095a5e8371798ee66f7d6cdf54945",
-      "bytes": 14580
+      "sha256": "ec177d9708410986980954205e6bff7fa88d42a234c8137850ed5d9d2a820220",
+      "bytes": 17267
     },
     "SCHEMA.md": {
-      "sha256": "19a61cd073a452d3860c18849b49c78f6a0d50d18ab63b24032ae87e5571b8ba",
-      "bytes": 5438
+      "sha256": "3c4e79f4b278031a1bfabd7e3d3efc5bf0e40006089133798f1949c2d82fa498",
+      "bytes": 5340
     },
     "SPEC.md": {
-      "sha256": "fdb11067ef22e3092be1787ee045bfa5432687ef95f4ddecf38476a3ad47acba",
-      "bytes": 7810
+      "sha256": "6a764ff7335e31bfc2d13d21cc89b2c403300d33233b4c3ec1398a423ddb7570",
+      "bytes": 8794
     },
     "THANK-YOU-ENGINE-SCOPED-PROMPT.md": {
-      "sha256": "dbeffbff14e700829ec2d20d01db333afefc7dc75aac7c26af032833b27340f0",
-      "bytes": 16032
+      "sha256": "330e1c69ff96f18ede757b4f3f4623c5fe870edab2d8195bfa96e4cec6f77673",
+      "bytes": 20595
+    },
+    "VERIFY.md": {
+      "sha256": "53b7b836d2badebf2ebd4ba44ea5ddf31833d331c71fef272208b3253baea083",
+      "bytes": 7364
     },
     "VERSION": {
-      "sha256": "9fd28642d3aca191e5c7fc2383cfd6fabb2aac8743f029dabb8989ac584e31bc",
+      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
       "bytes": 6
     },
     "screenshots/README.md": {
-      "sha256": "942f1a30d6032ca25803c86877bc20f86d8f5e48b08487eb633bb4005158a58c",
-      "bytes": 755
+      "sha256": "f632337185240f09088913a3f11cf9151a514a96ca3f537ff707fd8d08e0824e",
+      "bytes": 981
     },
     "screenshots/home-areas.png": {
       "sha256": "839ccbbf34d7f3fe8f552d685541b064fcf4c76d2854471ebe3c29e6267f1981",
       "bytes": 193623
     },
     "screenshots/home-full.png": {
-      "sha256": "839ccbbf34d7f3fe8f552d685541b064fcf4c76d2854471ebe3c29e6267f1981",
-      "bytes": 193623
+      "sha256": "3990acf064bff8bd721dc2a5d30c606ce9c3e6593258ee440fb4150b2aa8b7c2",
+      "bytes": 42245
     },
     "screenshots/home-mobile.png": {
       "sha256": "400b115c7bc6a77a8b988cb840a6ab36fc8675b43f7330969e5e12bf3a348732",
       "bytes": 330885
     },
-    "skills/home-portrait-artist/SKILL.md": {
-      "sha256": "8ddbd20164a65a8939ff0b1fc417c8f0c61889d810c5ee6cebd53eaba46226c3",
-      "bytes": 9071
-    },
-    "skills/home-portrait-artist/skill.yaml": {
-      "sha256": "01367a9e6bfcc26eff57951bbfec14ec7f47c8710c96bbb931dc53225f9193b5",
-      "bytes": 482
+    "skills/seo-gaps/.gitignore": {
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b",
+      "bytes": 13
     },
     "skills/seo-gaps/SKILL.md": {
-      "sha256": "7077162defda1c8ad8bba751366e4889899b0e2545fdcb63a12e70c52fd9cdb5",
-      "bytes": 16605
+      "sha256": "44d4a50320764afee52679b4b5faaccd73e18d3ebea47b8ca0c18d775523e729",
+      "bytes": 16663
+    },
+    "skills/seo-gaps/scripts/crawl_first_fetch.py": {
+      "sha256": "8eba77c9b5c12626ec75248a47373a8d599555faa7117f8532a32b2e3fce40f6",
+      "bytes": 5744
+    },
+    "skills/seo-gaps/scripts/retest_contract.py": {
+      "sha256": "18ffbfb62e67a07034de693ca022ab1ef3c1d87fe6a2f28f77842fd9c512d4a6",
+      "bytes": 4328
+    },
+    "skills/seo-gaps/scripts/retest_diff.py": {
+      "sha256": "b841055728ccc60a17f0b0491e9170981d10a851c88f042a20e05a7ed6fbd300",
+      "bytes": 1984
+    },
+    "skills/seo-gaps/scripts/seo_gap_scan.py": {
+      "sha256": "4eed8cf4250a35bedbb56d8d1cfc139aec3506d5d4001a5055a23174bcd06fd7",
+      "bytes": 111275
     },
     "skills/seo-gaps/skill.yaml": {
       "sha256": "fccce8a8292ad1b9428dc7dec3c39dbfdf0c875bb88d37d82b4b97b1fe1f17d9",
       "bytes": 476
+    },
+    "source/client/src/App.tsx": {
+      "sha256": "98bec2521a7dcac9835b1b13eee6e1ab86ca5514b93fa860a14cc48987509120",
+      "bytes": 154741
+    },
+    "source/client/src/api.ts": {
+      "sha256": "b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69",
+      "bytes": 935
+    },
+    "source/client/src/globals.d.ts": {
+      "sha256": "35d26ea66c86da9701e4f4b467913481ffeae910761cea34c775c5dacb7f8eaa",
+      "bytes": 24
+    },
+    "source/client/src/main.tsx": {
+      "sha256": "300d8cb852036ce595743f0941fe91a34f16714730d40718ff6712e6d9253b2a",
+      "bytes": 1151
+    },
+    "source/client/src/theme.css": {
+      "sha256": "dd9905818ab3e5f03f594d6fe303741f3a023f526d684024a0a81f144d6a464d",
+      "bytes": 2047
+    },
+    "source/drizzle/0001_initial.sql": {
+      "sha256": "f80c5bf6f7a9bf54eda650a2ac2fcc4390051e8c56a52d5be51e5cbf641b7ba9",
+      "bytes": 118
+    },
+    "source/drizzle/0002_thank_you_engine_tables.sql": {
+      "sha256": "e9943318668afefc4c60b6505d9251f9b7ea3e0375e4f1f3e92c5148662ab5ca",
+      "bytes": 3275
+    },
+    "source/drizzle/0003_autopilot_standing_brief.sql": {
+      "sha256": "bc3c7b71e7a95d509684671c8d50345313ff6dbce33c9dd77fe186a56c2c1a77",
+      "bytes": 1686
+    },
+    "source/drizzle/0004_send_split_customers_batches_setup.sql": {
+      "sha256": "0078a9eb8b8d7f43e1a03be2e71241378db06d903536339038644f7236bbb11d",
+      "bytes": 2263
+    },
+    "source/drizzle/0005_custom_art_artworks.sql": {
+      "sha256": "1f5cdbd76231bc7ffa59b8f601bd763335994912e94637e8bc822407387cb1e7",
+      "bytes": 1444
+    },
+    "source/drizzle/0006_artwork_mailer_type.sql": {
+      "sha256": "da565630085802d041ceb97a891e03e7b4dc6d7cab1a8d222538e3f8c45c8d1f",
+      "bytes": 74
+    },
+    "source/drizzle/0007_artwork_public_url.sql": {
+      "sha256": "ef3c02b8c3a811d14611dfdd184129d7d3c8b757276311c1cfb8372a825abec2",
+      "bytes": 73
+    },
+    "source/drizzle/0008_lead_videos_table.sql": {
+      "sha256": "64cbbdb66fee054898cf570b977676f49990b39112b9e4aabfb3eabcbd8166dc",
+      "bytes": 491
+    },
+    "source/drizzle/0009_customer_source_automation.sql": {
+      "sha256": "4973adcd16220acc96e83b8065fb5ce0d93076781859e918c13178afd30de24d",
+      "bytes": 388
+    },
+    "source/drizzle/0010_add_saved_brand_to_profile.sql": {
+      "sha256": "655cf1cf9c2338fd2fbd7b1b5498159406cc645ecabb136814e00894ad18e820",
+      "bytes": 272
+    },
+    "source/drizzle/0011_add_art_publish_opt_in_to_profile.sql": {
+      "sha256": "abf2ea236f70d10be8404c4b7186d16240ad9c3e50ae1f1acd07d040eeddafda",
+      "bytes": 82
+    },
+    "source/drizzle/0012_add_referrer_context_to_profile.sql": {
+      "sha256": "a97ee89d87cc03c02ab08ff625b2088f9c0b97f7a5de466ca3859ca1764bdf2b",
+      "bytes": 383
+    },
+    "source/drizzle/0013_gateway_bridge_member_partitions.sql": {
+      "sha256": "a2cd7e399696b81152b57fbb06bdfd5aa58c380687e6d7ec7dbb49af9ef7c893",
+      "bytes": 2065
+    },
+    "source/drizzle/0014_prospect_email_channel.sql": {
+      "sha256": "a6a173517d4f1029639dd71cb97414a44f720106996599599c99257a9f06838d",
+      "bytes": 574
+    },
+    "source/drizzle/meta/_journal.json": {
+      "sha256": "973b2c644c5905671fce1c679a2be8f8756630aaa209796165f07ca299b4c378",
+      "bytes": 2190
+    },
+    "source/package.json": {
+      "sha256": "f8f557474559b46dbb5134bff4a798039c20ba7214d188033b24ea3f5c4d2340",
+      "bytes": 950
+    },
+    "source/server/src/actions.ts": {
+      "sha256": "4b812aafb594934099b8b53b019e59a7f9fd380692c6ec6e0bc3e370b19f7ca4",
+      "bytes": 305434
+    },
+    "source/server/src/privileged.ts": {
+      "sha256": "f1cbd1fdf703b4314889a31025c08251146cddf1a19594b012bef465b78d5de2",
+      "bytes": 36726
+    },
+    "source/server/src/schema.ts": {
+      "sha256": "4b9c5b4ba925e72bd3f771ac6221d4ec02486237217db4b79dafdc609cc86888",
+      "bytes": 27463
+    },
+    "source/space.json": {
+      "sha256": "ed74da0d58764433b0d6f07aa764c74a1374fc3d3c1f0346504378af7e1f535c",
+      "bytes": 1270
+    }
+  },
+  "skills": {
+    "seo-gaps": {
+      "version": "1.1.0 (kit)",
+      "pack": "space",
+      "files": {
+        ".gitignore": {
+          "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b",
+          "bytes": 13
+        },
+        "SKILL.md": {
+          "sha256": "44d4a50320764afee52679b4b5faaccd73e18d3ebea47b8ca0c18d775523e729",
+          "bytes": 16663
+        },
+        "scripts/crawl_first_fetch.py": {
+          "sha256": "8eba77c9b5c12626ec75248a47373a8d599555faa7117f8532a32b2e3fce40f6",
+          "bytes": 5744
+        },
+        "scripts/retest_contract.py": {
+          "sha256": "18ffbfb62e67a07034de693ca022ab1ef3c1d87fe6a2f28f77842fd9c512d4a6",
+          "bytes": 4328
+        },
+        "scripts/retest_diff.py": {
+          "sha256": "b841055728ccc60a17f0b0491e9170981d10a851c88f042a20e05a7ed6fbd300",
+          "bytes": 1984
+        },
+        "scripts/seo_gap_scan.py": {
+          "sha256": "4eed8cf4250a35bedbb56d8d1cfc139aec3506d5d4001a5055a23174bcd06fd7",
+          "bytes": 111275
+        },
+        "skill.yaml": {
+          "sha256": "fccce8a8292ad1b9428dc7dec3c39dbfdf0c875bb88d37d82b4b97b1fe1f17d9",
+          "bytes": 476
+        }
+      },
+      "key_names": [],
+      "house_paths_scrubbed": true,
+      "license": "MIT \u2014 methodology adapted from the MIT-licensed claude-seo project (per SKILL.md)"
     }
   }
 }

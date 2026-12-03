@@ -46,13 +46,13 @@ account, and tracks every one.
   route and the note sign-offs use it automatically.
 - **Card art, three routes:** ThanksAI Studio designs (free to draw) ·
   a render of the customer's new home from a REAL photo on file (the
-  bundled home-portrait-artist paint chain, three QA gates) · thanks.io's
+  paint chain in `source/`, three QA gates) · thanks.io's
   own street-view photo of the customer's address. No home is ever
   invented; a route with no real photo refuses plainly.
 - **Prospecting:** one input → instant dispatch → 6–10 real businesses
-  with public facts + source URLs → DM drafts matched to each prospect's
-  one real fact (ANGLES: Manners/Gratitude, Gap, Dead List, Reviews) →
-  member approves or skips, per item.
+  with public facts + source URLs → DM **and** email drafts matched to
+  each prospect's one real fact (ANGLES: Manners/Gratitude, Gap, Dead
+  List, Reviews) → member approves or skips, per item, per channel.
 - **Autopilot (Grow):** the member's standing brief, OFF by default;
   sweeps find + draft only, on the member's cadence, inside their caps.
 
@@ -64,7 +64,15 @@ account, and tracks every one.
   batch invalidates its preview (fingerprint) and must re-preview.
 - **The only total ever quoted** is the exact total `preview-order`
   returns on the member's own account.
-- **DM-only outbound.** Nothing is ever mailed or emailed to a prospect.
+- **Outbound to prospects runs on two channels: DM and email. Postal mail to a
+  prospect is retired — never send a prospect a thank-you card, never offer
+  one as proof, never say a card is on its way to them.** The Outreach Agent
+  finds prospects in search, drafts a DM opener **and** an outreach email for
+  each (each built on one real fact, each offering the one Space that fits),
+  and both drafts wait for the member's per-item approval. Approved sends go
+  out through the member's own channels, by their Muse, and are logged with
+  their receipt. The agent never sends unapproved, and never contacts anyone
+  during the search step itself.
   A scan is a scan — never dressed up as a sale or a lead.
 - **NO raw links (Dave, 2026-12-03).** The Space carries offer
   IDENTITIES only — IDs, never URLs. Affiliate Manager decides which
@@ -80,6 +88,7 @@ account, and tracks every one.
   Revival**; thin/stale reviews → **Google Review Engine**;
   replay-stable-only signals rank below gratitude; no fit → nothing
   is promoted. Exactly one offer, or none. No Jev on this decision.
+  (The full matrix, as a matrix, is in CATALOGS.md.)
 - **The thanks.io signup door resolves to the referrer (Dave,
   2026-12-03).** A new member signs up through their REFERRER's
   saved thanks.io link, resolved from the referrer's record at the
@@ -105,16 +114,21 @@ account, and tracks every one.
 
 ## Actions (the rebuild's contract, by lane)
 
-- **Board:** `getBoard` (everything the UI renders, all three areas).
-- **Send:** `checkThanksConnection`, `startCustomerImport`,
-  `saveCustomers`, `reportImportFailed`, `recordCustomerSource`,
-  `saveCardPick`, `saveBrand` (the saved brand), `draftCustomerNotes`,
-  `setCustomerSkipped`, `createSendBatch`, `previewSendBatch`,
-  `sendSendBatch`.
+**64 actions, counted from `source/server/src/actions.ts` at export (2026-12-03).**
+Every action's verbatim description + Zod request/response shapes are in
+**ACTIONS.md** (generated from the same source — the counts cannot drift
+apart). The board payload (`getBoard`) is spelled out key by key there.
+
+- **Board:** `getBoard`, `gatewayGetBoard`, `gatewayBridgeInfo`.
+- **Send:** `checkThanksConnection`, `recordCustomerSource`,
+  `startCustomerImport`, `saveCustomers`, `reportImportFailed`,
+  `draftCustomerNotes`, `setCustomerSkipped`, `createSendBatch`,
+  `previewSendBatch`, `sendSendBatch`, `saveCardPick`, `saveBrand`,
+  `setArtPublishOptIn`.
 - **Art:** `startStudioDesign`, `refreshStudioDesign`,
-  `refineStudioDesign`, `useStudioArt`, `startHomeRender`,
+  `refineStudioDesign`, `useStudioArt`, `setArtRoute`, `startHomeRender`,
   `completeHomeRender`, `reportHomeRenderFailed`, `useStreetViewArt`,
-  `setArtRoute`, `trackArtworkQr`.
+  `trackArtworkQr`.
 - **Grow / Find Leads:** `startProspectRun`, `saveProspects`,
   `reportRunFailed`, `retryRun`, `draftOutreach`, `setProspectStage`,
   `saveSeoAudit`, `reportSeoAuditFailed`, `startLeadVideo`,
@@ -122,14 +136,13 @@ account, and tracks every one.
   `saveAutopilotBrief`, `setAutopilotEnabled`, `runAutopilotSweep`.
 - **Affiliate Manager lanes:** `queueOffersSync`, `runOffersSync`,
   `completeSyncJob`, `failSyncJob`, `queuePromotionResolve`,
-  `runPromotionResolve`, `completeResolveJob`, `queuePayItForward`,
+  `runPromotionResolve`, `completeResolveJob`, `recordReferrer`,
+  `queueSignupResolve`, `runSignupResolve`, `completeSignupResolveJob`,
+  `reportSignupResolveGap`, `chooseSignupFallback`, `queuePayItForward`,
   `updateSettings`.
-- **Legacy (read-only history):** `previewCampaign`, `sendCampaign`,
-  `setCampaignMessage` — the retired prospect-mail lane; the rebuild
-  keeps the refusals, not the function. (46 actions total in the
-  current source.)
-- **Executor:** `executorBackstop`, `refreshTracking`.
-
-(The live action list is the source of truth at build time — read it
-with `artifact.list_actions` on the original before writing code, and
-reconcile any drift in the setup report.)
+- **Legacy (read-only history):** `setCampaignMessage`, `previewCampaign`,
+  `sendCampaign`, `refreshTracking` — the retired prospect-mail lane; the
+  rebuild keeps the refusals, not the function.
+- **Gateway (Mission Control / bridge):** `gatewayRequestThankYou`,
+  `gatewaySetBridgeToken`, `gatewaySetOwnerMemberIds`.
+- **Executor:** `executorBackstop`.

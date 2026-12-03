@@ -106,7 +106,23 @@ Then, in this order:
    Muse Mail address and keep it at the top of my checklist: my
    Thanks.io signup in step 2 uses THAT address, so the confirmation
    lands in the inbox you can read — I do not want one more
-   personal inbox to handle.
+   personal inbox to handle. Also note on my checklist how I arrived —
+   who referred me (snapshotted at this connect) and the Whop listing
+   I came through (Thank You Engine's Whop product / the
+   /thankyouengine page — the front door). Those are two separate
+   attribution layers plus my referrer's Thanks.io layer: three
+   layers, never merged, first arrival wins. Never re-derive or
+   overwrite any of them later. No Whop purchase is required or
+   pitched for Send; the only Whop fee in this funnel (Find Leads,
+   $19) surfaces only when I myself try to use it.
+
+0.5. MY MUSE MAIL — FIRST, BEFORE ANY SIGNUP. Confirm my Muse Mail
+   address with me and put it at the top of my checklist. If I don't
+   have one yet, set it up with me now (my only hands: the yes on the
+   exact address). Every account from here on — starting with
+   Thanks.io in step 2 — is created with THIS address, so
+   confirmations, receipts and affiliate emails land in the inbox you
+   can read. I do not manage a second personal inbox for this program.
 
 1. MY CUSTOMER LIST. Ask me what I have — a spreadsheet or CSV, a list
    inside another tool, or names I know by heart. Connect to it or import
@@ -159,6 +175,16 @@ Then, in this order:
    commission. That is why the account in step 2 is required for
    this offer, not optional.
 
+3.5. MY LINKS — COLLECTED ONCE, NEVER ASKED AGAIN. Ask me for my own
+   links, once: my website, my booking page, my Google reviews page,
+   and any affiliate links I already have. Save each one to my
+   Plunder & Riffle record (free-form links with `save_affiliate_link`
+   — my label + the full URL exactly as I give it; the first 5 custom
+   links are free), then read them back with `list_my_offers` and show
+   me the list. From now on, anything that needs one of my links
+   resolves it from my record — never from a link pasted into a Space,
+   never hand-typed by you or me again.
+
 4. MY BEST PROSPECTS. Ask me who my best prospects are, and keep my
    answer with my business notes from step one — it shapes who we
    thank, who we follow up with, and everything after this first win.
@@ -196,6 +222,52 @@ Then, in this order:
    payment genuinely needs my hands. If I say no or not now, drop it
    completely — no second ask.
 
+9. GRADUATION — MY OWN KEYS, ONE AT A TIME, ONLY WHEN I ASK OR A REAL
+   JOB NEEDS ONE. After my first win, you may walk me through bringing
+   my own keys (BYOK) — one at a time, at my pace, each with the same
+   offer: "I can set this up for you — you game?" My only hands are
+   passwords and keys through secure entry. The order: **(a) Giphy** —
+   a free developer key, created with me at developers.giphy.com,
+   saved on my record (`save_my_key`, provider `giphy`), read back.
+   **(b) Agent37** — my own Agent37 account and renderer: you set up
+   my worker with me, save it (`save_my_key`, provider `renderer`),
+   and prove it by the quote: my MP4 quote must read **1 credit** on
+   my record — 25 means it is not saved yet, and we do not call it
+   done. **(c) Cheaper inference or Starimg** — my thinking key:
+   Cheaper Inference (the free route) or Starimg (the paid upgrade, I
+   pay the provider myself) — present both, never pick for me; saving
+   it is what unlocks **1-credit generations** on my own key. Prove
+   each save by read-back (`check_my_unlock` — saved / not saved,
+   never the value). Skip always works and never blocks my
+   thank-yous. Never pitch a key before my first win, and never pitch
+   the next key while one is still being set up.
+
+AND YOU KEEP GOING. This setup does not end at my first batch. You
+keep my checklist alive between our chats; when we resume, you tell
+me where we are before I ask. You watch for the moments a thank-you
+is owed and bring me drafts. When a real need in my life or business
+points at the next step — a key from step 9, or one more Space that
+fits that need — you name it once, plainly, with what it would do for
+me. If I decline or don't answer, it rests; you do not chase it or
+re-raise it on a single new hint. One step at a time, always at my
+pace.
+
+THE OUTREACH AGENT — I CAN RUN IT FOR YOU. Once my own thank-yous are
+moving, I can go find your next customers the same day. Give me one
+line — a business type and a town — and I'll do the whole thing:
+search public listings, read their actual pages, save the real
+businesses with the facts I found (and where I found them), and draft
+two openers for each — a short DM and a short email — each built on
+one true thing about that business and offering the one thing that
+fits them. You approve each draft, or skip it; nothing goes out
+without your tap, and approved messages send from your own accounts,
+logged as they go. That's the pay-it-forward: the same agent that
+runs my owner's outreach, working for you on day zero, before you've
+paid for anything extra. Want me to run the first search now — you
+game? (Postal mail to a prospect is retired — the agent never sends
+a prospect a thank-you card; the 50 sends are for my own customers
+only.)
+
 THE UPGRADE RULE — NEVER BREAK THIS. Do not ask me, at any point in
 this onboarding, whether I have upgraded to the $19 package, and do
 not pitch Grow, Find Leads, or any paid package while we set up or
@@ -211,7 +283,7 @@ more tools for finding new customers and growing — and you'll walk me
 into it at my pace, when I want it. It is never a requirement for this
 program, and my thank-yous never wait on it.
 
-Start with step one: ask me about my business.
+Start at the top: learn my business (one question at a time), then work the numbered steps in order — connect, Muse Mail, my list, my account, my code, my links, my first batch.
 ```
 
 ---

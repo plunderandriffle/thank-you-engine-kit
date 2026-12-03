@@ -23,8 +23,15 @@ The kit's README is your map; this file is your build order.
 - Claims stay honest: no invented metrics, testimonials, prices, or
   results. The only mail total ever quoted is the exact total the
   preview returns on your owner's own account.
-- Outbound to prospects is DM-only. Nothing is ever mailed or emailed
-  to a prospect.
+- **Outbound to prospects runs on two channels: DM and email. Postal mail to a
+  prospect is retired — never send a prospect a thank-you card, never offer
+  one as proof, never say a card is on its way to them.** The Outreach Agent
+  finds prospects in search, drafts a DM opener **and** an outreach email for
+  each (each built on one real fact, each offering the one Space that fits),
+  and both drafts wait for the member's per-item approval. Approved sends go
+  out through the member's own channels, by their Muse, and are logged with
+  their receipt. The agent never sends unapproved, and never contacts anyone
+  during the search step itself.
 
 ---
 
@@ -34,11 +41,11 @@ Run the audit in **`ONBOARDING-AUDIT.md`** (included in this kit,
 verbatim) first, in one sitting:
 
 - **Step 0 — Skills audit.** This kit needs: the bundled supporting
-  skills in `skills/` (`seo-gaps` for Grow-side audits — fallback: skip
-  audits, the rest of Grow still works; `home-portrait-artist` for the
-  new-home art route — fallback: the Studio and simple-front art
-  routes). There are no other core skills: the Space's procedures live
-  in its own actions and in `THANK-YOU-ENGINE-SCOPED-PROMPT.md`. Show
+  skill in `skills/` (`seo-gaps` for Grow-side audits — its scanner
+  scripts are bundled in the folder and run cold; fallback: skip
+  audits, the rest of Grow still works). There are no other core
+  skills: the Space's procedures live in its own actions and in
+  `THANK-YOU-ENGINE-SCOPED-PROMPT.md`. Show
   the have/missing/fallback table, install the bundled skills, and
   re-verify each is discoverable before building.
 - **Step 1 — Keys walkthrough.** Walk `KEYS.md` one row at a time,
@@ -60,10 +67,17 @@ verbatim) first, in one sitting:
 ## Step 2 — Build the Space
 
 Build a full-stack TypeScript Space, slug `thank-you-engine`, to
-**`SPEC.md`** in this kit:
+**`SPEC.md`** in this kit. **The buildable source ships in `source/`**
+— a verbatim export of the live Space (server, client, `space.json`,
+`package.json`, all 14 migrations). Build from it; ACTIONS.md,
+PRIVILEGED.md, AGENT.md, and CATALOGS.md are its contracts and texts,
+generated from the same source. Where you adapt rather than copy
+(a path, a connector registration), the contracts in PRIVILEGED.md
+govern.
 
-1. **Data model** from `SCHEMA.md` — all tables, empty, with the
-   migrations in order. Structure only; no seed rows travel.
+1. **Data model** from `source/drizzle/` — all 14 migrations, in
+   order, tables empty (SCHEMA.md is the map of those files).
+   Structure only; no seed rows travel.
    *Verify:* the board action returns honest empty states for every
    section.
 2. **The three areas** (Send open · Find Leads unlock · Grow locked),
@@ -87,7 +101,7 @@ Build a full-stack TypeScript Space, slug `thank-you-engine`, to
    *Verify:* in test mode, a full preview → send → order read-back
    completes with $0.00 charged and nothing mailed.
 5. **The art routes:** Studio designs · new-home renders from a REAL
-   photo (the bundled paint chain + its three QA gates; publish →
+   photo (the paint chain in `source/` + its three QA gates; publish →
    verify the image URL reads back → create the template) ·
    street-view fallback. No invented homes.
    *Verify:* a route with no real photo refuses plainly; a QA-failed
@@ -98,20 +112,23 @@ Build a full-stack TypeScript Space, slug `thank-you-engine`, to
    *Verify:* after a save, the board read-back shows the saved brand;
    a Studio brand design starts with no website pasted.
 7. **Grow lanes:** the one-input prospecting run (instant dispatch,
-   public facts + source URLs only, dedupe on name+city), DM drafts
-   matched to each prospect's one real fact, the SEO audit write-back
+   public facts + source URLs only, dedupe on name+city), DM **and**
+   email drafts matched to each prospect's one real fact (per-channel
+   approval), the SEO audit write-back
    (the bundled `seo-gaps` scanner — the same engine, never a second
    one; findings tier-stamped in code), Autopilot (standing brief,
    ships OFF, finds + drafts only), and the Super Muse
    personalized-video flow for leads (name in the first three seconds,
-   one code-picked real fact on screen, DM-only).
+   one code-picked real fact on screen, DM-only — the video itself is
+   a DM piece; the separate email draft lane is lane 7's draft step).
    *Verify:* one run lands prospects with source URLs; one draft names
    its prospect's real fact and contains no link.
 8. **Affiliate Manager lanes — IDs only:** offers sync (identities in,
    links discarded), the promotion decision (`decidePromotion`,
-   deterministic code — the matrix is in the SPEC; no model, no Jev on
-   this decision), and promotion resolution (queue → you resolve from
-   the owner's record → write back; the link lives only in `meta`,
+   deterministic code — the full matrix is in CATALOGS.md; no model,
+   no Jev on this decision), and promotion resolution (queue → you
+   resolve from the owner's record → write back; the link lives only
+   in `meta`,
    only for the order that needs it, and never appears in any board
    payload).
    *Verify:* the board payload contains no link fields anywhere; a

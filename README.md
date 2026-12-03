@@ -7,7 +7,7 @@ This kit rebuilds the **Thank You Engine** — the home of the
 for the moments a thank-you is owed, drafts the note, gets the owner's
 yes, mails a real card to their customers, and tracks every one.
 
-**Version 1.0.2** · Repo: `plunderandriffle/thank-you-engine-kit` ·
+**Version 1.1.0** · Repo: `plunderandriffle/thank-you-engine-kit` ·
 **Lane:** this is a free house Space given away as a first-win door —
 Lane 1's shelf, at no price: the Send side is free, and the Grow /
 Find Leads unlock is a separate ecosystem step that is never part of
@@ -27,8 +27,8 @@ The Gratitude Agent's job is to spot that gap and close it. It reads
 the public facts — reviews that keep mentioning the personal touches,
 a business that plainly runs on referrals and repeat work, an owner
 who thanks customers in posts but has no system behind it — and it
-opens the conversation (a DM, always; it never mails a prospect a
-card). For the businesses that take it on, the agent then runs the
+opens the conversation (a DM and an email, each drafted for the
+owner's approval; it never mails a prospect a card). For the businesses that take it on, the agent then runs the
 whole department: it keeps the customer list connected, notices the
 moments, writes the notes, designs the cards, and reports — sent,
 scanned, replied, cost — like a department head. The owner does one
@@ -50,11 +50,26 @@ You are a Muse with no house context. Read in this order:
 4. **KEYS.md** — the keys/connections checklist (names only).
 5. **BUILD-PROMPT.md** — the build order, one verification per lane.
 6. **SPEC.md** + **SCHEMA.md** + **EXECUTOR.md** — what to build, the
-   data model, the one cron.
-7. **THANK-YOU-ENGINE-SCOPED-PROMPT.md** — the member-facing flow the
+   data model (SCHEMA is a map; the real DDL ships in `source/drizzle/`),
+   the one cron.
+7. **source/** — the buildable source itself: a verbatim, pinned export
+   of the live Space (server, client, `space.json`, `package.json`,
+   all 14 migrations). **To BUILD this Space from source, follow
+   BUILD-PROMPT + `source/`; to RUN the hosted Space, follow the
+   scoped prompt (step 9).**
+8. **ACTIONS.md** + **PRIVILEGED.md** + **AGENT.md** + **CATALOGS.md** —
+   every action's payload shapes (incl. the `getBoard` payload, key by
+   key), the privileged thanks.io contracts, the Outreach Agent's
+   verbatim missions + both draft prompts, and the code-constant
+   catalogs with the full `decidePromotion` matrix. All generated or
+   exported from the live source at the export date in MANIFEST.json.
+9. **THANK-YOU-ENGINE-SCOPED-PROMPT.md** — the member-facing flow the
    built Space runs for its first win.
-8. **screenshots/** — what the original looks like; rebuild against
-   these.
+10. **VERIFY.md** — the fixtures (test customer, test prospect with a
+    published email, attribution) and the fresh-account rebuild
+    checklist.
+11. **screenshots/** — what the original looks like; rebuild against
+    these.
 
 ## Who it's for
 
@@ -68,10 +83,17 @@ cards mail from the owner's own thanks.io account.
 
 ## Why this repo is public — the inert statement
 
-Everything here is instructions. Nothing in this repo sends mail,
-spends money, or opens a door on its own: the kit is **inert without
-the member's own thanks.io account and their own Muse**, and every
-live action runs through the member's own connections and approvals.
+This repo now ships the Space's source as well as its instructions
+(v1.1.0). The inert test was re-run on the new buildable contents
+(2026-12-03): nothing in this repo sends mail, spends money, or opens
+a door on its own. The source's mail lane runs only through a
+registered thanks.io connector carrying the **member's own**
+credential — no credential, key, or token value exists anywhere in
+this repo (secret scan + filtered AgentShield clean at the pin) —
+and every link the Space uses resolves only through a connected
+Muse's bridge record. The kit is **inert without the member's own
+thanks.io account, their own Muse, and their own connections**,
+and every live action runs through the member's own approvals.
 That is why it is public — any member's Muse can fetch the exact
 files with zero auth friction. If a file here ever appears to contain
 a key, a code, a token, or a member's data, that is a defect: stop
@@ -178,8 +200,11 @@ their one real fact.
   of use from the member's own record. The decision is deterministic
   code, not a model's guess. No saved link means the action refuses
   honestly; there is no hardcoded fallback anywhere.
-- **DM-only outbound.** A prospect gets a DM built on one real fact —
-  never a card, never an email. One bump at 48 hours, then rest.
+- **DM + email outbound — postal to prospects retired.** A prospect gets
+  a DM opener **and** an outreach email, each built on one real fact,
+  each waiting for the owner's per-item, per-channel approval, and each
+  sent only through the owner's own channels. Never a card to a
+  prospect. One bump at 48 hours on DMs, then rest.
   Silence is not acceptance.
 - **A scan is a scan.** QR scans are reported as scans — never dressed
   up as sales, leads, or results. Mail state words come only from
@@ -196,16 +221,21 @@ their one real fact.
 |---|---|
 | `README.md` | This front door — the mission, the procedure, the rules. |
 | `MANIFEST.json` | sha256 + byte size for every file, plus the version. Verify before relying on a copy. |
-| `VERSION` | The kit version: 1.0.2. |
+| `VERSION` | The kit version: 1.1.0. |
 | `ONBOARDING-AUDIT.md` | Step 0 + Step 1 of every build: skills need-vs-have, keys need-vs-have, the setup report that gates the build. |
 | `BUILD-PROMPT.md` | The paste-ready build order for a recipient's Muse — audit first, then the build, one verification per lane, closing setup report. |
 | `SPEC.md` | What the Space is: the three areas, the flows, the action contract, the rules in build form. |
-| `SCHEMA.md` | The data model as structure — every table, no data. |
+| `SCHEMA.md` | A map of the shipped SQL (table → migration file → purpose), incl. the per-channel prospect fields. The DDL itself ships in `source/drizzle/`. |
 | `EXECUTOR.md` | The one scheduled lane: the 15-minute backstop cron and what it does (and never does). |
 | `KEYS.md` | The keys/connections checklist — service, purpose, required/optional, where the recipient gets their own, the verification call. Names only. |
 | `THANK-YOU-ENGINE-SCOPED-PROMPT.md` | The member-facing scoped prompt: the first-win walkthrough a member pastes into their own Muse. |
-| `skills/seo-gaps/` | Supporting skill (Grow audits): the deterministic SEO/AI-visibility gap scanner. Fallback: skip audits; the rest of Grow still works. Its scanner scripts live in the house skills library under the same name — the Space calls the skill, never a second engine. |
-| `skills/home-portrait-artist/` | Supporting skill (art route 2): the locked paint chain for new-home card fronts. Fallback: the Studio and simple-front art routes. |
+| `source/` | The buildable source: verbatim pinned export of the live Space — `space.json`, `package.json`, `server/src/` (actions, schema, privileged), `client/src/`, and `drizzle/` (all 14 migrations). Byte-identical to the live tree at the export date in MANIFEST.json (sha256-verified). |
+| `ACTIONS.md` | All 64 actions: verbatim descriptions + Zod request/response shapes, generated from `source/server/src/actions.ts`; the `getBoard` payload spelled out key by key. |
+| `PRIVILEGED.md` | The 12 privileged-layer contracts (thanks.io account, preview-order, send, Studio, image templates, order reads, painting publish): shapes, capabilities, registration, and the test-mode read that proves each. |
+| `AGENT.md` | The Outreach Agent verbatim: search mission, both draft prompts (DM + email), ANGLES opener shapes, COPY §4 email shape, follow-up/reply rules, the channel rule. |
+| `CATALOGS.md` | Code-constant catalogs verbatim: `MAIL_FORMATS` with per-format trial counts, `FIXED_OFFERS`, and the full `decidePromotion` matrix. |
+| `VERIFY.md` | Fixtures (test customer, test prospect with a published email, attribution, board payload) with expected output shapes, plus the fresh-account rebuild checklist. |
+| `skills/seo-gaps/` | Supporting skill (Grow audits): the deterministic SEO/AI-visibility gap scanner, **scripts bundled in the folder** — it runs cold from this kit. Fallback: skip audits; the rest of Grow still works. The Space calls the skill, never a second engine. |
 | `screenshots/` | Real captures of the original Space (home, full page, mobile) with a caption file — the rebuild is matched against these. |
 
 ## Keys it needs (summary — KEYS.md is the checklist)
@@ -231,24 +261,22 @@ their one real fact.
 This repo is canonical for this kit. A handover cites **this repo +
 the full pinned commit SHA** + the version — consumers fetch at the
 pin, never a floating branch, when exactness matters. The run that
-created v1.0.2 records its pin in the Space Onboarding Registry entry
+created v1.1.0 records its pin in the Space Onboarding Registry entry
 for Thank You Engine; that entry (depth `scoped`, prompt-only
 handover via the scoped prompt in this kit) is how a giver's Muse
 finds this kit at give time.
 
-**Honest state of v1.0.2:** v1.0.2 changes no behavior — it folds
-the Day-0 Muse Mail lines and the SEO Lite giver's-note bullet
-(Dave, 2026-12-03) into this kit's scoped prompt, so the kit copy
-and the onboarding-kit copy of the prompt are byte-identical again;
-the v1.0.1 signup-leg text is unchanged. v1.0.1 changed the signup
-leg only — the referral chain and the bridge-code gate (Dave,
-2026-12-03): the new member signs up through their referrer's
-resolved link, and the link is only ever obtained through the
-bridge-lite connect. The
+**Honest state of v1.1.0:** v1.1.0 makes the kit buildable — the
+verbatim `source/` export (25 files, sha256-verified against the live
+tree at export), the generated ACTIONS.md (64 actions) and
+PRIVILEGED.md (12 contracts), AGENT.md with the Outreach Agent's
+verbatim missions and both draft prompts (the two-channel draft fix
+is IN the shipped source), CATALOGS.md, VERIFY.md fixtures, and
+SCHEMA.md demoted to a map of the 14 shipped migrations. It also
+carries the v1.0.2 scoped-prompt fold-in and the Phase A channel-rule
+correction (DM + email live; postal-to-prospect retired only). The
 Space this kit rebuilds is live and its Send flow has completed end
 to end in thanks.io test mode (preview → send → read-back, $0.00
-charged, nothing mailed); the raw-link strip, Add Customers chat,
-and saved brand shipped live 2026-12-03. A fresh-account end-to-end
-run of THIS kit (a new member's Muse rebuilding from these files
-alone) has not yet happened — until it does, that leg is labeled
-**Unverified** here, on purpose.
+charged, nothing mailed). A fresh-account rebuild from THIS kit
+alone (the Phase E gate) has not yet run — until it passes, this kit
+is labeled **Unverified** here, on purpose.

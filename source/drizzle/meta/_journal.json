@@ -1,0 +1,104 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796226517672,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796226517672,
+      "tag": "0002_thank_you_engine_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796228051563,
+      "tag": "0003_autopilot_standing_brief",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796235519951,
+      "tag": "0004_send_split_customers_batches_setup",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796237667781,
+      "tag": "0005_custom_art_artworks",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796238790403,
+      "tag": "0006_artwork_mailer_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796239364059,
+      "tag": "0007_artwork_public_url",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796273785752,
+      "tag": "0008_lead_videos_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796300000000,
+      "tag": "0009_customer_source_automation",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796308812722,
+      "tag": "0010_add_saved_brand_to_profile",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796309077421,
+      "tag": "0011_add_art_publish_opt_in_to_profile",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796309964277,
+      "tag": "0012_add_referrer_context_to_profile",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796327739472,
+      "tag": "0013_gateway_bridge_member_partitions",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796328974917,
+      "tag": "0014_prospect_email_channel",
+      "breakpoints": true
+    }
+  ]
+}

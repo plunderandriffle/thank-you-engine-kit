@@ -1,0 +1,15 @@
+{
+  "runtime": "typescript",
+  "platformVersion": 31,
+  "entry": "client/dist/index.html",
+  "name": "Thank You Engine",
+  "slug": "thank-you-engine",
+  "managedCronJobs": [
+    {
+      "id": "thank-you-engine-executor",
+      "action": "executorBackstop",
+      "schedule": "interval 15m",
+      "note": "Backstop + Autopilot lane — instant dispatch on submission (startProspectRun, startCustomerImport, startHomeRender) is primary. The executor also fires due Autopilot sweeps from the member's standing brief (rotation, batch cap, SEO audit cap), finalizes sweeps, re-dispatches stuck runs/audits/Send-side customer import jobs (max 3 attempts each), polls order tracking for sent campaigns and send batches, polls ThanksAI Studio designs still Drawing (bounded, logged), re-dispatches stuck new-home paintings (max 3 attempts), carries QA-passed paintings through their thanks.io save ONLY when the member's public-publishing opt-in is on (off by default; paintings wait unpublished) — here.now publish, direct-URL read-back verify, create-image-template (max 3 publish attempts per artwork), and re-dispatches stuck Super Muse personalized-video scripts for Find Leads leads (max 3 attempts per video); it never previews, sends, or spends on mail."
+    }
+  ]
+}
