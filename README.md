@@ -22,7 +22,7 @@ This kit rebuilds the **Thank You Engine** — the home of the
 for the moments a thank-you is owed, drafts the note, gets the owner's
 yes, mails a real card to their customers, and tracks every one.
 
-**Version 1.1.2** · Repo: `plunderandriffle/thank-you-engine-kit` ·
+**Version 1.1.3** · Repo: `plunderandriffle/thank-you-engine-kit` ·
 **Lane:** this is a free house Space given away as a first-win door —
 Lane 1's shelf, at no price: the Send side is free, and the Grow /
 Find Leads unlock is a separate ecosystem step that is never part of
@@ -138,7 +138,14 @@ un-referred in silence — it stops and gets the member a connect
 prompt first. This is the one connection the scoped flow requires —
 **bridge-lite**: the connect exists for attribution, the signup-link
 resolution, and the member's own affiliate-code save. It carries no
-BYOK spend, no Mission Control, and no full onboarding.
+BYOK spend, no Mission Control, and no full onboarding. **Since the
+2026-12-03 teeth build, the server does this work**: the bridge code
+is bound to the member's invite, the exchange claims the attribution
+and returns an `onboarding` grant (referrer + resolved signup link +
+entitlements + checklist), and the Day-0 checklist is server-tracked
+via `get_onboarding_state` / `complete_onboarding_step` /
+`get_onboarding_help` on the bridge. The member's Muse reads the
+grant — it never resolves links or snapshots attribution itself.
 
 ## How a member's Muse runs it (the scoped setup)
 
@@ -153,13 +160,16 @@ Mission Control is required, and it is not the full onboarding route.
 
 1. **Connect (bridge-lite — step 0)** — the member pastes the prompt
    carrying their bridge code: from their giver's gift invite (the
-   gift is registered server-side when the setup prompt is crafted),
-   or a code they mint themselves at /bridge-code when nobody
-   referred them. The connect snapshots who referred them — first
-   arrival wins, snapshotted once, never re-derived. Arrived cold,
-   with no code? Stop here and get one (see the cold-git gate above);
-   an unconnected signup cannot be attributed and cannot be fixed
-   afterward.
+   code is minted bound to that invite), or a code they mint
+   themselves at /bridge-code when nobody referred them. At the
+   exchange the SERVER claims who referred them — first arrival
+   wins, claimed once, never overwritten — and returns the
+   `onboarding` grant; the member's Muse reads it back with
+   `get_onboarding_state` and asks `get_onboarding_help` whenever
+   it is unsure. A dead or expired invite refuses the exchange.
+   Arrived cold, with no code? Stop here and get one (see the
+   cold-git gate above); an unconnected signup cannot be attributed
+   and cannot be fixed afterward.
 2. **Learn the business** — what they sell, who their customers are,
    how a customer buys. One question at a time.
 3. **Resolve the signup link, then connect thanks.io** — before any
@@ -290,7 +300,7 @@ tells the truth:
 |---|---|
 | `README.md` | This front door — the mission, the procedure, the rules. |
 | `MANIFEST.json` | sha256 + byte size for every file, plus the version. Verify before relying on a copy. |
-| `VERSION` | The kit version: 1.1.2. |
+| `VERSION` | The kit version: 1.1.3. |
 | `ONBOARDING-AUDIT.md` | Step 0 + Step 1 of every build: skills need-vs-have, keys need-vs-have, the setup report that gates the build. |
 | `BUILD-PROMPT.md` | The paste-ready build order for a recipient's Muse — audit first, then the build, one verification per lane, closing setup report. |
 | `SPEC.md` | What the Space is: the areas (Send open; Find Leads — the Grow unlock), the flows, the action contract, the rules in build form. |
@@ -321,11 +331,12 @@ tells the truth:
 - **Their customer list** — required. Wherever it lives; their Muse
   asks and connects it.
 - **P&R bridge record (bridge-lite)** — required for the flow, light
-  by design: the step-0 connect carries the attribution snapshot,
-  the signup-link resolution, and the member's own affiliate-code
-  save. No BYOK spend, no Mission Control, no full onboarding rides
-  on it. (Affiliate Manager's wider surface and Grow arrive after
-  the first win, as an invitation.)
+  by design: the step-0 exchange claims the attribution server-side,
+  resolves the signup link into the grant, and pre-stages the
+  server-tracked Day-0 checklist the member's own affiliate-code
+  save lands on. No BYOK spend, no Mission Control, no full
+  onboarding rides on it. (Affiliate Manager's wider surface and
+  Grow arrive after the first win, as an invitation.)
 
 ## Handover — the pin rule
 
@@ -337,7 +348,7 @@ for Thank You Engine; that entry (depth `scoped`, prompt-only
 handover via the scoped prompt in this kit) is how a giver's Muse
 finds this kit at give time.
 
-**Honest state of v1.1.2:** v1.1.2 is the N-fix release on top of v1.1.1: the Phase E cold re-run's deeper findings are fixed in the shipped source — the privileged vendor client resolves from the member's own environment (no house path, N1), the paint lane's four style-reference paintings ship in the kit with member-relative paths (N2), the Find Leads dual gate is enforced in code via a recorded entitlement read-back with a VERIFY fixture and harness checks (N3), VERIFY Fixture 2 and the docs tell one story about the outreach lane (N4), and the harness README is kit-relative (N5). Verified in this cycle from the kit tree itself: cold `bun install`, server + client typechecks clean, local harness 18/18 PASS. v1.1.1 was the correction-cycle release on top of v1.1.0 (which made the kit buildable): every document now carries a provenance header framing it as this kit's build specification; Find Leads is corrected to find-only (50 leads, dual gate) with outreach relocated to the member-Muse lane in AGENT.md; the SDK ships vendored in the kit; the scoped prompt's outreach step is reworded to match. v1.1.0 made the kit buildable — the
+**Honest state of v1.1.3:** v1.1.3 is a docs-only teeth-alignment release on top of v1.1.2 — no source changes: README, KEYS.md and the scoped prompt now speak the live teeth build's language (the bridge code is bound to the invite, the exchange claims attribution server-side and returns the `onboarding` grant, and the Day-0 checklist is server-tracked via `get_onboarding_state` / `complete_onboarding_step` / `get_onboarding_help`). The v1.1.2 source at this release was re-verified cold in two separate sessions (Phase E Run 4, and a re-run in a fresh chat on 2026-12-03): manifest 63/63, cold `bun install`, server + client typechecks clean, harness 18/18 PASS, dual gate PASS, 0 inventions; F1 (agent-to-agent connect) and F5 (first win) still have not run. v1.1.2 is the N-fix release on top of v1.1.1: the Phase E cold re-run's deeper findings are fixed in the shipped source — the privileged vendor client resolves from the member's own environment (no house path, N1), the paint lane's four style-reference paintings ship in the kit with member-relative paths (N2), the Find Leads dual gate is enforced in code via a recorded entitlement read-back with a VERIFY fixture and harness checks (N3), VERIFY Fixture 2 and the docs tell one story about the outreach lane (N4), and the harness README is kit-relative (N5). Verified in this cycle from the kit tree itself: cold `bun install`, server + client typechecks clean, local harness 18/18 PASS. v1.1.1 was the correction-cycle release on top of v1.1.0 (which made the kit buildable): every document now carries a provenance header framing it as this kit's build specification; Find Leads is corrected to find-only (50 leads, dual gate) with outreach relocated to the member-Muse lane in AGENT.md; the SDK ships vendored in the kit; the scoped prompt's outreach step is reworded to match. v1.1.0 made the kit buildable — the
 verbatim `source/` export (25 files, sha256-verified against the live
 tree at export), the generated ACTIONS.md (64 actions) and
 PRIVILEGED.md (12 contracts), AGENT.md with the Outreach Agent's
@@ -348,6 +359,9 @@ carries the v1.0.2 scoped-prompt fold-in and the Phase A channel-rule
 correction (DM + email live; postal-to-prospect retired only). The
 Space this kit rebuilds is live and its Send flow has completed end
 to end in thanks.io test mode (preview → send → read-back, $0.00
-charged, nothing mailed). A fresh-account rebuild from THIS kit
-alone (the Phase E gate) has not yet run — until it passes, this kit
-is labeled **Unverified** here, on purpose.
+charged, nothing mailed). A cold rebuild from THIS kit's source
+alone has now passed (Phase E Run 4 + a fresh-chat re-run, both at
+the v1.1.2 source, which is unchanged in v1.1.3) — but the
+fresh-account legs of the Phase E gate (F1 agent-to-agent connect,
+F5 first win) have not yet run, so until they pass this kit is
+labeled **Unverified** here, on purpose.

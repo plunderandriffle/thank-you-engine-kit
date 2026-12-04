@@ -24,6 +24,14 @@ Assembled 2026-12-02 from Dave's standing scoped-setup decisions in
 (Dave):** the flow now opens with the step-0 bridge-lite connect, and
 the thanks.io signup link is resolved from the referrer's record at
 signup time — it is never pasted into this prompt by anyone.
+**Updated 2026-12-03 (teeth build):** the connect is now
+server-enforced — the code is bound to the invite, the exchange
+claims attribution and returns the `onboarding` grant, and the
+checklist is server-tracked (`get_onboarding_state` /
+`complete_onboarding_step` / `get_onboarding_help`). Step 0 and
+step 2 below speak the grant's language; nothing in this prompt
+instructs the member's Muse to derive attribution or links
+itself anymore.
 
 ---
 
@@ -96,30 +104,35 @@ this is shaped by my answers.
 
 Then, in this order:
 
-0. CONNECT — SO THE SIGNUP CAN FIND MY REFERRER. This prompt came
-   with a bridge code. Use it now to connect to my Plunder & Riffle
-   record over the bridge (the one-time code exchanges for my
-   permanent connection). This connection is light — bridge-lite:
-   it exists so my signup in step 2 is attributed to the person who
-   referred me, so the Thanks.io signup link can be resolved from
-   THEIR record, and so my own affiliate code in step 3 has a record
-   to land on. It is not a bigger onboarding and it unlocks nothing
-   else. If this prompt reached me WITHOUT a bridge code (a cold
-   copy), stop here and get me one first: my giver re-sends their
-   invite prompt, or I mint my own code at
-   plunderandriffle.com/bridge-code. Do not proceed to step 2
-   unconnected — an unconnected signup cannot be attributed, and it
-   cannot be fixed afterward. While you connect, also confirm my
-   Muse Mail address and keep it at the top of my checklist: my
-   Thanks.io signup in step 2 uses THAT address, so the confirmation
-   lands in the inbox you can read — I do not want one more
-   personal inbox to handle. Also note on my checklist how I arrived —
-   who referred me (snapshotted at this connect) and the Whop listing
-   I came through (Thank You Engine's Whop product / the
-   /thankyouengine page — the front door). Those are two separate
-   attribution layers plus my referrer's Thanks.io layer: three
-   layers, never merged, first arrival wins. Never re-derive or
-   overwrite any of them later. No Whop purchase is required or
+0. CONNECT — THE SERVER DOES THE ATTRIBUTION. This prompt came
+   with a bridge code that is BOUND to my invite. Use it now to
+   connect to my Plunder & Riffle record over the bridge (the
+   one-time code exchanges for my permanent connection). At the
+   exchange the SERVER claims my attribution to the person who
+   referred me and returns an `onboarding` GRANT: my referrer, my
+   referrer's resolved Thanks.io signup link, my entitlements, and
+   my server-tracked checklist. Read the grant — you never derive,
+   snapshot, or re-derive attribution yourself, and you never fetch
+   a signup link from anywhere else. Three attribution layers
+   (vendor, Whop, P&R) stay separate, first arrival wins, and the
+   grant reports the outcome honestly — including when someone else
+   referred me first. My checklist lives on the server too: read it
+   with `get_onboarding_state`, mark steps with
+   `complete_onboarding_step` (the server verifies the evidence or
+   refuses and names the gap), and whenever you are unsure what
+   comes next call `get_onboarding_help` — it answers with my
+   current step, the next action, and who acts. If this prompt
+   reached me WITHOUT a bridge code (a cold copy), stop here and
+   get me one first: my giver re-sends their invite prompt, or I
+   mint my own code at plunderandriffle.com/bridge-code. Do not
+   proceed to step 2 unconnected — an unconnected signup cannot be
+   attributed, and it cannot be fixed afterward. If the exchange
+   refuses because my invite expired or was revoked, say so plainly
+   and ask my giver for a fresh invite — do not work around it.
+   While you connect, also confirm my Muse Mail address: my
+   Thanks.io signup in step 2 uses THAT address, so the
+   confirmation lands in the inbox you can read — I do not want one
+   more personal inbox to handle. No Whop purchase is required or
    pitched for Send; the only Whop fee in this funnel (Find Leads,
    $19) surfaces only when I myself try to use it.
 
@@ -141,18 +154,17 @@ Then, in this order:
 2. MY THANKS.IO ACCOUNT + API KEY. Thank-yous are mailed as real cards
    through Thanks.io, from MY account. This account is REQUIRED for
    this offer, not optional — step 3 says why. I sign up through my
-   REFERRER's link, and YOU resolve that link: it is never pasted
-   into this prompt, and you never guess one or hardcode one. Using
-   the step-0 connection, resolve the signup link from the record of
-   the person who referred me (Affiliate Manager decides; my
-   referrer was snapshotted when I connected — first arrival wins,
-   never re-derived). If nobody referred me, resolve the admin
-   default the same way, from the admin's record. If my referrer
-   has NOT saved their Thanks.io link, tell me plainly — "your
-   inviter hasn't saved their Thanks.io link yet" — and let ME
-   choose: sign up un-referred now, or wait. Never substitute
-   someone else's link silently; a wrong-attribution signup is
-   worse than an un-referred one. Then walk me to sign up through
+   REFERRER's link, and that link arrives IN THE STEP-0 GRANT
+   (`grant.attribution.vendorLink.signupUrl`) — the server resolved
+   it from my referrer's saved record at the exchange. It is never
+   pasted into this prompt, and you never guess one, fetch one, or
+   hardcode one. If the grant's vendor link says my referrer has
+   NOT saved theirs (state `referrer_missing`, no URL), tell me
+   plainly — "your inviter hasn't saved their Thanks.io link yet"
+   — and let ME choose: sign up un-referred now, or wait. Never
+   substitute someone else's link silently; a wrong-attribution
+   signup is worse than an un-referred one. (No referrer at all →
+   the grant carries the house default instead.) Then walk me to sign up through
    the resolved link, using my Muse Mail address from step 0.
    Trying it starts with the free $10 trial. You show me the exact
    total before anything is ordered, and sending more just takes more
@@ -318,20 +330,22 @@ Start at the top: learn my business (one question at a time), then work the numb
   the older "no P&R connection of any kind" scoped framing):** the
   member's thanks.io signup must land under the referral of whoever
   referred THEM — that is the pay-it-forward this funnel runs on.
-  The link is resolved by the member's Muse from the referrer's
-  record at signup time, which is why this prompt is delivered with
-  a bridge code and opens with the step-0 connect (bridge-lite:
-  attribution snapshot + signup-link resolution + the step-3
-  own-code save; no BYOK spend, no Mission Control, no full
-  onboarding). A cold copy of the public kit cannot resolve any
-  link — the prompt says so at step 0 and routes the member to a
-  connect prompt rather than letting them self-install unattributed.
-  The ladder and the honest-gap rule live in step 2 of the paste
-  block. The giver's one obligation: their own thanks.io link saved
-  on their record (step `thanksio`, checked with `list_my_offers`)
-  before they give — an inviter who never saved theirs breaks the
-  chain for their invitees until they do, and the flow surfaces that
-  honestly instead of papering over it.
+  Attribution is claimed BY THE SERVER at the code exchange
+  (teeth, 2026-12-03): the code is minted bound to the invite, the
+  exchange claims the referral set-once, resolves the giver's
+  saved thanks.io link server-side, and returns an `onboarding`
+  grant; the Day-0 checklist is server-tracked
+  (`get_onboarding_state` / `complete_onboarding_step` /
+  `get_onboarding_help` on the bridge). The member's Muse no
+  longer resolves links or snapshots attribution itself — it reads
+  the grant. A cold copy of the public kit still cannot resolve
+  any link — the prompt says so at step 0 and routes the member to
+  a connect prompt rather than letting them self-install
+  unattributed. The giver's one obligation stands: their own
+  thanks.io link saved on their record before they give —
+  `prepare_gift_handoff` on the bridge now reports that state
+  (`referrerLinkState`) at handoff time, and the grant surfaces a
+  missing link honestly instead of papering over it.
 - **The member's Muse does the work** — connects the list, cleans it,
   retrieves the API key and the affiliate code, saves via MCP, drafts
   every note, member approves, Thanks.io mails. The member's only

@@ -1,8 +1,8 @@
 {
   "repo": "plunderandriffle/thank-you-engine-kit",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "generated": "2026-12-03",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ began as a verbatim export of the live Thank You Engine Space working tree and carries the documented kit deviations (README \u00a7'Kit deviations'): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz, sha256 f403e353079036c5...), Find Leads run size 50, and \u2014 since v1.1.2 (Phase E N-fix cycle) \u2014 the privileged vendor-client cold route (member-env-resolved, no house path), the paint-lane style-reference paintings shipped at source/assets/style-references/ with member-relative paths, and the Find Leads dual gate enforced in source via the recordFindLeadsEntitlement read-back (65 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Local proof from the kit tree: cold bun install, server+client typechecks clean, harness 18/18 PASS. Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180 (unchanged by v1.1.2). Recompute and compare before relying on a copy.",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ began as a verbatim export of the live Thank You Engine Space working tree and carries the documented kit deviations (README \u00a7'Kit deviations'): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz, sha256 f403e353079036c5...), Find Leads run size 50, and \u2014 since v1.1.2 (Phase E N-fix cycle) \u2014 the privileged vendor-client cold route (member-env-resolved, no house path), the paint-lane style-reference paintings shipped at source/assets/style-references/ with member-relative paths, and the Find Leads dual gate enforced in source via the recordFindLeadsEntitlement read-back (65 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Local proof from the kit tree: cold bun install, server+client typechecks clean, harness 18/18 PASS. Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180 (unchanged by v1.1.2; v1.1.3 is docs-only teeth alignment (README/KEYS/scoped prompt speak the live server-enforced grant + server-tracked checklist language; source identical to v1.1.2, re-verified cold in two sessions: manifest 63/63, harness 18/18)). Recompute and compare before relying on a copy.",
   "files": {
     "ACTIONS.md": {
       "sha256": "e906cb99baea5f88b760c2571efab2ceff6e43e7728a227bcaebe6495159874f",
@@ -25,8 +25,8 @@
       "bytes": 6020
     },
     "KEYS.md": {
-      "sha256": "ff227ec87e3964af1e17402ab510762738b9a8c9a25b849a0851322a1103b1b5",
-      "bytes": 7304
+      "sha256": "a1c8e0905d7883e66474f9f92d0813acfcc66efcf9ec7316ed6179e04f158e34",
+      "bytes": 7583
     },
     "ONBOARDING-AUDIT.md": {
       "sha256": "52fcb09a3f5241d39645254fb47c0e6f98fd07e5eae6a3574cf61be903566575",
@@ -37,8 +37,8 @@
       "bytes": 14939
     },
     "README.md": {
-      "sha256": "c7bd4468d3d47e14a5044388f39f7a17b7aedddaafc8235f11c711a8eb3802a6",
-      "bytes": 23354
+      "sha256": "e74bb3d54e911ddd2cb75f838ffe7d122b6ac277cf6223160161ccdbb8ece90d",
+      "bytes": 25018
     },
     "SCHEMA.md": {
       "sha256": "3c4e79f4b278031a1bfabd7e3d3efc5bf0e40006089133798f1949c2d82fa498",
@@ -49,15 +49,15 @@
       "bytes": 12071
     },
     "THANK-YOU-ENGINE-SCOPED-PROMPT.md": {
-      "sha256": "4dc043ac34a921e3c31232c2c1e87a6ab68ee3843caeb1e9149ed0ae5bbb0bed",
-      "bytes": 21641
+      "sha256": "437642c00e5a66e5432336dbe5e2e7e9885e98a36fe9d16ed8e05e93b9bc84af",
+      "bytes": 22440
     },
     "VERIFY.md": {
       "sha256": "fc15f9d15f4ac799da77abcc0bc34a665610caba4e2905d6b34bc0f51dd07b5d",
       "bytes": 13112
     },
     "VERSION": {
-      "sha256": "77123b8e4bdbd54505bf6e8021527ac60281602a06fe307564532c4dba39dbca",
+      "sha256": "5dae0c0a5ed3cdaa78704e25bb38d72c31018311e933283d06ed4f93360bfc6c",
       "bytes": 6
     },
     "screenshots/README.md": {
