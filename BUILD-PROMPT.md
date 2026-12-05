@@ -122,7 +122,8 @@ that is equivalent; do not treat the difference as a defect.
 **Local proof before any hosting step:** after `bun install`, run the
 shipped harness — `bun tools/local-harness/harness.ts` from `source/`
 (see VERIFY.md, "Local action-test harness"). It applies the migrations
-to a temp database and exercises the 50-lead write-back, the draft
+to a temp database and exercises the lead write-back (a 51-lead
+write-back saves in full — Find Leads is unlimited), the draft
 constraint enforcement, the Send preview shape, and the Find Leads
 dual-gate enforcement (v1.1.2) with stubbed
 inference/privileged handlers. A harness failure is a build failure;
@@ -179,7 +180,8 @@ are expected, not defects.
    a Studio brand design starts with no website pasted.
 7. **Find Leads lane (find-only):** the one-input prospecting run
    (instant dispatch, unlimited worldwide, public facts + source URLs
-   only, dedupe on name+city) that lands **50 leads** on the board —
+   only, dedupe on name+city) that lands **the found leads** on the
+   board — no fixed count; Find Leads is unlimited —
    and stops there. **Build no outreach into this lane or anywhere in
    the Space: no DM/email drafts for leads, no personalized-video-by-DM
    flow, no conversation-opening.** Outreach to the found leads is the
@@ -190,7 +192,8 @@ are expected, not defects.
    never a second one; findings tier-stamped in code) and Autopilot
    (standing brief, ships OFF, finds leads only — no drafting, no
    contact).
-   *Verify:* one run lands 50 prospects with source URLs and makes no
+   *Verify:* one run lands the prospects it finds — no fixed landing
+   count — with source URLs and makes no
    contact of any kind; the board shows no draft or send state for
    them inside the Space.
 8. **Affiliate Manager lanes — IDs only:** offers sync (identities in,

@@ -86,7 +86,7 @@ const GROW_PROMPT_FINISH =
 const GROW_PROMPT_UNLOCK =
   "Help me unlock Find Leads in my Thank You Engine. It has two gates and both have to be true — either one alone stays locked: (1) the Find Leads purchase, a one-time $19, and (2) my Plunder & Riffle bridge record. Walk me through whichever one I'm missing: if I don't have a bridge record yet, connect me first. For the purchase, resolve the checkout from my Plunder & Riffle record through Affiliate Manager at that moment — never use a link pasted into a Space or into a chat. Any payment or password step is mine to do with my own hands. When both gates are done, prove it: read my Find Leads access back and show me it's open before we use it.";
 const GROW_PROMPT_LEADS =
-  "Run Find Leads for me. My business type and town are in my notes — ask me if you don't have them. Find me 50 leads: real businesses, each one saved with the facts you found and where you found them, anywhere in the world. Find Leads only finds and saves leads — do NOT contact anyone: no DMs, no emails, no outreach of any kind comes out of Find Leads. When the 50 are saved, show me the list and tell me plainly what my options are from there.";
+  "Run Find Leads for me. My business type and town are in my notes — ask me if you don't have them. Find real businesses — each one saved with the facts you found, where you found them, and an email address where one is published — anywhere in the world. Find Leads is unlimited: when this run is saved, show me the list and ask me if I want another niche or town. Do not contact anyone during the search; outreach drafts come after, and every message waits for my approval.";
 
 async function copyPromptText(text: string): Promise<boolean> {
   try {
@@ -171,9 +171,9 @@ function GrowCopyCtas() {
             type="button"
             onClick={() => handleCopy("leads", GROW_PROMPT_LEADS)}
             className="min-h-12 w-full rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-display text-base font-bold"
-            aria-label="Find my 50 leads — copy the prompt"
+            aria-label="Find my leads — copy the prompt"
           >
-            {copiedId === "leads" ? copiedLabel : "Find my 50 leads"}
+            {copiedId === "leads" ? copiedLabel : "Find my leads"}
           </button>
         </div>
       </div>
@@ -583,7 +583,7 @@ export function App() {
         <div className="mx-auto max-w-6xl px-4 pb-6 pt-10">
           <h1 className="font-display text-4xl font-bold leading-tight">The Thank You Engine</h1>
           <p className="mt-2 max-w-2xl text-base text-[#a7b0b8]">
-            Send thank-yous to your own customers — Muse does all the work. Find Leads finds new customers — 50 leads, saved with their sources, and it never contacts anyone; outreach is your own Muse's separate lane. Three areas, one engine: Send is open, Find Leads is the Grow unlock, Grow joins the ecosystem. And this Space is the first stop — before Mission Control: Muse does the marketing here, and the first sign-up can land on day zero.
+            Send thank-yous to your own customers — Muse does all the work. Find Leads finds new customers — unlimited leads, saved with their sources, and it never contacts anyone; outreach is your own Muse's separate lane. Three areas, one engine: Send is open, Find Leads is the Grow unlock, Grow joins the ecosystem. And this Space is the first stop — before Mission Control: Muse does the marketing here, and the first sign-up can land on day zero.
           </p>
           {data?.thanks.testing_mode ? (
             <p className="mt-5 rounded-[10px] border border-[#e8a33d] bg-[#171d23] p-3 text-sm" role="status">
@@ -1468,7 +1468,7 @@ export function App() {
                     </div>
                   </div>
                   <p className="mt-3 text-sm text-[var(--ink-panel-dim)]">
-                    Pick any lead on the board below and tap “Personalized video” on its card. Find Leads is the one-time $19 unlock — it finds 50 leads and never contacts anyone.
+                    Pick any lead on the board below and tap “Personalized video” on its card. Find Leads is the one-time $19 unlock — unlimited leads, and it never contacts anyone.
                   </p>
                 </section>
 
@@ -1486,7 +1486,7 @@ export function App() {
                     <div className="hidden items-center font-display text-[var(--teal)] sm:flex" aria-hidden="true">→</div>
                     <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-3">
                       <p className="font-display font-semibold text-[var(--teal)]">Out</p>
-                      <p className="mt-1 text-[var(--dim)]">Your lead list — 50 found, none contacted. Outreach drafting is your own Muse's separate lane, per-lead, with your approval</p>
+                      <p className="mt-1 text-[var(--dim)]">Your lead list — every lead found, none contacted. Outreach drafting is your own Muse's separate lane, per-lead, with your approval</p>
                     </div>
                   </div>
 

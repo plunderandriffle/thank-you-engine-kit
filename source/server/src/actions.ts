@@ -651,7 +651,8 @@ function prospectOut(p: ProspectRow, mailedIds: Set<number>, runSource = "manual
  * framework states he ordered built (2026-12-02): SEND open with zero
  * requirements, FIND LEADS the unlock area (Dave, 2026-12-03: the $19
  * Grow unlock — dual-gated on the $19 purchase AND a P&R bridge record,
- * either alone stays locked; it FINDS 50 leads and contacts no one),
+ * either alone stays locked; it FINDS leads — UNLIMITED, no cap on
+ * how many (Dave, 2026-12-05) — and contacts no one),
  * GROW locked (it joins the P&R ecosystem). Changing a state is a
  * one-line change here once he decides.
  *
@@ -678,7 +679,7 @@ const AREAS = [
     state: "unlock",
     state_label: "Unlock — $19 + your P&R bridge record",
     blurb:
-      "Find Leads is the Grow unlock: Muse finds 50 real leads for your business — each saved with the facts found and where they were found — and Super Muse can turn a lead into a short personalized video from you. Find Leads only finds: it never contacts anyone. Outreach is a separate lane — your own Muse drafts DM + email openers from the leads you pick, through your own channels, each one approved by you first; that lane is not part of this unlock, and a prospect is never mailed a card.",
+      "Find Leads is the Grow unlock: Muse finds real leads for your business — unlimited, no cap on how many — each saved with the facts found and where they were found — and Super Muse can turn a lead into a short personalized video from you. Find Leads only finds: it never contacts anyone. Outreach is a separate lane — your own Muse drafts DM + email openers from the leads you pick, through your own channels, each one approved by you first; that lane is not part of this unlock, and a prospect is never mailed a card.",
     hook: "One-time $19 unlock — and it takes both gates: the $19 purchase AND your Plunder & Riffle bridge record. Either one alone stays locked.",
   },
   {
@@ -784,16 +785,27 @@ function prospectMission(
   query: string,
   opts?: { batchSize?: number; autopilot?: boolean; excludeNames?: string[] },
 ): string {
-  const batch = opts?.batchSize ?? 50;
+  // batchSize is set ONLY for Autopilot sweeps, where it is the brief's
+  // per-sweep pacing control. Member runs pass no batchSize: Find Leads
+  // is UNLIMITED (Dave, 2026-12-05) — the mission carries no ceiling and
+  // saveProspects accepts write-backs of any size, in as many batches as
+  // the agent needs, until everything found is saved.
+  const batch = opts?.batchSize;
   const lines = [
     `You are the prospecting agent for the Thank You Engine Space (slug: thank-you-engine). ${opts?.autopilot ? `This is an AUTOPILOT SWEEP from the member's standing brief. The line is: "${query}".` : `A member submitted ONE line: "${query}".`} Find real businesses for it and save them through this Space's saveProspects action (run_id ${runId}).`,
     "",
-    `WHAT TO FIND: up to ${batch} real businesses of that type in that town (or, if the line is one business's website, that business and close peers like it) from public sources only — Google Places / public business listings, the business's own website, its public social pages. Open the actual pages; a search snippet is not a read.`,
+    `WHAT TO FIND: ${batch != null ? `up to ${batch} real businesses` : `real businesses`} of that type in that town (or, if the line is one business's website, that business and close peers like it) from public sources only — Google Places / public business listings, the business's own website, its public social pages. Open the actual pages; a search snippet is not a read.`,
     "",
     "FOR EACH BUSINESS, save through saveProspects with: name, business_type, city — exactly as the page states them; public website; public business email / phone / street address ONLY when published on a page you actually opened (the street address matters — it is what a first card mails to); source_name + the exact source_url you read, copied byte-for-byte; fit_notes of 1–2 sentences grounded ONLY in what you found (reviews mentioning personal touches, a family-owned line, a site with no review link — each must trace to the page you read).",
     "",
     "HARD RULES: public information only · do NOT contact, message, or email anyone · never invent a detail — blank beats guessed · do not assert a fit score or a likelihood to buy (the Space computes the score in code from the facts) · no lead purchases, no paid lookups · if you cannot find real candidates, call reportRunFailed with { run_id: " + runId + ", reason } — the honest reason — instead of padding the list.",
   ];
+  if (!opts?.autopilot) {
+    lines.push(
+      "",
+      "NO CAP — Find Leads is unlimited: save through saveProspects in batches as you find businesses, and keep going until everything you found is saved. Never stop at a round number and never drop a found business because a batch filled up — call saveProspects again with the next batch. There is no limit on how many leads a run can save.",
+    );
+  }
   if (opts?.excludeNames && opts.excludeNames.length > 0) {
     lines.push(
       "",
@@ -2651,7 +2663,7 @@ export const Actions = {
   }),
 
   startProspectRun: defineAction({
-    description: "THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find up to 50 real prospects (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only. DUAL GATE ENFORCED HERE (kit v1.1.2): before the run row is created, the recorded Find Leads entitlement read-back must show BOTH legs — the $19 purchase AND the P&R bridge record (recordFindLeadsEntitlement); otherwise the call refuses with the readable locked reason and nothing is created or dispatched.",
+    description: "THE one input's action: takes the single line (business type + town, or one business's website), creates the run row, and in the SAME call dispatches the member's Muse to find real prospects — UNLIMITED, no cap on the number a run can save (expectsAction saveProspects). Returns immediately with the run already dispatched — instant dispatch is primary, the executor cron is backstop only. DUAL GATE ENFORCED HERE (kit v1.1.2): before the run row is created, the recorded Find Leads entitlement read-back must show BOTH legs — the $19 purchase AND the P&R bridge record (recordFindLeadsEntitlement); otherwise the call refuses with the readable locked reason and nothing is created or dispatched.",
     request: z.object({ query: z.string().trim().min(3).max(300) }),
     response: z.object({ run_id: z.number(), dispatched: z.boolean() }),
     async handler(ctx, args) {
@@ -2688,8 +2700,12 @@ export const Actions = {
             source_url: z.string().trim().max(1000).default(""),
             fit_notes: z.string().trim().max(600).default(""),
           }),
-        )
-        .max(50),
+        ),
+      // NO count cap (Dave, 2026-12-05): Find Leads is unlimited. A
+      // write-back is never refused for the number of prospects it
+      // carries; the agent saves in as many batches as it needs.
+      // Per-item validation, whole-board dedupe, and the Autopilot
+      // per-sweep pacing cap (enforced in the handler below) stand.
     }),
     response: z.object({ saved: z.number(), skipped_duplicates: z.number(), skipped_over_cap: z.number() }),
     async handler(ctx, args) {

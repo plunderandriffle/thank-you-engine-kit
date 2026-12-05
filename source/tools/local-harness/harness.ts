@@ -131,7 +131,7 @@ async function invoke(name: keyof typeof Actions, args: unknown) {
 
 console.log(`migrations applied: ${migrationFiles.length} files, ${tableCount} tables`);
 
-// ---------- 1. saveProspects: a single 50-lead write-back (D9) ----------
+// ---------- 1. saveProspects: unlimited write-backs (D9; unlimited model, Dave 2026-12-05) ----------
 const runInsert = await db
   .insert(schema.runs)
   .values({ query: "Coffee shops in Cincinnati", status: "running", attempts: 1 })
@@ -157,17 +157,42 @@ const saveOut = (await invoke("saveProspects", { run_id: runId, prospects: fifty
 };
 check("saveProspects accepts a 50-lead write-back", saveOut.saved === 50, JSON.stringify(saveOut));
 
-const fiftyOne = [...fifty, { ...fifty[0]!, name: "Fixture Coffee 51" }];
+// INVERTED 2026-12-05 (unlimited model): a write-back carrying MORE than
+// the old 50 cap must now SAVE in full — 51 brand-new businesses in one
+// call, all 51 rows land. No write-back is refused for count.
+const fiftyOneNew = Array.from({ length: 51 }, (_, i) => ({
+  name: `Fixture Bakery ${i + 1}`,
+  business_type: "Bakery",
+  city: "Cincinnati",
+  website: "",
+  email: "",
+  phone: "",
+  address: "",
+  source_name: "Fixture listing",
+  source_url: "https://listings.example.invalid/bakery",
+  fit_notes: "Family-owned line on their public page.",
+}));
+const saveOut51 = (await invoke("saveProspects", { run_id: runId, prospects: fiftyOneNew })) as {
+  saved: number;
+  skipped_duplicates: number;
+  skipped_over_cap: number;
+};
+check(
+  "saveProspects accepts a 51-lead write-back (unlimited — no count cap)",
+  saveOut51.saved === 51,
+  JSON.stringify(saveOut51),
+);
+
 let overRejected = false;
 try {
   (Actions.saveProspects as unknown as { request: { parse: (a: unknown) => unknown } }).request.parse({
     run_id: runId,
-    prospects: fiftyOne,
+    prospects: fiftyOneNew,
   });
 } catch {
   overRejected = true;
 }
-check("saveProspects request schema still rejects 51 leads", overRejected);
+check("saveProspects request schema does not reject 51 leads", !overRejected);
 
 const briefOut = await invoke("saveAutopilotBrief", {
   business_types: ["Coffee shops"],

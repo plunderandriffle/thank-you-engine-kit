@@ -38,7 +38,8 @@ account, and tracks every one.
    a separate area: Find Leads IS the Grow unlock. It does exactly one
    thing: **find leads.** One run (the one input: business type +
    town — or any place on earth; the search is unlimited worldwide)
-   finds **50 leads**, each with its public facts and source URLs,
+   finds **leads — unlimited, no cap on how many** (Dave, 2026-12-05),
+   each with its public facts and source URLs,
    saved to the board. **Find Leads contacts no one** — no DM drafts,
    no email drafts, no videos-by-DM, no conversation-opening of any
    kind happens inside this area — Find Leads finds and stores,
@@ -91,8 +92,9 @@ account, and tracks every one.
   paint chain in `source/`, three QA gates) · thanks.io's
   own street-view photo of the customer's address. No home is ever
   invented; a route with no real photo refuses plainly.
-- **Find Leads runs:** one input → instant dispatch → **50 real
-  businesses** with public facts + source URLs, saved to the board.
+- **Find Leads runs:** one input → instant dispatch → **real
+  businesses — as many as the run finds; there is no run-size cap**
+  with public facts + source URLs, saved to the board.
   The run ends there: nothing is drafted, sent, or opened. Any
   outreach the member wants happens later, in the separate Outreach
   Agent lane run by their Muse outside this Space (AGENT.md) — DM

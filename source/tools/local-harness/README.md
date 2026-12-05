@@ -37,9 +37,13 @@ Exit 0 = all checks passed. It writes only to `/tmp/tye-local-harness.db`
 - `ctx.agent.spawnTask` is stubbed to record missions and return
   `{ ok: true }`.
 - Exercises, end to end:
-  - `saveProspects` — a single 50-lead write-back saves 50 rows; the
-    request schema still rejects 51 (D9 caps).
-  - `saveAutopilotBrief` — `batch_size: 50` accepted (D9).
+  - `saveProspects` — a single 50-lead write-back saves 50 rows, and a
+    51-lead write-back now saves all 51: Find Leads is UNLIMITED
+    (Dave, 2026-12-05) — no write-back is refused for count and the
+    request schema carries no count cap. (This fixture was inverted:
+    it previously asserted 51 is rejected.)
+  - `saveAutopilotBrief` — `batch_size: 50` accepted (D9). The Autopilot
+    batch_size cap is a per-sweep pacing control, unchanged.
   - `draftOutreach` → `draftForProspect` — DM <60 words + no URL, email
     <120 words + no literal URL + exactly one
     `[offer link from my record]` placeholder, card message <40 words,

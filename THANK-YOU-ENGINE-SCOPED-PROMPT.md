@@ -278,7 +278,7 @@ Thank You Engine Space, not inside it. Outreach is a capability of
 your Muse (armed by this kit's agent instructions and skill pack),
 not a feature of the paid Space, and not something the $19 Find
 Leads unlock buys. Find Leads is separate and narrower: it only
-finds — 50 leads, unlimited worldwide — and it contacts no one.
+finds leads — unlimited, worldwide — and it contacts no one.
 Outreach is where I keep going, from a search to drafts you approve.
 Give me one line — a business type and a town — and I'll do the
 whole thing: search public listings, read their actual pages, save

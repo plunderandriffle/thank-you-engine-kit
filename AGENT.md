@@ -17,7 +17,7 @@
 
 Assembled 2026-12-03. The mission and draft functions are **verbatim from the shipped `source/server/src/actions.ts`** (post-A2 two-channel fix). The design-doc sections are verbatim from the house design docs named in each heading — they now live in this kit, not only in the house folder.
 
-> **Kit framing note (2026-12-03, Dave's correction):** the Outreach Agent documented in this file is the **member's Muse working in a separate lane OUTSIDE the Space's paid Find Leads unlock**. Find Leads itself — the area inside the Space — finds **50 leads** with sources, unlimited worldwide, and **contacts no one**: no drafts, no sends, no conversation-opening happen inside it. The drafting and sending in this file happen only when the member's Muse takes the found leads up separately, through the member's own channels, per-item approval. Nothing in this file is a Find Leads feature, and the $19 unlock does not include it.
+> **Kit framing note (2026-12-03, Dave's correction):** the Outreach Agent documented in this file is the **member's Muse working in a separate lane OUTSIDE the Space's paid Find Leads unlock**. Find Leads itself — the area inside the Space — finds **leads** with sources — unlimited count, unlimited worldwide — and **contacts no one**: no drafts, no sends, no conversation-opening happen inside it. The drafting and sending in this file happen only when the member's Muse takes the found leads up separately, through the member's own channels, per-item approval. Nothing in this file is a Find Leads feature, and the $19 unlock does not include it.
 
 ## 1. The channel rule (controlling, Dave 2026-12-03)
 
@@ -31,16 +31,27 @@ function prospectMission(
   query: string,
   opts?: { batchSize?: number; autopilot?: boolean; excludeNames?: string[] },
 ): string {
-  const batch = opts?.batchSize ?? 50;
+  // batchSize is set ONLY for Autopilot sweeps, where it is the brief's
+  // per-sweep pacing control. Member runs pass no batchSize: Find Leads
+  // is UNLIMITED (Dave, 2026-12-05) — the mission carries no ceiling and
+  // saveProspects accepts write-backs of any size, in as many batches as
+  // the agent needs, until everything found is saved.
+  const batch = opts?.batchSize;
   const lines = [
     `You are the prospecting agent for the Thank You Engine Space (slug: thank-you-engine). ${opts?.autopilot ? `This is an AUTOPILOT SWEEP from the member's standing brief. The line is: "${query}".` : `A member submitted ONE line: "${query}".`} Find real businesses for it and save them through this Space's saveProspects action (run_id ${runId}).`,
     "",
-    `WHAT TO FIND: up to ${batch} real businesses of that type in that town (or, if the line is one business's website, that business and close peers like it) from public sources only — Google Places / public business listings, the business's own website, its public social pages. Open the actual pages; a search snippet is not a read.`,
+    `WHAT TO FIND: ${batch != null ? `up to ${batch} real businesses` : `real businesses`} of that type in that town (or, if the line is one business's website, that business and close peers like it) from public sources only — Google Places / public business listings, the business's own website, its public social pages. Open the actual pages; a search snippet is not a read.`,
     "",
     "FOR EACH BUSINESS, save through saveProspects with: name, business_type, city — exactly as the page states them; public website; public business email / phone / street address ONLY when published on a page you actually opened (the street address matters — it is what a first card mails to); source_name + the exact source_url you read, copied byte-for-byte; fit_notes of 1–2 sentences grounded ONLY in what you found (reviews mentioning personal touches, a family-owned line, a site with no review link — each must trace to the page you read).",
     "",
     "HARD RULES: public information only · do NOT contact, message, or email anyone · never invent a detail — blank beats guessed · do not assert a fit score or a likelihood to buy (the Space computes the score in code from the facts) · no lead purchases, no paid lookups · if you cannot find real candidates, call reportRunFailed with { run_id: " + runId + ", reason } — the honest reason — instead of padding the list.",
   ];
+  if (!opts?.autopilot) {
+    lines.push(
+      "",
+      "NO CAP — Find Leads is unlimited: save through saveProspects in batches as you find businesses, and keep going until everything you found is saved. Never stop at a round number and never drop a found business because a batch filled up — call saveProspects again with the next batch. There is no limit on how many leads a run can save.",
+    );
+  }
   if (opts?.excludeNames && opts.excludeNames.length > 0) {
     lines.push(
       "",
@@ -422,7 +433,7 @@ Who buys: local businesses that live on repeat customers and referrals — realt
 Input: one line — business type + town, or one business's website URL.
 
 1. Search public sources only: Google Places / public business listings, the business's own website, its public social pages. Open the actual pages; a snippet is not a read.
-2. Collect 50 real businesses (the Find Leads run size — Dave, 2026-12-03; this supersedes the 6–10 figure in the original playbook text). For each, save through the Space's `saveProspects` write-back:
+2. Collect real businesses — Find Leads is UNLIMITED (Dave, 2026-12-05; no run-size cap — save in batches through `saveProspects` until everything found is saved; this supersedes both the 2026-12-03 run size of 50 and the 6–10 figure in the original playbook text). For each, save through the Space's `saveProspects` write-back:
    - name, business type, city — exactly as the page states them
    - public website; public business email / phone / street address ONLY when published on a page you opened (the street address matters — it's what the first card mails to)
    - source name + the exact source URL you read, copied byte-for-byte

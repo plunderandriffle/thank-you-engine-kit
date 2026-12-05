@@ -1,20 +1,20 @@
 {
   "repo": "plunderandriffle/thank-you-engine-kit",
   "version": "1.1.3",
-  "generated": "2026-12-03",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ began as a verbatim export of the live Thank You Engine Space working tree and carries the documented kit deviations (README \u00a7'Kit deviations'): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz, sha256 f403e353079036c5...), Find Leads run size 50, and \u2014 since v1.1.2 (Phase E N-fix cycle) \u2014 the privileged vendor-client cold route (member-env-resolved, no house path), the paint-lane style-reference paintings shipped at source/assets/style-references/ with member-relative paths, and the Find Leads dual gate enforced in source via the recordFindLeadsEntitlement read-back (65 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Local proof from the kit tree: cold bun install, server+client typechecks clean, harness 18/18 PASS. Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180 (unchanged by v1.1.2; v1.1.3 is docs-only teeth alignment (README/KEYS/scoped prompt speak the live server-enforced grant + server-tracked checklist language; source identical to v1.1.2, re-verified cold in two sessions: manifest 63/63, harness 18/18)). Recompute and compare before relying on a copy.",
+  "generated": "2026-12-05",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ began as a verbatim export of the live Thank You Engine Space working tree and carries the documented kit deviations (README \u00a7'Kit deviations'): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz, sha256 f403e353079036c5...), Find Leads UNLIMITED (no run-size cap, no write-back count cap; Dave, 2026-12-05 \u2014 supersedes the run size of 50), and \u2014 since v1.1.2 (Phase E N-fix cycle) \u2014 the privileged vendor-client cold route (member-env-resolved, no house path), the paint-lane style-reference paintings shipped at source/assets/style-references/ with member-relative paths, and the Find Leads dual gate enforced in source via the recordFindLeadsEntitlement read-back (65 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Local proof from the kit tree: cold bun install, server+client typechecks clean, harness 18/18 PASS. Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180 (unchanged by v1.1.2; v1.1.3 is docs-only teeth alignment (README/KEYS/scoped prompt speak the live server-enforced grant + server-tracked checklist language; source identical to v1.1.2, re-verified cold in two sessions: manifest 63/63, harness 18/18)). Recompute and compare before relying on a copy.",
   "files": {
     "ACTIONS.md": {
-      "sha256": "e906cb99baea5f88b760c2571efab2ceff6e43e7728a227bcaebe6495159874f",
-      "bytes": 63759
+      "sha256": "1bce6252723c19d6e71816c2973d46c940e0fccca87ca99aa0a317c08166e031",
+      "bytes": 63801
     },
     "AGENT.md": {
-      "sha256": "2633e72286dd67fcef868dfd3de0eb5d416fdcb10fe94a9528aa1f4a9d829128",
-      "bytes": 47890
+      "sha256": "f7f280cb27c2d9e80c8b0646879ed7583620a6494b38cbefeeee30bab1821e75",
+      "bytes": 48836
     },
     "BUILD-PROMPT.md": {
-      "sha256": "10cb19ef497f8406fccd72c9bad191f4d7cbd6cc5bd0e84db8ba4bc18ae2c15e",
-      "bytes": 14108
+      "sha256": "efd5544d66c8c6e570d5bf72608931ebc7ee99446a43f6f6a9052f00d622e21b",
+      "bytes": 14268
     },
     "CATALOGS.md": {
       "sha256": "5743c972163481a116fcba91952f30fa2625ac99f9fc2d36c012cd978fe40410",
@@ -37,24 +37,24 @@
       "bytes": 14939
     },
     "README.md": {
-      "sha256": "e74bb3d54e911ddd2cb75f838ffe7d122b6ac277cf6223160161ccdbb8ece90d",
-      "bytes": 25018
+      "sha256": "c1efd75816f9810d27d1fe3642ca14a30a5711137eec2bcc029d9e170d2fea83",
+      "bytes": 25186
     },
     "SCHEMA.md": {
       "sha256": "3c4e79f4b278031a1bfabd7e3d3efc5bf0e40006089133798f1949c2d82fa498",
       "bytes": 5340
     },
     "SPEC.md": {
-      "sha256": "c78c664a20c7583880055fcdc35491d3e486f994f65ec10af5cd3c3d8197d669",
-      "bytes": 12071
+      "sha256": "2deb31302cb00f4cc05f4e5001aea5e07adf941e05dece8f353d230a63299a4b",
+      "bytes": 12178
     },
     "THANK-YOU-ENGINE-SCOPED-PROMPT.md": {
-      "sha256": "437642c00e5a66e5432336dbe5e2e7e9885e98a36fe9d16ed8e05e93b9bc84af",
-      "bytes": 22440
+      "sha256": "2fde834a921ae9847bd51bf387921c4037d0e320bc2f5774ed1717afe64410b4",
+      "bytes": 22437
     },
     "VERIFY.md": {
-      "sha256": "fc15f9d15f4ac799da77abcc0bc34a665610caba4e2905d6b34bc0f51dd07b5d",
-      "bytes": 13112
+      "sha256": "0756565a227422b68c4fae111d767d1c4b988a053ee9158a09227929627c17d7",
+      "bytes": 13234
     },
     "VERSION": {
       "sha256": "5dae0c0a5ed3cdaa78704e25bb38d72c31018311e933283d06ed4f93360bfc6c",
@@ -129,8 +129,8 @@
       "bytes": 650
     },
     "source/client/src/App.tsx": {
-      "sha256": "054a74f411786437ec49fbfd3c9b0fd377c94707344cef65a9cebc99105f71cb",
-      "bytes": 161328
+      "sha256": "020530fae4d98a6f560d7241e0da25c0c73b35648be114f11e675ffb529ce70f",
+      "bytes": 161369
     },
     "source/client/src/api.ts": {
       "sha256": "b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69",
@@ -221,8 +221,8 @@
       "bytes": 7549
     },
     "source/server/src/actions.ts": {
-      "sha256": "84cea081ab531b5fa97dd4e274767ce0c3e4f0735420e40428108a0e6fbbfd88",
-      "bytes": 318932
+      "sha256": "878d5896555a15583e0745a70da283117f98fe12bfc8d34f989e06edc419e8a5",
+      "bytes": 320182
     },
     "source/server/src/privileged.ts": {
       "sha256": "8422aa47ae6627964384a4b9d4929b682ec8dfc45d4fd1c4b11ad3dee4fede49",
@@ -241,12 +241,12 @@
       "bytes": 1270
     },
     "source/tools/local-harness/README.md": {
-      "sha256": "1686ae229b464dd049b22297dc9f2e0d90c7670172ee2223f6ec39e37e182362",
-      "bytes": 4823
+      "sha256": "e7c3922f259cfa86aafe376e032acf313acfb191742c8e107fa35af5716fc3a0",
+      "bytes": 5101
     },
     "source/tools/local-harness/harness.ts": {
-      "sha256": "3c0ed171dcb7346d7b78b5639f2558429a88a39f96f919cef88fe6c6803f0fde",
-      "bytes": 11046
+      "sha256": "3c9ee3eaa8f2b1d6b0274cd61b32c0c52009c2dc295700dd8e06e8124b1a40a1",
+      "bytes": 11889
     },
     "source/tsconfig.base.json": {
       "sha256": "1000b5fb48cee172a53a1ad37c821330b3f48b227f4fc580070b393e1d80ba1f",

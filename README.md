@@ -43,7 +43,7 @@ the public facts — reviews that keep mentioning the personal touches,
 a business that plainly runs on referrals and repeat work, an owner
 who thanks customers in posts but has no system behind it — and it
 **finds** those businesses: that is what this Space's Find Leads area
-does (50 leads with their sources, and it contacts no one). Opening
+does (leads with their sources — unlimited, no cap — and it contacts no one). Opening
 the conversation is a separate step the member's Muse takes outside
 this Space, in its Outreach Agent lane (a DM and an email, each
 drafted for the owner's approval; it never mails a prospect a card).
@@ -218,7 +218,7 @@ Mission Control is required, and it is not the full onboarding route.
 
 And in the background, the mission continues: the same Muse, working
 its owner's Find Leads board, keeps finding the *next* businesses
-whose sales process ends in silence — 50 at a time, with sources, and
+whose sales process ends in silence — run after run, with sources, and
 no contact made. Whether and how to open a conversation with any of
 them is the member's call, carried out by their Muse in the separate
 Outreach Agent lane outside this Space.
@@ -234,11 +234,13 @@ tells the truth:
 1. **`source/package.json`** — the Space SDK dependency points at the
    vendored tarball (`file:./vendor/space-sdk.tgz`, shipped in this kit)
    instead of a house install path, so the build works cold.
-2. **Find Leads run size = 50** — `startProspectRun`'s description and
-   the prospecting mission's default batch are 50 in this kit
-   (Dave, 2026-12-03: Find Leads = 50 leads), where the live house
-   Space still carries its older 6–10 / batch-10 text. Autopilot
-   sweeps keep their own member-set batch size, unchanged.
+2. **Find Leads is UNLIMITED** — `startProspectRun`'s description and
+   the prospecting mission carry no run-size cap in this kit, and
+   `saveProspects` accepts write-backs of any size (Dave, 2026-12-05:
+   the 50 limitation is removed; this supersedes the 2026-12-03 run
+   size of 50), where the live house Space still carries its older
+   6–10 / batch-10 text. Autopilot sweeps keep their own member-set
+   batch size — a per-sweep pacing control — unchanged.
 3. **Vendor-client cold route (v1.1.2, Phase E finding N1)** — the
    privileged layer resolves the mail-vendor client from the MEMBER's
    own connector registration (`THANKS_IO_CLIENT_PATH`, else
