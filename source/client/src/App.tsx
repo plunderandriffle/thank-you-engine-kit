@@ -2022,6 +2022,22 @@ export function App() {
                         </p>
                       </div>
                     </div>
+                    <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
+                      <p className="font-display font-bold">Telegram Bot — your Joe on Telegram</p>
+                      <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[var(--dim)]">
+                        The upgrade for this Space: your own Joe-style bot on Telegram, on your own instance and your own keys, connected to the Spaces you're entitled to — starting with this one. Check your thank-you status and run your Spaces from the chat in your pocket. Your one manual step is creating your bot in BotFather; your Muse does the rest. $19 one-time, no subscription.
+                      </p>
+                      <p className="mt-2">
+                        <a
+                          className="inline-flex items-center justify-center rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white"
+                          href="https://whop.com/checkout/plan_I6y0fFdQePcuK"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Get the Telegram Bot — $19 one-time
+                        </a>
+                      </p>
+                    </div>
                     <div className="mt-4 rounded-lg bg-[var(--surface-alt)] p-3">
                       <p className="font-display font-bold">Where most people start</p>
                       <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[var(--dim)]">
