@@ -1,8 +1,8 @@
 {
   "repo": "plunderandriffle/thank-you-engine-kit",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "generated": "2026-12-05",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ began as a verbatim export of the live Thank You Engine Space working tree and carries the documented kit deviations (README \u00a7'Kit deviations'): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz, sha256 f403e353079036c5...), Find Leads UNLIMITED (no run-size cap, no write-back count cap; Dave, 2026-12-05 \u2014 supersedes the run size of 50), and \u2014 since v1.1.2 (Phase E N-fix cycle) \u2014 the privileged vendor-client cold route (member-env-resolved, no house path), the paint-lane style-reference paintings shipped at source/assets/style-references/ with member-relative paths, and the Find Leads dual gate enforced in source via the recordFindLeadsEntitlement read-back (65 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Local proof from the kit tree: cold bun install, server+client typechecks clean, harness 18/18 PASS. Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180 (unchanged by v1.1.2; v1.1.3 is docs-only teeth alignment (README/KEYS/scoped prompt speak the live server-enforced grant + server-tracked checklist language; source identical to v1.1.2, re-verified cold in two sessions: manifest 63/63, harness 18/18)). Recompute and compare before relying on a copy.",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ began as a verbatim export of the live Thank You Engine Space working tree and carries the documented kit deviations (README \u00a7'Kit deviations'): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz, sha256 f403e353079036c5...), Find Leads UNLIMITED (no run-size cap, no write-back count cap; Dave, 2026-12-05 \u2014 supersedes the run size of 50), and \u2014 since v1.1.2 (Phase E N-fix cycle) \u2014 the privileged vendor-client cold route (member-env-resolved, no house path), the paint-lane style-reference paintings shipped at source/assets/style-references/ with member-relative paths, and the Find Leads dual gate enforced in source via the recordFindLeadsEntitlement read-back (65 defineActions, 14 migrations, 12 privileged contracts, 19 tables). Local proof from the kit tree: cold bun install, server+client typechecks clean, harness 19/19 PASS. Member skill library: plunderandriffle/member-skills (PRIVATE) @ 777d75af6e32b40264ac8f08a18d06d38f9ad180 (unchanged by v1.1.2; v1.1.3 is docs-only teeth alignment (README/KEYS/scoped prompt speak the live server-enforced grant + server-tracked checklist language; source identical to v1.1.2, re-verified cold in two sessions: manifest 63/63, harness 18/18)). v1.1.4 (2026-12-05): Find Leads UNLIMITED lands in source (cap removed end to end; harness fixture inverted, 19/19 PASS) and the Telegram Bot upsell card ships in the Grow section only (source/client/src/App.tsx; Whop plan plan_I6y0fFdQePcuK). Recompute and compare before relying on a copy.",
   "files": {
     "ACTIONS.md": {
       "sha256": "1bce6252723c19d6e71816c2973d46c940e0fccca87ca99aa0a317c08166e031",
@@ -37,8 +37,8 @@
       "bytes": 14939
     },
     "README.md": {
-      "sha256": "c1efd75816f9810d27d1fe3642ca14a30a5711137eec2bcc029d9e170d2fea83",
-      "bytes": 25186
+      "sha256": "7de90cab093ad0a902bc18a54d66ad9cef8b1cb1301ab94b86b291fe35d7af01",
+      "bytes": 26511
     },
     "SCHEMA.md": {
       "sha256": "3c4e79f4b278031a1bfabd7e3d3efc5bf0e40006089133798f1949c2d82fa498",
@@ -57,7 +57,7 @@
       "bytes": 13234
     },
     "VERSION": {
-      "sha256": "5dae0c0a5ed3cdaa78704e25bb38d72c31018311e933283d06ed4f93360bfc6c",
+      "sha256": "2bde3ae39f59ee21201f87089cf7d215cf58ea437711e3d8e3e65fbc3078c798",
       "bytes": 6
     },
     "screenshots/README.md": {
@@ -129,8 +129,8 @@
       "bytes": 650
     },
     "source/client/src/App.tsx": {
-      "sha256": "020530fae4d98a6f560d7241e0da25c0c73b35648be114f11e675ffb529ce70f",
-      "bytes": 161369
+      "sha256": "77271a7b4edaa8419d1cfc6b12f36654b488e3e025e829b7af8bc32c74f33958",
+      "bytes": 162648
     },
     "source/client/src/api.ts": {
       "sha256": "b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69",
